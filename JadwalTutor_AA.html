@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal Jadwal Tutor — Bimbel</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23531B24'/%3E%3Cpath d='M32 16 L54 26 L32 36 L10 26 Z' fill='%23E7D8C3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   PALET: #531B24  #6A2931  #C6B7A2  #E7D8C3  #F3ECE2
+   ============================================================ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --wine-900:#531B24;
+  --wine-700:#6A2931;
+  --khaki:#C6B7A2;
+  --cream:#E7D8C3;
+  --paper:#F3ECE2;
+  --card:#FFFDF8;
+  --ink:#3B1A21;
+  --muted:#8F7265;
+  --line:#E6D7C3;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(83,27,36,.10);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;min-height:100vh}
+body.no-scroll{overflow:hidden}
+h1,h2,h3{font-family:'Playfair Display',Georgia,'Times New Roman',serif;line-height:1.25}
+img{display:block}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select{font-family:inherit;font-size:.92rem;color:var(--ink)}
+
+/* ---------- Topbar ---------- */
+.topbar{position:sticky;top:0;z-index:60;background:linear-gradient(115deg,var(--wine-900) 0%,var(--wine-700) 100%);box-shadow:0 4px 20px rgba(83,27,36,.28)}
+.topbar-inner{max-width:1160px;margin:0 auto;padding:13px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:14px}
+.logo-box{width:58px;height:58px;flex:0 0 58px;border-radius:16px;background:var(--cream);overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 2px rgba(83,27,36,.12)}
+.logo-box img{width:100%;height:100%;object-fit:contain;padding:3px}
+.logo-box svg{width:100%;height:100%}
+.brand-name{font-size:1.5rem;font-weight:700;color:#F8F0E5;letter-spacing:.4px}
+.brand-slogan{font-style:italic;font-size:.8rem;color:var(--khaki);letter-spacing:.8px;margin-top:2px}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.chip-user{background:rgba(231,216,195,.14);border:1px solid rgba(231,216,195,.4);color:var(--cream);padding:7px 14px;border-radius:999px;font-size:.8rem}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;background:linear-gradient(160deg,var(--wine-900) 0%,var(--wine-700) 78%);color:var(--cream);padding:46px 22px 76px;text-align:center;overflow:hidden}
+.hero::before,.hero::after{content:'';position:absolute;border-radius:50%;pointer-events:none}
+.hero::before{width:380px;height:380px;background:rgba(198,183,162,.10);top:-160px;right:-110px}
+.hero::after{width:260px;height:260px;background:rgba(231,216,195,.08);bottom:-130px;left:-70px}
+.hero-inner{position:relative;z-index:1;max-width:780px;margin:0 auto}
+.eyebrow{display:inline-block;background:rgba(198,183,162,.16);border:1px solid rgba(198,183,162,.38);color:var(--cream);padding:6px 18px;border-radius:999px;font-size:.74rem;letter-spacing:2.5px;text-transform:uppercase;font-weight:600}
+.hero h2{font-size:2.1rem;color:#F8F0E5;margin:16px 0 10px}
+.hero p{color:var(--khaki);font-size:.96rem;max-width:640px;margin:0 auto}
+.hero-chips{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.hero-chips span{border:1px solid rgba(198,183,162,.42);background:rgba(198,183,162,.12);padding:6px 18px;border-radius:999px;font-size:.78rem;letter-spacing:1.5px;color:var(--cream);font-weight:600}
+
+/* ---------- Layout & kartu ---------- */
+main{max-width:1160px;margin:-40px auto 56px;padding:0 22px;position:relative;z-index:2}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.filters{padding:22px 24px 24px;margin-bottom:30px}
+.filters-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.filters-head h3{font-size:1.2rem;color:var(--wine-900)}
+.filters-head p{font-size:.82rem;color:var(--muted);margin-top:3px}
+.filter-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.field > label{display:block;font-size:.68rem;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.field select,.input{width:100%;padding:11px 13px;border:1.5px solid var(--khaki);border-radius:10px;background:#fff;font-size:.9rem}
+.field select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23531B24' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:34px}
+.field select:focus,.input:focus{outline:none;border-color:var(--wine-700);box-shadow:0 0 0 3px rgba(106,41,49,.13)}
+
+/* ---------- Tombol ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:11px 18px;font-weight:600;font-size:.9rem;transition:transform .15s ease,background .15s ease,border-color .15s ease,color .15s ease}
+.btn.primary{background:var(--wine-900);color:var(--cream)}
+.btn.primary:hover{background:var(--wine-700);transform:translateY(-1px)}
+.btn.ghost{background:transparent;border:1.5px solid var(--khaki);color:var(--wine-900)}
+.btn.ghost:hover{border-color:var(--wine-700);background:rgba(106,41,49,.06)}
+.btn.danger{background:transparent;border:1.5px solid rgba(142,47,58,.55);color:#8E2F3A}
+.btn.danger:hover{background:rgba(142,47,58,.08)}
+.btn.light{background:var(--cream);color:var(--wine-900)}
+.btn.light:hover{background:#FBF6EE;transform:translateY(-1px)}
+.btn.outline-light{background:transparent;border:1.5px solid rgba(231,216,195,.55);color:var(--cream)}
+.btn.outline-light:hover{background:rgba(231,216,195,.14)}
+.btn.sm{padding:7px 13px;font-size:.8rem;border-radius:9px}
+.btn.w-full{width:100%}
+
+/* ---------- Daftar tutor ---------- */
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 16px;flex-wrap:wrap}
+.section-head h3{font-size:1.4rem;color:var(--wine-900)}
+.count{font-size:.84rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:18px}
+.tutor-card{padding:18px;display:flex;flex-direction:column;gap:12px;transition:transform .18s ease,box-shadow .18s ease}
+.tutor-card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(83,27,36,.15)}
+.tc-top{display:flex;gap:13px;align-items:center}
+.tc-photo{width:64px;height:64px;flex:0 0 64px;border-radius:14px;object-fit:cover;border:2px solid var(--cream);background:var(--cream)}
+.tc-id h3{font-size:1.08rem;color:var(--wine-900);margin-bottom:5px}
+.tc-row{display:flex;gap:9px;align-items:flex-start}
+.lbl{flex:0 0 54px;font-size:.64rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);padding-top:5px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{display:inline-block;font-size:.71rem;font-weight:600;padding:4px 10px;border-radius:999px;line-height:1.4}
+.chip.mapel{background:rgba(106,41,49,.10);color:var(--wine-700)}
+.chip.paket{background:rgba(198,183,162,.32);color:#6B4E33}
+.chip.kls{background:rgba(231,216,195,.55);color:var(--wine-900)}
+.chip.gender{background:rgba(83,27,36,.07);color:var(--wine-900);font-size:.68rem}
+.tc-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px dashed var(--line);padding-top:13px}
+.slotinfo{font-size:.78rem;color:var(--muted)}
+.slotinfo strong{color:var(--wine-900);font-size:.95rem}
+.empty{padding:38px 24px;text-align:center;color:var(--muted);display:flex;flex-direction:column;gap:14px;align-items:center}
+.empty strong{color:var(--wine-900)}
+
+/* ---------- Modal ---------- */
+.modal{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(40,14,19,.58);backdrop-filter:blur(3px)}
+.modal.open{display:flex}
+.modal-card{background:var(--paper);border-radius:18px;width:100%;max-width:940px;max-height:94vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.4);animation:pop .22s ease}
+.modal-card.small{max-width:420px}
+@keyframes pop{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+.modal-head{display:flex;align-items:center;gap:14px;padding:16px 22px;background:linear-gradient(115deg,var(--wine-900),var(--wine-700));color:var(--cream)}
+.modal-head img{width:52px;height:52px;border-radius:12px;object-fit:cover;border:2px solid rgba(231,216,195,.5);background:var(--cream)}
+.modal-title h3{font-size:1.22rem;color:#F8F0E5}
+.modal-sub{font-size:.8rem;color:var(--khaki);margin-top:3px}
+.icon-btn{margin-left:auto;flex:0 0 34px;width:34px;height:34px;border-radius:10px;background:rgba(231,216,195,.15);border:1px solid rgba(231,216,195,.4);color:var(--cream);font-size:.95rem;display:inline-flex;align-items:center;justify-content:center}
+.icon-btn:hover{background:rgba(231,216,195,.3)}
+.modal-body{padding:18px 22px 22px;overflow:auto}
+.edit-hint{background:rgba(106,41,49,.07);border:1.5px dashed rgba(106,41,49,.5);color:var(--wine-700);font-size:.82rem;padding:9px 13px;border-radius:10px;margin-bottom:14px}
+.legend{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.lg-item{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:600;color:var(--ink)}
+.lg-swatch{width:30px;height:18px;border-radius:5px;border:1px solid rgba(83,27,36,.25)}
+.lg-av{background:var(--khaki)}
+.lg-na{background:repeating-linear-gradient(135deg,rgba(106,41,49,.12) 0 3px,#F8F1E7 3px 8px)}
+.lg-note-inline{font-size:.72rem;font-weight:400;color:var(--muted)}
+.note{font-size:.75rem;color:var(--muted);margin-top:12px}
+.form-error{color:#8E2F3A;font-size:.83rem;margin:4px 0 10px}
+
+/* ---------- Tabel jadwal ---------- */
+.sched-wrap{overflow:auto;max-height:58vh;border:1px solid var(--line);border-radius:12px;background:#fff}
+.sched-wrap.tall{max-height:calc(100vh - 310px);min-height:320px}
+table.sched{border-collapse:separate;border-spacing:0;width:100%;min-width:780px;table-layout:fixed;font-size:.8rem}
+.sched th,.sched td{border-bottom:1px solid #F0E5D6;border-right:1px solid #F0E5D6;height:29px;padding:0 4px;text-align:center}
+.sched thead th{position:sticky;top:0;z-index:4;background:var(--wine-900);color:var(--cream);font-size:.72rem;font-weight:700;letter-spacing:.6px}
+.sched thead th.time-col{z-index:6}
+.sched .time-col{position:sticky;left:0;width:62px;background:var(--cream);color:var(--wine-900);font-weight:700;font-size:.73rem}
+.sched td{color:var(--wine-900);font-weight:700;font-size:.88rem}
+.sched td.av{background:var(--khaki)}
+.sched td.na{background:repeating-linear-gradient(135deg,rgba(106,41,49,.10) 0 3px,#F8F1E7 3px 8px)}
+.sched td.ed{cursor:pointer}
+.sched td.ed:hover{outline:2px solid var(--wine-700);outline-offset:-2px}
+
+/* ---------- Panel (admin & tutor) ---------- */
+.panel{position:fixed;inset:0;z-index:110;background:var(--paper);display:none;flex-direction:column}
+.panel.open{display:flex}
+.panel-head{display:flex;align-items:center;gap:14px;padding:15px 24px;background:linear-gradient(115deg,var(--wine-900),var(--wine-700));color:var(--cream);flex:0 0 auto}
+.panel-head h2{font-size:1.3rem;color:#F8F0E5}
+.panel-body{flex:1;overflow:auto;padding:22px 24px 60px;width:100%;max-width:1160px;margin:0 auto}
+.tabs{display:flex;gap:9px;margin-bottom:20px;flex-wrap:wrap}
+.tab{border:1.5px solid var(--khaki);background:#fff;color:var(--wine-900);padding:9px 20px;border-radius:999px;font-weight:600;font-size:.88rem;transition:.15s}
+.tab:hover{border-color:var(--wine-700)}
+.tab.active{background:var(--wine-900);color:var(--cream);border-color:var(--wine-900)}
+.tab-body{display:none}
+.tab-body.active{display:block;animation:fade .18s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.section-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:6px 0 14px;flex-wrap:wrap}
+.section-bar h3{font-size:1.15rem;color:var(--wine-900)}
+.sel-250{max-width:280px}
+
+/* ---------- Tabel admin ---------- */
+.tbl-wrap{overflow-x:auto;border-radius:14px;box-shadow:var(--shadow);border:1px solid var(--line);background:var(--card)}
+table.tbl{width:100%;border-collapse:collapse;font-size:.85rem;min-width:780px}
+.tbl th{text-align:left;background:var(--cream);color:var(--wine-900);font-size:.68rem;letter-spacing:1.2px;text-transform:uppercase;padding:11px 13px;border-bottom:2px solid var(--khaki)}
+.tbl td{padding:11px 13px;border-bottom:1px solid #F0E5D6;vertical-align:top}
+.tbl tr:last-child td{border-bottom:none}
+.tbl-photo{width:44px;height:44px;border-radius:10px;object-fit:cover;border:1.5px solid var(--cream);background:var(--cream)}
+.tbl-sub{font-size:.72rem;color:var(--muted);margin-top:3px}
+td.actions{white-space:nowrap}
+td.actions .btn{margin:2px 3px 2px 0}
+.tbl td.tbl-empty{text-align:center;color:var(--muted);padding:26px}
+
+/* ---------- Form ---------- */
+.form-card{padding:22px;margin-bottom:22px}
+.form-card h3{font-size:1.15rem;color:var(--wine-900);margin-bottom:16px}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:4px}
+.form-card .field{margin-bottom:15px}
+.chip-row{display:flex;flex-wrap:wrap;gap:7px}
+.check-chip{position:relative;display:inline-block}
+.check-chip input{position:absolute;opacity:0;pointer-events:none}
+.check-chip span{display:inline-block;padding:7px 14px;border:1.5px solid var(--khaki);border-radius:999px;font-size:.78rem;font-weight:600;color:#6B4E33;background:#fff;cursor:pointer;user-select:none;transition:.15s}
+.check-chip input:checked + span{background:var(--wine-900);border-color:var(--wine-900);color:var(--cream)}
+.check-chip:hover span{border-color:var(--wine-700)}
+.form-actions{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}
+.photo-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.photo-preview{width:64px;height:64px;border-radius:12px;object-fit:cover;border:2px solid var(--cream);background:var(--cream)}
+input[type="file"].file-btn{max-width:300px;font-size:.8rem;color:var(--muted)}
+.input{display:block}
+.mt16{margin-top:16px}
+.welcome-card{display:flex;gap:16px;padding:20px;align-items:flex-start}
+.welcome-card h3{color:var(--wine-900);margin-bottom:4px}
+
+/* ---------- Toast & footer ---------- */
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);background:var(--wine-900);color:var(--cream);padding:12px 22px;border-radius:12px;font-size:.88rem;font-weight:500;opacity:0;pointer-events:none;transition:.25s ease;z-index:300;box-shadow:0 12px 34px rgba(0,0,0,.35);max-width:88vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toast.error{background:#7E2D37}
+.foot{text-align:center;padding:26px 20px 40px;color:var(--muted);font-size:.8rem}
+.foot .slogan-foot{font-style:italic;color:var(--wine-700)}
+
+/* ---------- Responsif ---------- */
+@media (max-width:920px){.filter-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){
+  .filter-grid{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .hero h2{font-size:1.55rem}
+  .hero{padding:38px 18px 64px}
+  .brand-name{font-size:1.25rem}
+  .top-actions{margin-left:0;width:100%;justify-content:flex-end}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="logo-box" id="logoBox"></div>
+      <div class="brand-text">
+        <h1 class="brand-name" id="brandName">Bimbel Ananda</h1>
+        <p class="brand-slogan" id="brandSlogan">“Fleksibel, Interaktif, dan Terarah”</p>
+      </div>
+    </div>
+    <div class="top-actions" id="authArea"></div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">Portal Jadwal Tutor</span>
+    <h2>Cari &amp; Cek Jadwal Tutor Tersedia</h2>
+    <p>Gunakan filter untuk menemukan tutor yang sesuai — semua filter bersifat opsional. Tekan tombol <strong>Lihat Jadwal</strong> pada kartu tutor untuk melihat ketersediaan mingguannya.</p>
+    <div class="hero-chips"><span>Fleksibel</span><span>Interaktif</span><span>Terarah</span></div>
+  </div>
+</section>
+
+<main>
+  <section class="card filters" aria-label="Filter tutor">
+    <div class="filters-head">
+      <div>
+        <h3>Filter Pencarian Tutor</h3>
+        <p>Kosongkan filter untuk menampilkan seluruh tutor pada data.</p>
+      </div>
+      <button class="btn ghost sm" id="resetFilters" type="button">Atur Ulang Filter</button>
+    </div>
+    <div class="filter-grid">
+      <div class="field">
+        <label for="filterPaket">Paket Program</label>
+        <select id="filterPaket"><option value="">Semua Paket</option></select>
+      </div>
+      <div class="field">
+        <label for="filterKelas">Kelas</label>
+        <select id="filterKelas"><option value="">Semua Kelas (1–12)</option></select>
+      </div>
+      <div class="field">
+        <label for="filterMapel">Mata Pelajaran</label>
+        <select id="filterMapel"><option value="">Semua Mapel</option></select>
+      </div>
+      <div class="field">
+        <label for="filterGender">Gender</label>
+        <select id="filterGender">
+          <option value="">Laki-laki &amp; Perempuan</option>
+          <option value="L">Laki-laki</option>
+          <option value="P">Perempuan</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h3>Daftar Tutor</h3>
+      <span class="count" id="tutorCount"></span>
+    </div>
+    <div class="grid" id="tutorGrid"></div>
+    <div class="card empty" id="emptyState" hidden>
+      <p><strong>Tidak ada tutor yang cocok dengan filter.</strong><br>Coba longgarkan atau atur ulang filter pencarian.</p>
+      <button class="btn ghost sm" id="resetFilters2" type="button">Atur Ulang Filter</button>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span id="footBrand">Bimbel Ananda</span> · Portal Jadwal Tutor · <span class="slogan-foot">Fleksibel, Interaktif, dan Terarah</span>
+</footer>
+
+<!-- ================= MODAL JADWAL TUTOR ================= -->
+<div class="modal" id="scheduleModal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <img id="smPhoto" src="" alt="Foto tutor">
+      <div class="modal-title">
+        <h3 id="smName">Nama Tutor</h3>
+        <p class="modal-sub" id="smInfo"></p>
+      </div>
+      <button class="icon-btn" data-close-modal="scheduleModal" aria-label="Tutup">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="edit-hint" id="smEditHint" hidden>Mode ubah aktif — klik sel jadwal untuk mengubah ketersediaan. Perubahan tersimpan otomatis.</div>
+      <div class="legend">
+        <span class="lg-item"><span class="lg-swatch lg-av"></span> Tersedia</span>
+        <span class="lg-item"><span class="lg-swatch lg-na"></span> Tidak Tersedia</span>
+        <span class="lg-item lg-note-inline">Setiap sel = slot 30 menit (label jam = jam mulai slot).</span>
+      </div>
+      <div class="sched-wrap" id="smWrap"></div>
+      <p class="note">Jam operasional 08.00–22.00 per 30 menit. Keterangan warna: kotak khaki dengan tanda centang = tersedia, kotak bergaris = tidak tersedia.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MODAL MASUK ================= -->
+<div class="modal" id="loginModal" role="dialog" aria-modal="true">
+  <div class="modal-card small">
+    <div class="modal-head">
+      <div class="modal-title">
+        <h3>Masuk Akun</h3>
+        <p class="modal-sub">Bimbel: kelola tutor &amp; pengaturan · Tutor: atur jadwal sendiri</p>
+      </div>
+      <button class="icon-btn" data-close-modal="loginModal" aria-label="Tutup">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="loginForm" autocomplete="off">
+        <div class="field">
+          <label for="loginUser">Username</label>
+          <input class="input" id="loginUser" required placeholder="Masukkan username">
+        </div>
+        <div class="field">
+          <label for="loginPass">Password</label>
+          <input class="input" id="loginPass" type="password" required placeholder="Masukkan password">
+        </div>
+        <p class="form-error" id="loginError" hidden>Username atau password salah.</p>
+        <button class="btn primary w-full" type="submit">Masuk</button>
+        <p class="note">Akun bimbel dan akun tutor diberikan oleh pengelola bimbel.</p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PANEL BIMBEL (ADMIN) ================= -->
+<div class="panel" id="adminPanel">
+  <div class="panel-head">
+    <h2>Panel Bimbel</h2>
+    <button class="icon-btn" data-close-panel aria-label="Tutup panel">✕</button>
+  </div>
+  <div class="panel-body">
+    <div class="tabs">
+      <button class="tab active" data-tab="tutors" type="button">Kelola Tutor</button>
+      <button class="tab" data-tab="sched" type="button">Jadwal Tutor</button>
+      <button class="tab" data-tab="settings" type="button">Pengaturan</button>
+    </div>
+
+    <div class="tab-body active" data-body="tutors">
+      <div class="section-bar">
+        <h3>Daftar Tutor Terdaftar</h3>
+        <button class="btn primary sm" id="btnAddTutor" type="button">+ Tambah Tutor</button>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>Foto</th><th>Nama</th><th>Mapel</th><th>Kelas</th><th>Program</th><th>Akun</th><th>Aksi</th></tr></thead>
+          <tbody id="admTutorRows"></tbody>
+        </table>
+      </div>
+
+      <div class="form-card mt16" id="tutorFormCard" hidden>
+        <h3 id="tfTitle">Tambah Tutor Baru</h3>
+        <form id="tutorForm" autocomplete="off">
+          <div class="form-grid">
+            <div class="field"><label for="tfNama">Nama Lengkap *</label><input class="input" id="tfNama" placeholder="cth: Ratna Wijaya"></div>
+            <div class="field"><label for="tfUsername">Username *</label><input class="input" id="tfUsername" placeholder="cth: ratna.wijaya"></div>
+            <div class="field"><label for="tfPassword">Password *</label><input class="input" id="tfPassword" placeholder="Password akun tutor"></div>
+            <div class="field"><label>Gender</label>
+              <div class="chip-row" id="tfGender">
+                <label class="check-chip"><input type="radio" name="tfGender" value="L" checked><span>Laki-laki</span></label>
+                <label class="check-chip"><input type="radio" name="tfGender" value="P"><span>Perempuan</span></label>
+              </div>
+            </div>
+          </div>
+          <div class="field"><label>Foto Tutor</label>
+            <div class="photo-row">
+              <img class="photo-preview" id="tfPhotoPrev" alt="Pratinjau foto tutor">
+              <input type="file" id="tfPhoto" accept="image/*" class="file-btn">
+              <button type="button" class="btn ghost sm" id="tfPhotoClear">Hapus Foto</button>
+            </div>
+          </div>
+          <div class="field"><label>Mata Pelajaran yang Diampu *</label><div class="chip-row" id="tfMapel"></div></div>
+          <div class="field"><label>Kelas yang Diampu *</label><div class="chip-row" id="tfKelas"></div></div>
+          <div class="field"><label>Program / Paket yang Diampu *</label><div class="chip-row" id="tfPaket"></div></div>
+          <div class="form-actions">
+            <button class="btn primary" type="submit">Simpan Tutor</button>
+            <button class="btn ghost" type="button" id="tfCancel">Batal</button>
+          </div>
+          <p class="note">Tutor baru otomatis mendapat akun untuk masuk ke Panel Tutor dengan username &amp; password di atas.</p>
+        </form>
+      </div>
+    </div>
+
+    <div class="tab-body" data-body="sched">
+      <div class="section-bar">
+        <h3>Edit Jadwal Tutor</h3>
+        <select class="input sel-250" id="admSchedSel" aria-label="Pilih tutor"></select>
+      </div>
+      <div class="edit-hint">Klik sel jadwal untuk mengubah ketersediaan tutor (centang = tersedia, bergaris = tidak tersedia). Perubahan tersimpan otomatis.</div>
+      <div class="sched-wrap tall" id="admSchedWrap"></div>
+    </div>
+
+    <div class="tab-body" data-body="settings">
+      <div class="form-card">
+        <h3>Pengaturan Tampilan</h3>
+        <form id="settingsForm" autocomplete="off">
+          <div class="form-grid">
+            <div class="field"><label for="setName">Nama Bimbel</label><input class="input" id="setName"></div>
+            <div class="field"><label for="setSlogan">Slogan</label><input class="input" id="setSlogan"></div>
+          </div>
+          <div class="field"><label>Logo Bimbel</label>
+            <div class="photo-row">
+              <img class="photo-preview" id="setLogoPrev" alt="Pratinjau logo">
+              <input type="file" id="setLogo" accept="image/*" class="file-btn">
+              <button type="button" class="btn ghost sm" id="setLogoDefault">Pakai Logo Bawaan</button>
+            </div>
+          </div>
+          <div class="form-actions"><button class="btn primary" type="submit">Simpan Pengaturan</button></div>
+          <p class="note">Data (tutor, jadwal, akun, pengaturan) tersimpan di penyimpanan lokal browser (localStorage) pada perangkat ini.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PANEL TUTOR ================= -->
+<div class="panel" id="tutorPanel">
+  <div class="panel-head">
+    <h2>Panel Tutor</h2>
+    <button class="icon-btn" data-close-panel aria-label="Tutup panel">✕</button>
+  </div>
+  <div class="panel-body" id="tutorPanelBody"></div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+
+/* ================= KONSTANTA ================= */
+const DAYS = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
+const SLOTS = [];
+for (let m = 480; m <= 1320; m += 30) SLOTS.push(m); // 08.00 s.d. 22.00, tiap 30 menit (29 baris)
+const fmt = m => String(Math.floor(m / 60)).padStart(2, '0') + '.' + String(m % 60).padStart(2, '0');
+const parseT = s => { const p = String(s).split('.'); return (+p[0]) * 60 + (+p[1]); };
+
+const MAPPEL = ['Matematika', 'Matematika Tingkat Lanjut', 'Bahasa Inggris', 'Fisika', 'Kimia', 'Biologi', 'Informatika', 'Ekonomi', 'Sejarah', 'Bahasa Indonesia', 'Geografi', 'Sosiologi'];
+const PAKET = ['Kurikulum Merdeka', 'Kurikulum Internasional', 'TKA', 'Olimpiade', 'SNBT'];
+const KELAS = Array.from({ length: 12 }, (_, i) => String(i + 1));
+const GENDER_LABEL = { L: 'Laki-laki', P: 'Perempuan' };
+const ADMIN_CRED = { username: 'anandanbla', password: 'bimantara10' };
+
+const KEY = { settings: 'bt_settings_v1', tutors: 'bt_tutors_v1', session: 'bt_session_v1' };
+const DEFAULT_SETTINGS = { name: 'Bimbel Ananda', slogan: 'Fleksibel, Interaktif, dan Terarah', logo: '' };
+
+const DEFAULT_LOGO = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#E7D8C3"/><path d="M32 16 L54 26 L32 36 L10 26 Z" fill="#531B24"/><path d="M21 31.5 V41 c0 3.6 5.2 6.5 11 6.5 s11 -2.9 11 -6.5 V31.5 L32 37 Z" fill="#6A2931"/><rect x="51.5" y="26" width="2.6" height="13" rx="1.3" fill="#C6B7A2"/><circle cx="52.8" cy="41.5" r="2.1" fill="#531B24"/></svg>';
+const DEFAULT_LOGO_URI = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(DEFAULT_LOGO);
+const PLACEHOLDER_PHOTO = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#E7D8C3"/><text x="32" y="38" text-anchor="middle" font-size="11" fill="#531B24" font-family="sans-serif">Foto</text></svg>');
+
+/* ================= UTIL ================= */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+let toastTimer = null;
+function toast(msg, type) {
+  const el = $('#toast');
+  el.textContent = msg;
+  el.className = 'show' + (type === 'error' ? ' error' : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.className = ''; }, 2800);
+}
+
+function loadJSON(k, fb) {
+  try { const r = localStorage.getItem(k); return r === null ? fb : JSON.parse(r); }
+  catch (e) { return fb; }
+}
+function saveJSON(k, v) {
+  try { localStorage.setItem(k, JSON.stringify(v)); return true; }
+  catch (e) { toast('Gagal menyimpan: penyimpanan browser penuh.', 'error'); return false; }
+}
+
+/* ================= DATA ================= */
+function emptyJadwal() { const j = {}; DAYS.forEach((_, i) => { j[i] = []; }); return j; }
+function addRange(j, dayName, start, end) {
+  const di = DAYS.indexOf(dayName); if (di < 0) return;
+  const s = parseT(start), e = parseT(end);
+  SLOTS.forEach((m, i) => { if (m >= s && m < e && j[di].indexOf(i) < 0) j[di].push(i); });
+}
+
+function seedTutors() {
+  const defs = [
+    { nama: 'Ratna Wijaya', gender: 'P', mapel: ['Matematika', 'Matematika Tingkat Lanjut'], kelas: ['7', '8', '9', '10', '11', '12'], paket: ['Kurikulum Merdeka', 'SNBT', 'Olimpiade'], username: 'ratna.wijaya', password: 'tutor123',
+      blok: [['Senin', '15.00', '19.00'], ['Rabu', '15.00', '19.00'], ['Jumat', '15.00', '18.00'], ['Sabtu', '09.00', '13.00'], ['Minggu', '13.00', '17.00']] },
+    { nama: 'Budi Santoso', gender: 'L', mapel: ['Fisika'], kelas: ['10', '11', '12'], paket: ['Kurikulum Merdeka', 'Olimpiade', 'SNBT'], username: 'budi.santoso', password: 'tutor123',
+      blok: [['Selasa', '16.00', '21.00'], ['Kamis', '16.00', '21.00'], ['Sabtu', '08.00', '12.00'], ['Minggu', '09.00', '12.00']] },
+    { nama: 'Dewi Lestari', gender: 'P', mapel: ['Bahasa Inggris', 'Bahasa Indonesia'], kelas: ['1', '2', '3', '4', '5', '6'], paket: ['Kurikulum Merdeka', 'Kurikulum Internasional'], username: 'dewi.lestari', password: 'tutor123',
+      blok: [['Senin', '08.00', '12.00'], ['Selasa', '08.00', '11.00'], ['Rabu', '13.00', '17.00'], ['Kamis', '08.00', '11.00'], ['Jumat', '08.00', '10.30']] },
+    { nama: 'Andi Pratama', gender: 'L', mapel: ['Kimia', 'Biologi'], kelas: ['10', '11', '12'], paket: ['SNBT', 'Olimpiade'], username: 'andi.pratama', password: 'tutor123',
+      blok: [['Rabu', '15.00', '21.00'], ['Kamis', '15.00', '21.00'], ['Sabtu', '13.00', '18.00'], ['Minggu', '10.00', '15.00']] },
+    { nama: 'Sari Rahayu', gender: 'P', mapel: ['Matematika', 'Informatika'], kelas: ['5', '6', '7', '8', '9'], paket: ['Kurikulum Merdeka', 'TKA', 'Olimpiade'], username: 'sari.rahayu', password: 'tutor123',
+      blok: [['Senin', '13.00', '18.00'], ['Selasa', '15.00', '20.00'], ['Kamis', '13.00', '18.00'], ['Sabtu', '09.00', '14.00'], ['Minggu', '11.00', '15.00']] },
+    { nama: 'Rizky Hidayat', gender: 'L', mapel: ['Ekonomi', 'Sejarah', 'Geografi', 'Sosiologi'], kelas: ['10', '11', '12'], paket: ['SNBT'], username: 'rizky.hidayat', password: 'tutor123',
+      blok: [['Selasa', '13.00', '17.00'], ['Kamis', '13.00', '17.00'], ['Jumat', '16.00', '21.00'], ['Sabtu', '15.00', '20.00'], ['Minggu', '09.00', '13.00']] },
+    { nama: 'Maya Kusuma', gender: 'P', mapel: ['Matematika Tingkat Lanjut', 'Fisika', 'Bahasa Inggris'], kelas: ['11', '12'], paket: ['Kurikulum Internasional', 'TKA'], username: 'maya.kusuma', password: 'tutor123',
+      blok: [['Senin', '16.00', '21.00'], ['Rabu', '16.00', '21.00'], ['Jumat', '16.00', '21.00'], ['Minggu', '13.00', '18.00']] }
+  ];
+  return defs.map((d, i) => {
+    const j = emptyJadwal();
+    (d.blok || []).forEach(b => addRange(j, b[0], b[1], b[2]));
+    return { id: 'tut_' + (i + 1), nama: d.nama, gender: d.gender, foto: '', mapel: d.mapel, kelas: d.kelas, paket: d.paket, username: d.username, password: d.password, jadwal: j };
+  });
+}
+
+let settings = Object.assign({}, DEFAULT_SETTINGS, loadJSON(KEY.settings, {}));
+let tutors = loadJSON(KEY.tutors, null);
+if (!Array.isArray(tutors)) { tutors = seedTutors(); saveJSON(KEY.tutors, tutors); }
+let session = loadJSON(KEY.session, null);
+if (session && session.role === 'tutor' && !tutors.some(t => t.id === session.tutorId)) session = null;
+
+const filters = { paket: '', kelas: '', mapel: '', gender: '' };
+let schedTutorId = null;   // tutor yang tampil di modal jadwal
+let editingTutorId = null; // tutor yang sedang diedit di form admin
+let pendingPhoto = null;   // dataURL foto sebelum disimpan ('' = dihapus)
+let pendingLogo = null;    // dataURL logo sebelum disimpan ('' = pakai bawaan)
+
+/* ================= HELPER DATA ================= */
+function avatarSrc(t) {
+  if (t.foto) return t.foto;
+  const parts = String(t.nama || '').trim().split(/\s+/);
+  const ini = (((parts[0] || 'T')[0]) + (parts[1] ? parts[1][0] : '')).toUpperCase();
+  const bg = t.gender === 'P' ? '#6A2931' : '#531B24';
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" rx="18" fill="' + bg + '"/><circle cx="80" cy="88" r="30" fill="rgba(231,216,195,0.14)"/><circle cx="14" cy="10" r="24" fill="rgba(231,216,195,0.10)"/><text x="48" y="60" text-anchor="middle" font-family="Georgia, serif" font-size="32" font-weight="bold" fill="#F3ECE2">' + ini + '</text></svg>';
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+
+function kelasLabel(arr) {
+  const nums = Array.from(new Set((arr || []).map(Number))).sort((a, b) => a - b);
+  if (!nums.length) return '-';
+  const parts = [];
+  let s = nums[0], p = nums[0];
+  for (let k = 1; k <= nums.length; k++) {
+    const cur = nums[k];
+    if (cur !== p + 1) { parts.push(s === p ? String(s) : s + '–' + p); s = cur; }
+    p = cur;
+  }
+  return parts.join(', ');
+}
+
+function slotCount(t) { let n = 0; DAYS.forEach((_, di) => { n += ((t.jadwal && t.jadwal[di]) || []).length; }); return n; }
+
+function canEdit(t) {
+  return !!session && (session.role === 'admin' || (session.role === 'tutor' && session.tutorId === t.id));
+}
+
+function getFilteredTutors() {
+  return tutors.filter(t =>
+    (!filters.paket || t.paket.includes(filters.paket)) &&
+    (!filters.kelas || t.kelas.includes(filters.kelas)) &&
+    (!filters.mapel || t.mapel.includes(filters.mapel)) &&
+    (!filters.gender || t.gender === filters.gender));
+}
+
+function pickImage(file, max, keepAlpha, cb) {
+  if (!file || !file.type || file.type.indexOf('image') !== 0) { toast('Pilih berkas gambar yang valid.', 'error'); return; }
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const r = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(img.width * r));
+      c.height = Math.max(1, Math.round(img.height * r));
+      const ctx = c.getContext('2d');
+      if (!keepAlpha) { ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, c.width, c.height); }
+      ctx.drawImage(img, 0, 0, c.width, c.height);
+      cb(keepAlpha ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', 0.85));
+    };
+    img.onerror = () => toast('Gagal membaca gambar.', 'error');
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+/* ================= RENDER: BRAND ================= */
+function renderBrand() {
+  $('#brandName').textContent = settings.name;
+  $('#brandSlogan').textContent = '“' + settings.slogan + '”';
+  $('#footBrand').textContent = settings.name;
+  $('#logoBox').innerHTML = settings.logo ? '<img src="' + settings.logo + '" alt="Logo bimbel">' : DEFAULT_LOGO;
+  document.title = settings.name + ' — Portal Jadwal Tutor';
+}
+
+/* ================= RENDER: DAFTAR TUTOR ================= */
+function cardHTML(t) {
+  return '<article class="tutor-card card">' +
+    '<div class="tc-top">' +
+      '<img class="tc-photo" src="' + avatarSrc(t) + '" alt="Foto ' + esc(t.nama) + '">' +
+      '<div class="tc-id"><h3>' + esc(t.nama) + '</h3>' +
+      '<span class="chip gender">' + (GENDER_LABEL[t.gender] || '-') + '</span></div>' +
+    '</div>' +
+    '<div class="tc-row"><span class="lbl">Mapel</span><div class="chips">' + t.mapel.map(m => '<span class="chip mapel">' + esc(m) + '</span>').join('') + '</div></div>' +
+    '<div class="tc-row"><span class="lbl">Kelas</span><div class="chips"><span class="chip kls">Kelas ' + kelasLabel(t.kelas) + '</span></div></div>' +
+    '<div class="tc-row"><span class="lbl">Program</span><div class="chips">' + t.paket.map(p => '<span class="chip paket">' + esc(p) + '</span>').join('') + '</div></div>' +
+    '<div class="tc-foot">' +
+      '<span class="slotinfo"><strong>' + slotCount(t) + '</strong> slot tersedia / minggu</span>' +
+      '<button class="btn primary sm" data-open-sched="' + t.id + '" type="button">Lihat Jadwal</button>' +
+    '</div>' +
+  '</article>';
+}
+
+function renderTutors() {
+  const list = getFilteredTutors();
+  $('#tutorCount').textContent = 'Menampilkan ' + list.length + ' dari ' + tutors.length + ' tutor';
+  $('#tutorGrid').innerHTML = list.map(cardHTML).join('');
+  $('#emptyState').hidden = list.length > 0;
+}
+
+/* ================= RENDER: TABEL JADWAL ================= */
+function schedTableHTML(t, editable) {
+  let html = '<table class="sched"><thead><tr><th class="time-col">Jam</th>';
+  html += DAYS.map(d => '<th>' + d + '</th>').join('');
+  html += '</tr></thead><tbody>';
+  SLOTS.forEach((m, i) => {
+    html += '<tr><th class="time-col">' + fmt(m) + '</th>';
+    for (let di = 0; di < DAYS.length; di++) {
+      const av = ((t.jadwal && t.jadwal[di]) || []).indexOf(i) >= 0;
+      html += '<td class="' + (av ? 'av' : 'na') + (editable ? ' ed' : '') + '" data-day="' + di + '" data-slot="' + i + '" title="' + DAYS[di] + ' ' + fmt(m) + '–' + fmt(m + 30) + ' (' + (av ? 'Tersedia' : 'Tidak tersedia') + ')">' + (av ? '✓' : '') + '</td>';
+    }
+    html += '</tr>';
+  });
+  html += '</tbody></table>';
+  return html;
+}
+
+const LEGEND_HTML = '<div class="legend">' +
+  '<span class="lg-item"><span class="lg-swatch lg-av"></span> Tersedia</span>' +
+  '<span class="lg-item"><span class="lg-swatch lg-na"></span> Tidak Tersedia</span>' +
+  '<span class="lg-item lg-note-inline">Setiap sel = slot 30 menit (label jam = jam mulai slot).</span>' +
+  '</div>';
+
+function openSchedule(id) {
+  const t = tutors.find(x => x.id === id);
+  if (!t) return;
+  schedTutorId = id;
+  $('#smPhoto').src = avatarSrc(t);
+  $('#smName').textContent = t.nama;
+  $('#smInfo').textContent = [t.mapel.join(', '), 'Kelas ' + kelasLabel(t.kelas), t.paket.join(', ')].join('  •  ');
+  $('#smEditHint').hidden = !canEdit(t);
+  const wrap = $('#smWrap');
+  wrap.dataset.tid = t.id;
+  wrap.innerHTML = schedTableHTML(t, canEdit(t));
+  openModal($('#scheduleModal'));
+}
+
+function openModal(el) { el.classList.add('open'); document.body.classList.add('no-scroll'); }
+function closeModal(el) {
+  el.classList.remove('open');
+  if (!document.querySelector('.modal.open')) document.body.classList.remove('no-scroll');
+}
+
+/* ================= AUTH AREA (TOPBAR) ================= */
+function renderAuthArea() {
+  const el = $('#authArea');
+  if (!session) {
+    el.innerHTML = '<button class="btn light" data-action="login" type="button">Masuk</button>';
+    return;
+  }
+  if (session.role === 'admin') {
+    el.innerHTML = '<span class="chip-user">Masuk sebagai Bimbel (Admin)</span>' +
+      '<button class="btn light sm" data-action="open-panel" type="button">Panel Bimbel</button>' +
+      '<button class="btn outline-light sm" data-action="logout" type="button">Keluar</button>';
+  } else {
+    const t = tutors.find(x => x.id === session.tutorId);
+    el.innerHTML = '<span class="chip-user">Tutor: ' + esc(t ? t.nama : '-') + '</span>' +
+      '<button class="btn light sm" data-action="open-panel" type="button">Panel Tutor</button>' +
+      '<button class="btn outline-light sm" data-action="logout" type="button">Keluar</button>';
+  }
+}
+
+function setSession(s) {
+  session = s;
+  saveJSON(KEY.session, s);
+  closeModal($('#loginModal'));
+  renderAuthArea();
+  openPanel();
+}
+
+function doLogout() {
+  session = null;
+  saveJSON(KEY.session, null);
+  hidePanels();
+  renderAuthArea();
+  toast('Anda telah keluar.');
+}
+
+/* ================= PANEL ================= */
+function openPanel() {
+  if (!session) return;
+  hidePanels();
+  if (session.role === 'admin') {
+    renderAdminPanel();
+    $('#adminPanel').classList.add('open');
+  } else {
+    renderTutorPanel();
+    $('#tutorPanel').classList.add('open');
+  }
+}
+function hidePanels() {
+  $('#adminPanel').classList.remove('open');
+  $('#tutorPanel').classList.remove('open');
+}
+function activateTab(name) {
+  $$('.tab').forEach(x => x.classList.toggle('active', x.dataset.tab === name));
+  $$('.tab-body').forEach(b => b.classList.toggle('active', b.dataset.body === name));
+}
+
+/* ---------- Panel Bimbel ---------- */
+function renderAdminPanel() {
+  activateTab('tutors');
+  renderAdminTutorTable();
+  fillAdmSchedSelect();
+  renderAdminSched();
+  $('#setName').value = settings.name;
+  $('#setSlogan').value = settings.slogan;
+  $('#setLogoPrev').src = settings.logo || DEFAULT_LOGO_URI;
+  pendingLogo = null;
+  $('#tutorFormCard').hidden = true;
+  editingTutorId = null;
+}
+
+function renderAdminTutorTable() {
+  const rows = tutors.map(t =>
+    '<tr>' +
+    '<td><img class="tbl-photo" src="' + avatarSrc(t) + '" alt="Foto ' + esc(t.nama) + '"></td>' +
+    '<td><strong>' + esc(t.nama) + '</strong><div class="tbl-sub">' + (GENDER_LABEL[t.gender] || '-') + '</div></td>' +
+    '<td>' + t.mapel.map(esc).join(', ') + '</td>' +
+    '<td>Kelas ' + kelasLabel(t.kelas) + '</td>' +
+    '<td>' + t.paket.map(esc).join(', ') + '</td>' +
+    '<td>' + esc(t.username) + '<div class="tbl-sub">Pass: ' + esc(t.password) + '</div></td>' +
+    '<td class="actions">' +
+      '<button class="btn ghost sm" data-act="sched" data-id="' + t.id + '" type="button">Jadwal</button>' +
+      '<button class="btn ghost sm" data-act="edit" data-id="' + t.id + '" type="button">Edit</button>' +
+      '<button class="btn danger sm" data-act="del" data-id="' + t.id + '" type="button">Hapus</button>' +
+    '</td>' +
+    '</tr>').join('');
+  $('#admTutorRows').innerHTML = rows || '<tr><td colspan="7" class="tbl-empty">Belum ada tutor. Klik “+ Tambah Tutor” untuk menambahkan.</td></tr>';
+}
+
+function fillAdmSchedSelect() {
+  const sel = $('#admSchedSel');
+  const prev = sel.value;
+  sel.innerHTML = tutors.map(t => '<option value="' + t.id + '">' + esc(t.nama) + '</option>').join('');
+  if (prev && tutors.some(t => t.id === prev)) sel.value = prev;
+  else if (schedTutorId && tutors.some(t => t.id === schedTutorId)) sel.value = schedTutorId;
+}
+
+function renderAdminSched() {
+  const wrap = $('#admSchedWrap');
+  const t = tutors.find(x => x.id === $('#admSchedSel').value);
+  if (!t) { wrap.dataset.tid = ''; wrap.innerHTML = '<p class="note" style="padding:16px">Belum ada tutor terdaftar.</p>'; return; }
+  wrap.dataset.tid = t.id;
+  wrap.innerHTML = schedTableHTML(t, true);
+}
+
+function openTutorForm(id) {
+  editingTutorId = id || null;
+  const card = $('#tutorFormCard');
+  card.hidden = false;
+  card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  $('#tutorForm').reset();
+  pendingPhoto = null;
+  if (id) {
+    const t = tutors.find(x => x.id === id);
+    if (!t) return;
+    $('#tfTitle').textContent = 'Edit Tutor: ' + t.nama;
+    $('#tfNama').value = t.nama;
+    $('#tfUsername').value = t.username;
+    $('#tfPassword').value = t.password;
+    const g = document.querySelector('input[name="tfGender"][value="' + t.gender + '"]');
+    if (g) g.checked = true;
+    $$('#tfMapel input').forEach(i => { i.checked = t.mapel.includes(i.value); });
+    $$('#tfKelas input').forEach(i => { i.checked = t.kelas.includes(i.value); });
+    $$('#tfPaket input').forEach(i => { i.checked = t.paket.includes(i.value); });
+    pendingPhoto = t.foto || '';
+  } else {
+    $('#tfTitle').textContent = 'Tambah Tutor Baru';
+    $$('#tfMapel input,#tfKelas input,#tfPaket input').forEach(i => { i.checked = false; });
+    const g = document.querySelector('input[name="tfGender"]');
+    if (g) g.checked = true;
+  }
+  updatePhotoPrev();
+}
+
+function updatePhotoPrev() {
+  let src;
+  if (pendingPhoto !== null && pendingPhoto !== undefined && pendingPhoto !== '') {
+    src = pendingPhoto;
+  } else {
+    const t = editingTutorId ? tutors.find(x => x.id === editingTutorId) : null;
+    src = (t && t.foto) ? t.foto : PLACEHOLDER_PHOTO;
+  }
+  $('#tfPhotoPrev').src = src || PLACEHOLDER_PHOTO;
+}
+
+/* ---------- Panel Tutor ---------- */
+function renderTutorPanel() {
+  const t = tutors.find(x => x.id === session.tutorId);
+  if (!t) { doLogout(); return; }
+  $('#tutorPanelBody').innerHTML =
+    '<div class="welcome-card card">' +
+      '<img class="tc-photo" src="' + avatarSrc(t) + '" alt="Foto ' + esc(t.nama) + '">' +
+      '<div>' +
+        '<h3>Selamat datang, ' + esc(t.nama) + '</h3>' +
+        '<p class="note" style="margin-top:0">Anda masuk sebagai tutor. Anda hanya dapat mengubah <strong>ketersediaan jadwal</strong> Anda sendiri.</p>' +
+        '<div class="chips mt16">' +
+          t.mapel.map(m => '<span class="chip mapel">' + esc(m) + '</span>').join('') +
+          '<span class="chip kls">Kelas ' + kelasLabel(t.kelas) + '</span>' +
+          t.paket.map(p => '<span class="chip paket">' + esc(p) + '</span>').join('') +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="edit-hint mt16">Klik sel jadwal untuk menandai waktu Anda tersedia (centang) atau tidak tersedia (kosong/bergaris). Perubahan tersimpan otomatis.</div>' +
+    LEGEND_HTML +
+    '<div class="sched-wrap tall" data-tid="' + t.id + '">' + schedTableHTML(t, true) + '</div>';
+}
+
+/* ================= POPULATE DROPDOWN & CHIPS ================= */
+$('#filterPaket').insertAdjacentHTML('beforeend', PAKET.map(p => '<option value="' + esc(p) + '">' + esc(p) + '</option>').join(''));
+$('#filterKelas').insertAdjacentHTML('beforeend', KELAS.map(k => '<option value="' + k + '">Kelas ' + k + '</option>').join(''));
+$('#filterMapel').insertAdjacentHTML('beforeend', MAPPEL.map(m => '<option value="' + esc(m) + '">' + esc(m) + '</option>').join(''));
+$('#tfMapel').innerHTML = MAPPEL.map(m => '<label class="check-chip"><input type="checkbox" value="' + esc(m) + '"><span>' + esc(m) + '</span></label>').join('');
+$('#tfKelas').innerHTML = KELAS.map(k => '<label class="check-chip"><input type="checkbox" value="' + k + '"><span>Kelas ' + k + '</span></label>').join('');
+$('#tfPaket').innerHTML = PAKET.map(p => '<label class="check-chip"><input type="checkbox" value="' + esc(p) + '"><span>' + esc(p) + '</span></label>').join('');
+
+/* ================= EVENT: FILTER ================= */
+$('#filterPaket').addEventListener('change', e => { filters.paket = e.target.value; renderTutors(); });
+$('#filterKelas').addEventListener('change', e => { filters.kelas = e.target.value; renderTutors(); });
+$('#filterMapel').addEventListener('change', e => { filters.mapel = e.target.value; renderTutors(); });
+$('#filterGender').addEventListener('change', e => { filters.gender = e.target.value; renderTutors(); });
+function resetFilters() {
+  filters.paket = filters.kelas = filters.mapel = filters.gender = '';
+  $('#filterPaket').value = '';
+  $('#filterKelas').value = '';
+  $('#filterMapel').value = '';
+  $('#filterGender').value = '';
+  renderTutors();
+}
+$('#resetFilters').addEventListener('click', resetFilters);
+$('#resetFilters2').addEventListener('click', resetFilters);
+
+/* ================= EVENT: KLIK GLOBAL (delegasi) ================= */
+document.addEventListener('click', e => {
+  const open = e.target.closest('[data-open-sched]');
+  if (open) { openSchedule(open.dataset.openSched); return; }
+
+  const act = e.target.closest('[data-action]');
+  if (act) {
+    const a = act.dataset.action;
+    if (a === 'login') {
+      $('#loginError').hidden = true;
+      $('#loginForm').reset();
+      openModal($('#loginModal'));
+      setTimeout(() => { $('#loginUser').focus(); }, 60);
+    } else if (a === 'open-panel') {
+      openPanel();
+    } else if (a === 'logout') {
+      doLogout();
+    }
+    return;
+  }
+
+  const cm = e.target.closest('[data-close-modal]');
+  if (cm) { closeModal($('#' + cm.dataset.closeModal)); return; }
+
+  if (e.target.closest('[data-close-panel]')) { hidePanels(); return; }
+
+  // Ubah ketersediaan jadwal (klik sel yang bisa diedit)
+  const td = e.target.closest('td.ed');
+  if (td) {
+    const wrap = td.closest('.sched-wrap');
+    if (!wrap || !wrap.dataset.tid) return;
+    const t = tutors.find(x => x.id === wrap.dataset.tid);
+    if (!t || !canEdit(t)) return;
+    const di = +td.dataset.day, si = +td.dataset.slot;
+    const arr = t.jadwal[di] || (t.jadwal[di] = []);
+    const ix = arr.indexOf(si);
+    if (ix >= 0) { arr.splice(ix, 1); td.classList.remove('av'); td.classList.add('na'); td.textContent = ''; }
+    else { arr.push(si); td.classList.remove('na'); td.classList.add('av'); td.textContent = '✓'; }
+    saveJSON(KEY.tutors, tutors);
+    renderTutors();
+  }
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    const m = document.querySelector('.modal.open');
+    if (m) { closeModal(m); return; }
+    hidePanels();
+  }
+});
+
+$$('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m) closeModal(m); }));
+
+/* ================= EVENT: LOGIN ================= */
+$('#loginForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const u = $('#loginUser').value.trim().toLowerCase();
+  const p = $('#loginPass').value;
+  if (u === ADMIN_CRED.username && p === ADMIN_CRED.password) {
+    $('#loginError').hidden = true;
+    setSession({ role: 'admin' });
+    toast('Selamat datang, Bimbel!');
+    return;
+  }
+  const t = tutors.find(x => x.username && String(x.username).toLowerCase() === u && String(x.password) === p);
+  if (t) {
+    $('#loginError').hidden = true;
+    setSession({ role: 'tutor', tutorId: t.id });
+    toast('Selamat datang, ' + t.nama + '!');
+  } else {
+    $('#loginError').hidden = false;
+  }
+});
+
+/* ================= EVENT: PANEL ADMIN ================= */
+$$('.tab').forEach(tb => tb.addEventListener('click', () => {
+  activateTab(tb.dataset.tab);
+  if (tb.dataset.tab === 'sched') renderAdminSched();
+}));
+
+$('#admSchedSel').addEventListener('change', renderAdminSched);
+
+$('#admTutorRows').addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (!b) return;
+  const id = b.dataset.id;
+  if (b.dataset.act === 'sched') {
+    openSchedule(id);
+  } else if (b.dataset.act === 'edit') {
+    openTutorForm(id);
+  } else if (b.dataset.act === 'del') {
+    const t = tutors.find(x => x.id === id);
+    if (!t) return;
+    if (!confirm('Hapus tutor "' + t.nama + '" beserta seluruh jadwalnya?')) return;
+    tutors = tutors.filter(x => x.id !== id);
+    saveJSON(KEY.tutors, tutors);
+    renderAdminTutorTable();
+    fillAdmSchedSelect();
+    renderAdminSched();
+    renderTutors();
+    toast('Tutor dihapus.');
+  }
+});
+
+$('#btnAddTutor').addEventListener('click', () => openTutorForm(null));
+$('#tfCancel').addEventListener('click', () => { $('#tutorFormCard').hidden = true; editingTutorId = null; });
+
+$('#tfPhoto').addEventListener('change', e => {
+  pickImage(e.target.files[0], 300, false, uri => { pendingPhoto = uri; updatePhotoPrev(); });
+  e.target.value = '';
+});
+$('#tfPhotoClear').addEventListener('click', () => { pendingPhoto = ''; updatePhotoPrev(); });
+
+$('#tutorForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const nama = $('#tfNama').value.trim();
+  const username = $('#tfUsername').value.trim();
+  const password = $('#tfPassword').value;
+  const gEl = document.querySelector('input[name="tfGender"]:checked');
+  const gender = gEl ? gEl.value : 'L';
+  const mapel = $$('#tfMapel input:checked').map(i => i.value);
+  const kelas = $$('#tfKelas input:checked').map(i => i.value);
+  const paket = $$('#tfPaket input:checked').map(i => i.value);
+
+  if (!nama || !username || !password) { toast('Nama, username, dan password wajib diisi.', 'error'); return; }
+  if (!mapel.length || !kelas.length || !paket.length) { toast('Pilih minimal satu mapel, kelas, dan program.', 'error'); return; }
+  const uname = username.toLowerCase();
+  if (tutors.some(t => t.username && String(t.username).toLowerCase() === uname && t.id !== editingTutorId)) { toast('Username sudah dipakai tutor lain.', 'error'); return; }
+  if (uname === ADMIN_CRED.username.toLowerCase()) { toast('Username tidak boleh sama dengan akun bimbel.', 'error'); return; }
+
+  if (editingTutorId) {
+    const t = tutors.find(x => x.id === editingTutorId);
+    if (!t) return;
+    Object.assign(t, { nama, gender, mapel, kelas, paket, username, password });
+    if (pendingPhoto !== null && pendingPhoto !== undefined) t.foto = pendingPhoto;
+    toast('Data tutor diperbarui.');
+  } else {
+    tutors.push({ id: 'tut_' + Date.now(), nama, gender, foto: pendingPhoto || '', mapel, kelas, paket, username, password, jadwal: emptyJadwal() });
+    toast('Tutor baru ditambahkan. Atur jadwalnya di tab “Jadwal Tutor”.');
+  }
+  saveJSON(KEY.tutors, tutors);
+  pendingPhoto = null;
+  editingTutorId = null;
+  $('#tutorFormCard').hidden = true;
+  renderAdminTutorTable();
+  fillAdmSchedSelect();
+  renderAdminSched();
+  renderTutors();
+});
+
+$('#settingsForm').addEventListener('submit', e => {
+  e.preventDefault();
+  settings.name = $('#setName').value.trim() || DEFAULT_SETTINGS.name;
+  settings.slogan = $('#setSlogan').value.trim() || DEFAULT_SETTINGS.slogan;
+  if (pendingLogo !== null && pendingLogo !== undefined) settings.logo = pendingLogo;
+  saveJSON(KEY.settings, settings);
+  pendingLogo = null;
+  renderBrand();
+  toast('Pengaturan tersimpan.');
+});
+$('#setLogo').addEventListener('change', e => {
+  pickImage(e.target.files[0], 256, true, uri => { pendingLogo = uri; $('#setLogoPrev').src = uri; });
+  e.target.value = '';
+});
+$('#setLogoDefault').addEventListener('click', () => { pendingLogo = ''; $('#setLogoPrev').src = DEFAULT_LOGO_URI; });
+
+/* ================= BOOT ================= */
+renderBrand();
+renderTutors();
+renderAuthArea();
+
+
+</script>
+
+</body>
+</html>
