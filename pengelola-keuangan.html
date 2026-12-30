@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NAMA PENGGUNA’S MONEY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#090F15;
+  --surface:#262E36;
+  --surface2:#2f3841;
+  --text:#D3D1CE;
+  --muted:#B3B7BA;
+  --accent:#D3D1CE;
+  --accent-text:#090F15;
+  --accent2:#6C6D74;
+  --border:rgba(211,209,206,.14);
+  --glow:rgba(179,183,186,.08);
+  --ok:#9DB89A;
+  --warn:#D9B26E;
+  --danger:#C9806F;
+  --radius:16px;
+}
+html{color-scheme:dark}
+body{
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  font-size:15px;line-height:1.55;color:var(--text);min-height:100vh;
+  background:
+    radial-gradient(900px 500px at 85% -10%, var(--glow), transparent 60%),
+    radial-gradient(700px 420px at -10% 110%, var(--glow), transparent 60%),
+    var(--bg);
+  background-attachment:fixed;
+}
+.hidden{display:none!important}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px 70px}
+
+/* ---------- Buttons ---------- */
+.btn{border:1px solid var(--border);background:var(--surface2);color:var(--text);
+  border-radius:12px;padding:11px 18px;font:inherit;font-weight:600;font-size:14px;
+  cursor:pointer;transition:transform .15s,border-color .2s,opacity .2s}
+.btn:hover{border-color:var(--muted);transform:translateY(-1px)}
+.btn.primary{background:var(--accent);color:var(--accent-text);border-color:transparent}
+.btn.primary:hover{opacity:.88}
+.btn.danger-ghost{color:var(--danger);border-color:rgba(201,128,111,.4);background:transparent}
+.btn.danger-ghost:hover{border-color:var(--danger)}
+.btn.tiny{padding:6px 12px;font-size:12px;border-radius:9px}
+.btn.icon{padding:9px 13px;font-size:16px;line-height:1}
+
+/* ---------- Fields ---------- */
+.field{display:block;text-align:left;margin-bottom:14px;font-size:11px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.field input,.field select{width:100%;margin-top:6px;background:var(--surface2);
+  border:1px solid var(--border);border-radius:12px;padding:12px 14px;color:var(--text);
+  font:inherit;font-size:15px;letter-spacing:normal;text-transform:none;font-weight:400;
+  outline:none;transition:border-color .2s}
+.field input:focus,.field select:focus{border-color:var(--accent)}
+.field input::placeholder{color:var(--muted);opacity:.6}
+.form-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;align-items:end}
+.form-row .field{margin-bottom:0}
+.form-row .btn{height:47px}
+.hint{font-size:12.5px;color:var(--muted);margin-top:12px}
+input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px;cursor:pointer}
+input[type=color]{width:100%;height:44px;border:1px solid var(--border);border-radius:10px;
+  background:var(--surface2);padding:4px;cursor:pointer}
+.check{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted);
+  cursor:pointer;white-space:nowrap;font-weight:500}
+
+/* ---------- Login ---------- */
+#loginScreen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+  padding:20px;z-index:60;background:inherit}
+.login-card{width:min(430px,94vw);background:var(--surface);border:1px solid var(--border);
+  border-radius:24px;padding:44px 36px 38px;box-shadow:0 30px 90px rgba(0,0,0,.5);text-align:center}
+.login-brand{font-family:'Playfair Display',serif;font-size:46px;font-style:italic;font-weight:700;letter-spacing:.01em}
+.login-sub{color:var(--muted);font-size:11px;letter-spacing:.3em;text-transform:uppercase;margin:8px 0 30px}
+.login-err{color:var(--danger);font-size:13px;min-height:20px;margin-bottom:8px;font-weight:500}
+.login-note{font-size:11.5px;color:var(--muted);margin-top:20px;letter-spacing:.06em}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.shake{animation:shake .45s}
+
+/* ---------- Topbar & tabs ---------- */
+.topbar{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;padding:30px 0 20px;flex-wrap:wrap}
+.brand-sub{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.brand{font-family:'Playfair Display',serif;font-style:italic;font-weight:700;
+  font-size:clamp(28px,5vw,46px);letter-spacing:.01em;line-height:1.1}
+.top-actions{display:flex;gap:10px}
+.tabs{display:flex;gap:8px;padding-bottom:20px;flex-wrap:wrap}
+.tab-btn{background:transparent;border:1px solid var(--border);color:var(--muted);
+  padding:10px 20px;border-radius:999px;font:inherit;font-size:12.5px;font-weight:600;
+  letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:.2s}
+.tab-btn:hover{color:var(--text);border-color:var(--muted)}
+.tab-btn.active{background:var(--accent);color:var(--accent-text);border-color:transparent}
+.tab{display:none}
+.tab.active{display:block;animation:fade .3s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ---------- Cards & stats ---------- */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:22px;margin-bottom:18px;box-shadow:0 12px 34px rgba(0,0,0,.18)}
+.card h2{font-family:'Playfair Display',serif;font-size:23px;margin-bottom:14px;font-weight:700}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;margin-bottom:18px}
+.stat{margin-bottom:0}
+.stat-label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.stat-value{font-family:'Playfair Display',serif;font-size:30px;margin-top:6px;font-weight:600}
+.stat-sub{font-size:12px;color:var(--muted);margin-top:5px}
+
+/* ---------- Tables ---------- */
+.table-wrap{overflow-x:auto;margin-top:16px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  text-align:left;padding:10px 12px;border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:11px 12px;border-bottom:1px solid var(--border);vertical-align:middle}
+tbody tr:hover td{background:var(--glow)}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.empty{text-align:center;color:var(--muted);font-style:italic;padding:24px 12px!important}
+.row-done td{opacity:.65}
+.neg{color:var(--danger)}
+.pos{color:var(--ok)}
+.rk-label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.rk-val{font-family:'Playfair Display',serif;font-size:21px;font-weight:600}
+
+/* ---------- Badges ---------- */
+.badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;
+  font-size:12px;font-weight:600;white-space:nowrap}
+.badge.ok{color:var(--ok);background:rgba(157,184,154,.13);border:1px solid rgba(157,184,154,.35)}
+.badge.warn{color:var(--warn);background:rgba(217,178,110,.13);border:1px solid rgba(217,178,110,.35)}
+.badge.danger{color:var(--danger);background:rgba(201,128,111,.13);border:1px solid rgba(201,128,111,.4)}
+.fund-badge{display:inline-block;padding:3px 11px;border-radius:999px;font-size:12px;font-weight:600;
+  background:var(--surface2);border:1px solid var(--border);color:var(--text)}
+.cat-badge{display:inline-block;padding:3px 11px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.cat-badge.wajib{background:rgba(108,109,116,.45);color:var(--text)}
+.cat-badge.opsional{border:1px dashed var(--muted);color:var(--muted);background:transparent}
+.cat-badge.reward{background:rgba(217,178,110,.15);color:var(--warn);border:1px solid rgba(217,178,110,.35)}
+.tag{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  border:1px solid var(--border);padding:2px 8px;border-radius:999px;margin-left:7px;white-space:nowrap}
+
+/* ---------- Progress ---------- */
+.progress{height:9px;background:var(--surface2);border-radius:99px;overflow:hidden;margin:12px 0 9px}
+.progress .bar,.mini-bar{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width .4s}
+.bar.ok,.mini-bar.ok{background:var(--ok)}
+.bar.warn,.mini-bar.warn{background:var(--warn)}
+.bar.danger,.mini-bar.danger{background:var(--danger)}
+.mini-progress{height:6px;background:var(--surface2);border-radius:99px;overflow:hidden;min-width:110px}
+.pct{font-size:12px;color:var(--muted);display:block;margin-top:5px}
+.pct.ok{color:var(--ok)}.pct.warn{color:var(--warn)}.pct.danger{color:var(--danger)}
+
+/* ---------- Wishlist ---------- */
+.wish-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:14px}
+.wish{display:flex;flex-direction:column;margin-bottom:0}
+.wish-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.wish-top h3{font-family:'Playfair Display',serif;font-size:20px;font-weight:600;line-height:1.25}
+.wish-price{font-size:18px;color:var(--muted);margin-top:2px}
+.wish.done{opacity:.8}
+.wish.done .wish-price{text-decoration:line-through}
+.wish-meta{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);gap:8px}
+.wish-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px;gap:8px}
+
+/* ---------- Modal ---------- */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;
+  justify-content:center;padding:20px;z-index:70;backdrop-filter:blur(4px)}
+.modal-card{width:min(540px,94vw);background:var(--surface);border:1px solid var(--border);
+  border-radius:20px;padding:28px;max-height:92vh;overflow:auto;box-shadow:0 30px 90px rgba(0,0,0,.5)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.modal-head h2{font-family:'Playfair Display',serif;font-size:24px}
+.palette-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:6px 0 4px}
+.color-field span{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted);margin:7px 0 2px;font-weight:600}
+.mode-row{display:flex;gap:8px;flex-wrap:wrap}
+.mode-row .btn.active{background:var(--accent);color:var(--accent-text);border-color:transparent}
+.modal-foot{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.footnote{text-align:center;color:var(--muted);font-size:12px;margin-top:26px;letter-spacing:.04em}
+
+@media (max-width:560px){
+  .card{padding:16px}
+  .stat-value{font-size:25px}
+  .brand{font-size:30px}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= LOGIN ================= -->
+<div id="loginScreen">
+  <form class="login-card" id="loginForm" autocomplete="off">
+    <div class="login-brand">Money</div>
+    <div class="login-sub">Personal Finance Tracker</div>
+    <div class="login-err" id="loginError"></div>
+    <label class="field">Username
+      <input id="loginUser" type="text" required placeholder="masukkan username">
+    </label>
+    <label class="field">Password
+      <input id="loginPass" type="password" required placeholder="masukkan password">
+    </label>
+    <button class="btn primary" type="submit" style="width:100%;margin-top:8px">Masuk</button>
+    <div class="login-note">Akses terbatas — hanya untuk pemilik</div>
+  </form>
+</div>
+
+<!-- ================= APP ================= -->
+<div id="app" class="hidden">
+  <div class="wrap">
+    <header class="topbar">
+      <div>
+        <div class="brand-sub">Personal Finance Tracker</div>
+        <h1 class="brand" id="appTitle">NAMA PENGGUNA’S MONEY</h1>
+      </div>
+      <div class="top-actions">
+        <button class="btn icon" id="settingsBtn" title="Pengaturan">⚙︎</button>
+        <button class="btn" id="logoutBtn">Keluar</button>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="wishlist">Wishlist</button>
+      <button class="tab-btn" data-tab="plan">Rancangan 1 Bulan</button>
+      <button class="tab-btn" data-tab="rekap">Rekap Pemasukan &amp; Pengeluaran</button>
+    </nav>
+
+    <!-- ============ TAB WISHLIST ============ -->
+    <section class="tab active" id="tab-wishlist">
+      <div class="stat-grid">
+        <div class="card stat">
+          <div class="stat-label">Saldo Tabungan Tersedia</div>
+          <div class="stat-value" id="wishSaldo">Rp0</div>
+          <div class="stat-sub" id="wishSaldoSub"></div>
+        </div>
+        <div class="card stat">
+          <div class="stat-label">Total Dana Tabungan Terkumpul</div>
+          <div class="stat-value" id="wishTotal">Rp0</div>
+          <div class="stat-sub">Dari pengeluaran berjenis “Tabungan” di menu Rekap</div>
+        </div>
+        <div class="card stat">
+          <div class="stat-label">Dipakai Wishlist Tercapai</div>
+          <div class="stat-value" id="wishUsed">Rp0</div>
+          <div class="stat-sub">Otomatis dikurangi saat wishlist dicentang</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Tambah Wishlist</h2>
+        <form class="form-row" id="wishForm">
+          <label class="field">Nama Wishlist<input id="wishName" type="text" required placeholder="misal: Sepatu baru"></label>
+          <label class="field">Harga (Rp)<input id="wishPrice" type="number" min="0" step="any" required placeholder="500000"></label>
+          <label class="field">Alokasi Tabungan (%)<input id="wishAlloc" type="number" min="0" max="100" step="0.5" required placeholder="20"></label>
+          <button class="btn primary" type="submit">+ Tambah</button>
+        </form>
+        <p class="hint">Terkumpul dihitung dari <b>alokasi % × saldo tabungan</b>. Saldo tabungan = total pengeluaran berjenis “Tabungan” pada menu Rekap, dikurangi harga wishlist yang sudah dicentang tercapai.</p>
+        <p class="hint" id="wishAllocNote" style="margin-top:4px"></p>
+      </div>
+
+      <div class="wish-grid" id="wishList"></div>
+    </section>
+
+    <!-- ============ TAB RANCANGAN 1 BULAN ============ -->
+    <section class="tab" id="tab-plan">
+      <div class="card">
+        <h2>Rencana Pemasukan Bulan Ini</h2>
+        <form class="form-row" id="planIncForm">
+          <label class="field">Nama Sumber Pemasukan<input id="piName" type="text" required placeholder="misal: Gaji"></label>
+          <label class="field">Tanggal Masuk<input id="piDate" type="date" required></label>
+          <label class="field">Besar (Rp)<input id="piAmount" type="number" min="0" step="any" required placeholder="2000000"></label>
+          <label class="field">Masuk ke Sumber Dana
+            <select id="piFund"><option>BRI</option><option>Gopay</option><option>CASH</option></select>
+          </label>
+          <button class="btn primary" type="submit">+ Tambah</button>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th>Sumber</th><th>Tanggal Masuk</th><th class="num">Besar</th>
+              <th>Sumber Dana</th><th>Status</th><th></th>
+            </tr></thead>
+            <tbody id="planIncBody"></tbody>
+          </table>
+        </div>
+        <p class="hint">Centang <b>“Sudah masuk”</b> untuk mencatatkan pemasukan secara otomatis ke menu Rekap sesuai sumber dana yang dipilih. Hapus centang untuk menariknya kembali.</p>
+      </div>
+
+      <div class="card">
+        <h2>Rencana Pengeluaran Bulan Ini</h2>
+        <form class="form-row" id="planExpForm">
+          <label class="field">Nama Pengeluaran<input id="peName" type="text" required placeholder="misal: Makan"></label>
+          <label class="field">Tipe Rencana
+            <select id="peMode"><option value="percent">Persentase dari pemasukan</option><option value="fixed">Besar pengeluaran (nominal)</option></select>
+          </label>
+          <label class="field"><span id="peValueText">Persentase (%)</span><input id="peValue" type="number" min="0" step="any" required placeholder="20"></label>
+          <label class="field">Kategori
+            <select id="peCat"><option value="wajib">Wajib</option><option value="opsional">Opsional</option><option value="reward">Self Reward</option></select>
+          </label>
+          <button class="btn primary" type="submit">+ Tambah</button>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th>Nama (Jenis)</th><th>Rencana</th><th class="num">Nominal</th>
+              <th>Kategori</th><th class="num">Terpakai</th><th>Terpakai (%)</th><th></th>
+            </tr></thead>
+            <tbody id="planExpBody"></tbody>
+          </table>
+        </div>
+        <p class="hint" id="planSummary"></p>
+        <p class="hint" style="margin-top:4px">Nama pengeluaran otomatis menjadi kategori <b>“jenis”</b> di menu Rekap. Persentase dihitung dari total pemasukan tercatat; persen terpakai dihitung dari data pengeluaran di menu Rekap.</p>
+      </div>
+    </section>
+
+    <!-- ============ TAB REKAP ============ -->
+    <section class="tab" id="tab-rekap">
+      <div class="card" style="padding-bottom:14px">
+        <div class="form-row" style="grid-template-columns:1fr auto;align-items:center">
+          <label class="field" style="margin-bottom:0">Filter Bulan
+            <select id="rekapMonth" style="min-width:220px"><option value="all">Semua Waktu</option></select>
+          </label>
+          <div class="stat-sub" id="rekapScope"></div>
+        </div>
+      </div>
+
+      <div class="stat-grid" id="fundCards"></div>
+
+      <div class="card">
+        <h2>Data Pemasukan</h2>
+        <form class="form-row" id="incForm">
+          <label class="field">Sumber<input id="riSource" type="text" required placeholder="misal: Gaji"></label>
+          <label class="field">Tanggal<input id="riDate" type="date" required></label>
+          <label class="field">Besar Pemasukkan (Rp)<input id="riAmount" type="number" min="0" step="any" required placeholder="1000000"></label>
+          <label class="field">Masuk ke Sumber Dana
+            <select id="riFund"><option>BRI</option><option>Gopay</option><option>CASH</option></select>
+          </label>
+          <button class="btn primary" type="submit">+ Tambah</button>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th>Tanggal</th><th>Sumber</th><th class="num">Besar Pemasukkan</th><th>Sumber Dana</th><th></th>
+            </tr></thead>
+            <tbody id="incBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Data Pengeluaran</h2>
+        <form class="form-row" id="expForm">
+          <label class="field">Tanggal<input id="reDate" type="date" required></label>
+          <label class="field">Jenis Pengeluaran<input id="reJenis" type="text" list="jenisList" required placeholder="pilih / ketik jenis"></label>
+          <label class="field">Harga (Rp)<input id="reAmount" type="number" min="0" step="any" required placeholder="50000"></label>
+          <label class="field">Sumber Dana
+            <select id="reFund"><option>BRI</option><option>Gopay</option><option>CASH</option></select>
+          </label>
+          <button class="btn primary" type="submit">+ Tambah</button>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th>Tanggal</th><th>Jenis Pengeluaran</th><th class="num">Harga</th><th>Sumber Dana</th><th></th>
+            </tr></thead>
+            <tbody id="expBody"></tbody>
+          </table>
+        </div>
+        <p class="hint">Gunakan jenis <b>“Tabungan”</b> untuk menabung — otomatis menambah saldo tabungan di menu Wishlist. Jenis lain mengikuti nama rencana pengeluaran di menu Rancangan.</p>
+      </div>
+
+      <div class="card">
+        <h2>Tarik Tunai (BRI → CASH)</h2>
+        <form class="form-row" id="wdForm">
+          <label class="field">Tanggal<input id="wdDate" type="date" required></label>
+          <label class="field">Jumlah (Rp)<input id="wdAmount" type="number" min="0" step="any" required placeholder="200000"></label>
+          <label class="field">Keterangan<input id="wdNote" type="text" placeholder="opsional"></label>
+          <button class="btn primary" type="submit">+ Catat Tarik Tunai</button>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tanggal</th><th class="num">Jumlah</th><th>Keterangan</th><th></th></tr></thead>
+            <tbody id="wdBody"></tbody>
+          </table>
+        </div>
+        <p class="hint" id="wdTotal"></p>
+        <p class="hint" style="margin-top:4px">Setiap tarik tunai otomatis <b>mengurangi saldo BRI</b> dan <b>menambah saldo CASH</b>.</p>
+      </div>
+
+      <div class="card">
+        <h2>Rekap Total</h2>
+        <div class="table-wrap">
+          <table>
+            <tbody id="rekapBody"></tbody>
+          </table>
+        </div>
+        <p class="hint">Saldo tiap sumber dana di atas dihitung dari seluruh data (semua waktu). Tabel rekap mengikuti filter bulan yang dipilih.</p>
+      </div>
+    </section>
+
+    <div class="footnote">Data tersimpan otomatis di browser ini (localStorage) — jangan lupa backup.</div>
+  </div>
+</div>
+
+<!-- ================= SETTINGS MODAL ================= -->
+<div class="modal hidden" id="settingsModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2>Pengaturan</h2>
+      <button class="btn icon" id="closeSettings">✕</button>
+    </div>
+    <label class="field">Nama Pengguna (judul aplikasi)
+      <input id="setName" type="text" placeholder="misal: ANANDANBLA">
+    </label>
+    <div class="field" style="margin-bottom:6px">Mode Tampilan</div>
+    <div class="mode-row">
+      <button class="btn" data-mode="dark">Midnight (Gelap)</button>
+      <button class="btn" data-mode="light">Arctic (Terang)</button>
+    </div>
+    <div class="palette-grid">
+      <div class="color-field"><span>Midnight</span><input type="color" id="cMidnight"></div>
+      <div class="color-field"><span>Charcoal</span><input type="color" id="cSlate"></div>
+      <div class="color-field"><span>Apres Ski</span><input type="color" id="cApres"></div>
+      <div class="color-field"><span>Slopes</span><input type="color" id="cSlopes"></div>
+      <div class="color-field"><span>Arctic</span><input type="color" id="cArctic"></div>
+    </div>
+    <p class="hint" style="margin-top:8px">Palet warna diambil dari referensi: Arctic #D3D1CE · Apres Ski #6C6D74 · Slopes #B3B7BA · Midnight #090F15 · Charcoal #262E36. Semua bisa diubah sesuai selera.</p>
+    <div class="modal-foot">
+      <button class="btn danger-ghost" id="resetData">Reset Semua Data</button>
+      <button class="btn primary" id="doneSettings">Selesai</button>
+    </div>
+  </div>
+</div>
+
+<datalist id="jenisList"></datalist>
+
+<script>
+'use strict';
+/* =====================================================
+   PENGELola KEUANGAN — single file app
+   ===================================================== */
+const AUTH_USER = 'anandanbla';
+const AUTH_PASS = 'bimantara10';
+const KEY = 'pengelolaKeuanganV1';
+
+const DEFAULT_STATE = {
+  name: 'NAMA PENGGUNA',
+  theme: { mode:'dark', midnight:'#090F15', slate:'#262E36', apres:'#6C6D74', slopes:'#B3B7BA', arctic:'#D3D1CE' },
+  planIncomes: [],   // {id,name,date,amount,fund,checked}
+  planExpenses: [],  // {id,name,mode:'percent'|'fixed',value,category:'wajib'|'opsional'|'reward'}
+  incomes: [],       // {id,date,source,amount,fund,planId|null}
+  expenses: [],      // {id,date,jenis,amount,fund}
+  withdrawals: [],   // {id,date,amount,note}
+  wishlist: []       // {id,name,price,alloc,done}
+};
+
+const clone = o => JSON.parse(JSON.stringify(o));
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now()+'-'+Math.random().toString(16).slice(2));
+const todayISO = () => { const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => { n = Math.round(Number(n)||0); return (n<0?'-':'') + 'Rp' + Math.abs(n).toLocaleString('id-ID'); };
+const pctf = n => { n = Number(n)||0; const r = Math.round(n*10)/10; return (Number.isInteger(r)? r.toFixed(0) : r.toFixed(1)) + '%'; };
+const SHORT_MONTHS = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const fdate = d => { if(!d) return '-'; const p = d.split('-'); return p.length===3 ? (p[2]+' '+SHORT_MONTHS[+p[1]-1]+' '+p[0]) : d; };
+const CAT_LABEL = { wajib:'Wajib', opsional:'Opsional', reward:'Self Reward' };
+
+/* ---------- state ---------- */
+let state = loadState();
+let rekapMonth = 'all';
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(!raw) return clone(DEFAULT_STATE);
+    const s = JSON.parse(raw);
+    return Object.assign(clone(DEFAULT_STATE), s, { theme: Object.assign(clone(DEFAULT_STATE.theme), s.theme||{}) });
+  }catch(e){ return clone(DEFAULT_STATE); }
+}
+function save(){ localStorage.setItem(KEY, JSON.stringify(state)); }
+
+/* ---------- color utils & theme ---------- */
+function hexToRgb(h){
+  h = String(h||'').replace('#','');
+  if(h.length===3) h = h.split('').map(c=>c+c).join('');
+  const n = parseInt(h,16);
+  if(isNaN(n)) return [0,0,0];
+  return [(n>>16)&255, (n>>8)&255, n&255];
+}
+function mix(a,b,t){
+  const A=hexToRgb(a), B=hexToRgb(b);
+  return '#'+[0,1,2].map(i=>Math.round(A[i]*(1-t)+B[i]*t).toString(16).padStart(2,'0')).join('');
+}
+function rgba(h,a){ const[r,g,b]=hexToRgb(h); return 'rgba('+r+','+g+','+b+','+a+')'; }
+
+function applyTheme(){
+  const t = state.theme, r = document.documentElement.style;
+  let v;
+  if(t.mode === 'light'){
+    v = {
+      '--bg': t.arctic,
+      '--surface': mix(t.arctic,'#ffffff',.72),
+      '--surface2': mix(t.arctic,'#ffffff',.4),
+      '--text': t.midnight,
+      '--muted': mix(t.apres, t.midnight, .5),
+      '--accent': t.midnight,
+      '--accent-text': t.arctic,
+      '--accent2': t.apres,
+      '--border': rgba(t.midnight,.15),
+      '--glow': rgba(t.slopes,.28)
+    };
+  }else{
+    v = {
+      '--bg': t.midnight,
+      '--surface': t.slate,
+      '--surface2': mix(t.slate,'#ffffff',.07),
+      '--text': t.arctic,
+      '--muted': t.slopes,
+      '--accent': t.arctic,
+      '--accent-text': t.midnight,
+      '--accent2': t.apres,
+      '--border': rgba(t.arctic,.15),
+      '--glow': rgba(t.slopes,.09)
+    };
+  }
+  for(const k in v) r.setProperty(k, v[k]);
+  r.setProperty('color-scheme', t.mode === 'light' ? 'light' : 'dark');
+}
+
+/* ---------- computations ---------- */
+function totalIncome(){ return state.incomes.reduce((s,i)=>s+(Number(i.amount)||0),0); }
+function totalExpense(){ return state.expenses.reduce((s,e)=>s+(Number(e.amount)||0),0); }
+function tabunganTotal(){ return state.expenses.filter(e=>e.jenis==='Tabungan').reduce((s,e)=>s+(Number(e.amount)||0),0); }
+function tabunganUsed(){ return state.wishlist.filter(w=>w.done).reduce((s,w)=>s+(Number(w.price)||0),0); }
+function saldoTabungan(){ return tabunganTotal() - tabunganUsed(); }
+function wdSum(){ return state.withdrawals.reduce((s,w)=>s+(Number(w.amount)||0),0); }
+function fundBalance(f){
+  let v = state.incomes.filter(i=>i.fund===f).reduce((s,i)=>s+(Number(i.amount)||0),0)
+        - state.expenses.filter(e=>e.fund===f).reduce((s,e)=>s+(Number(e.amount)||0),0);
+  if(f==='BRI')  v -= wdSum();
+  if(f==='CASH') v += wdSum();
+  return v;
+}
+function planNominal(p){
+  if(p.mode === 'percent') return Math.round((Number(p.value)||0)/100 * totalIncome());
+  return Math.round(Number(p.value)||0);
+}
+
+/* ---------- wishlist helpers ---------- */
+function wishStatus(w, terkumpul){
+  if(w.done) return { cls:'ok', txt:'Tercapai 🎉' };
+  const r = (Number(w.price)||0) > 0 ? terkumpul/Number(w.price) : 0;
+  if(r >= 1)   return { cls:'ok',     txt:'Uang Cukup ✓' };
+  if(r >= 0.7) return { cls:'warn',   txt:'Sedikit Lagi, Semangat! 💪' };
+  return { cls:'danger', txt:'Belum Cukup, Lebih Rajin!' };
+}
+
+/* ---------- render: title ---------- */
+function renderTitle(){
+  const t = (state.name || 'NAMA PENGGUNA') + '’S MONEY';
+  document.getElementById('appTitle').textContent = t;
+  document.title = t;
+}
+
+/* ---------- render: wishlist ---------- */
+function renderWishlist(){
+  const tot = tabunganTotal(), used = tabunganUsed(), saldo = tot - used;
+  document.getElementById('wishSaldo').textContent = fmt(saldo);
+  document.getElementById('wishSaldo').className = 'stat-value' + (saldo < 0 ? ' neg' : '');
+  document.getElementById('wishTotal').textContent = fmt(tot);
+  document.getElementById('wishUsed').textContent = fmt(used);
+  document.getElementById('wishSaldoSub').textContent =
+    'Total tabungan ' + fmt(tot) + ' − wishlist tercapai ' + fmt(used);
+
+  const activeAlloc = state.wishlist.filter(w=>!w.done).reduce((s,w)=>s+(Number(w.alloc)||0),0);
+  document.getElementById('wishAllocNote').textContent =
+    state.wishlist.length ? ('Total alokasi wishlist aktif: ' + pctf(activeAlloc) + ' dari saldo tabungan') : '';
+
+  const box = document.getElementById('wishList');
+  if(!state.wishlist.length){
+    box.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);font-style:italic">Belum ada wishlist. Tambahkan impian pertamamu di atas ✨</div>';
+    return;
+  }
+  box.innerHTML = state.wishlist.map(w=>{
+    const price = Number(w.price)||0;
+    const terk = w.done ? price : Math.round((Number(w.alloc)||0)/100 * saldo);
+    const st = wishStatus(w, terk);
+    const prog = w.done ? 100 : (price>0 ? Math.min(100, terk/price*100) : 0);
+    return '<div class="card wish'+(w.done?' done':'')+'">'
+      + '<div class="wish-top"><h3>'+esc(w.name)+'</h3>'
+      +   '<label class="check"><input type="checkbox" data-act="toggle-wish" data-id="'+w.id+'"'+(w.done?' checked':'')+'> Tercapai</label></div>'
+      + '<div class="wish-price">'+fmt(price)+'</div>'
+      + '<div class="progress"><div class="bar '+st.cls+'" style="width:'+prog+'%"></div></div>'
+      + '<div class="wish-meta"><span>Terkumpul <b>'+fmt(terk)+'</b></span><span>Alokasi '+pctf(Number(w.alloc)||0)+'</span></div>'
+      + '<div class="wish-foot"><span class="badge '+st.cls+'">'+st.txt+'</span>'
+      +   '<button class="btn tiny danger-ghost" data-act="del-wish" data-id="'+w.id+'">Hapus</button></div>'
+      + '</div>';
+  }).join('');
+}
+
+/* ---------- render: plan ---------- */
+function updateJenisDatalist(){
+  const names = state.planExpenses.map(p=>p.name);
+  if(!names.includes('Tabungan')) names.push('Tabungan');
+  document.getElementById('jenisList').innerHTML = names.map(n=>'<option value="'+esc(n)+'">').join('');
+}
+
+function renderPlanIncomes(){
+  const el = document.getElementById('planIncBody');
+  if(!state.planIncomes.length){
+    el.innerHTML = '<tr><td colspan="6" class="empty">Belum ada rencana pemasukan. Tambahkan sumber pemasukan bulan ini.</td></tr>';
+    return;
+  }
+  el.innerHTML = state.planIncomes.map(p=>
+    '<tr class="'+(p.checked?'row-done':'')+'">'
+    + '<td><b>'+esc(p.name)+'</b></td>'
+    + '<td>'+fdate(p.date)+'</td>'
+    + '<td class="num">'+fmt(p.amount)+'</td>'
+    + '<td><span class="fund-badge">'+esc(p.fund||'-')+'</span></td>'
+    + '<td><label class="check"><input type="checkbox" data-act="toggle-planinc" data-id="'+p.id+'"'+(p.checked?' checked':'')+'> Sudah masuk</label></td>'
+    + '<td><button class="btn tiny danger-ghost" data-act="del-planinc" data-id="'+p.id+'">Hapus</button></td>'
+    + '</tr>').join('');
+}
+
+function renderPlanExpenses(){
+  const el = document.getElementById('planExpBody');
+  if(!state.planExpenses.length){
+    el.innerHTML = '<tr><td colspan="7" class="empty">Belum ada rencana pengeluaran. Rencanakan alokasi danamu di atas.</td></tr>';
+  }else{
+    el.innerHTML = state.planExpenses.map(p=>{
+      const nominal = planNominal(p);
+      const spent = state.expenses.filter(e=>e.jenis===p.name).reduce((s,e)=>s+(Number(e.amount)||0),0);
+      const usedP = nominal>0 ? spent/nominal*100 : (spent>0 ? 100 : 0);
+      const cls = usedP>100 ? 'danger' : (usedP>=80 ? 'warn' : 'ok');
+      return '<tr>'
+        + '<td><b>'+esc(p.name)+'</b></td>'
+        + '<td>'+(p.mode==='percent' ? pctf(p.value)+' dari pemasukan' : 'Nominal tetap')+'</td>'
+        + '<td class="num">'+fmt(nominal)+'</td>'
+        + '<td><span class="cat-badge '+esc(p.category)+'">'+(CAT_LABEL[p.category]||esc(p.category))+'</span></td>'
+        + '<td class="num">'+fmt(spent)+'</td>'
+        + '<td><div class="mini-progress"><div class="mini-bar '+cls+'" style="width:'+Math.min(100,usedP)+'%"></div></div>'
+        +   '<span class="pct '+cls+'">'+pctf(usedP)+' terpakai</span></td>'
+        + '<td><button class="btn tiny danger-ghost" data-act="del-planexp" data-id="'+p.id+'">Hapus</button></td>'
+        + '</tr>';
+    }).join('');
+  }
+  const tI = totalIncome();
+  const tPlan = state.planExpenses.reduce((s,p)=>s+planNominal(p),0);
+  const sisa = tI - tPlan;
+  document.getElementById('planSummary').innerHTML =
+    'Total pemasukan tercatat: <b>'+fmt(tI)+'</b> &nbsp;·&nbsp; Total rencana pengeluaran: <b>'+fmt(tPlan)+'</b>'
+    + ' ('+pctf(tI>0 ? tPlan/tI*100 : 0)+') &nbsp;·&nbsp; Sisa rencana: <b class="'+(sisa<0?'neg':'pos')+'">'+fmt(sisa)+'</b>';
+}
+
+function renderPlan(){ renderPlanIncomes(); renderPlanExpenses(); }
+
+/* ---------- render: rekap ---------- */
+function monthKeys(){
+  const s = new Set();
+  [state.incomes, state.expenses, state.withdrawals].forEach(arr =>
+    arr.forEach(x => { if(x.date) s.add(String(x.date).slice(0,7)); }));
+  return Array.from(s).sort().reverse();
+}
+function monthLabel(ym){
+  const p = ym.split('-');
+  return new Date(+p[0], +p[1]-1, 1).toLocaleDateString('id-ID', {month:'long', year:'numeric'});
+}
+const inMonth = d => rekapMonth==='all' || (d && String(d).slice(0,7)===rekapMonth);
+
+function renderMonthSelect(){
+  const sel = document.getElementById('rekapMonth');
+  const months = monthKeys();
+  if(rekapMonth!=='all' && !months.includes(rekapMonth)) rekapMonth = 'all';
+  sel.innerHTML = '<option value="all">Semua Waktu</option>'
+    + months.map(m=>'<option value="'+m+'"'+(m===rekapMonth?' selected':'')+'>'+monthLabel(m)+'</option>').join('');
+}
+
+function fundCardHTML(label, val, sub){
+  return '<div class="card stat"><div class="stat-label">'+label+'</div>'
+    + '<div class="stat-value'+(val<0?' neg':'')+'">'+fmt(val)+'</div>'
+    + '<div class="stat-sub">'+sub+'</div></div>';
+}
+
+function renderRekap(){
+  renderMonthSelect();
+  document.getElementById('rekapScope').textContent =
+    rekapMonth==='all' ? 'Menampilkan: semua waktu' : 'Menampilkan: '+monthLabel(rekapMonth);
+
+  const bri = fundBalance('BRI'), gp = fundBalance('Gopay'), ca = fundBalance('CASH');
+  document.getElementById('fundCards').innerHTML =
+    fundCardHTML('Saldo BRI', bri, 'Pemasukan − pengeluaran − tarik tunai')
+    + fundCardHTML('Saldo Gopay', gp, 'Pemasukan − pengeluaran')
+    + fundCardHTML('Saldo CASH', ca, 'Pemasukan − pengeluaran + tarik tunai')
+    + fundCardHTML('Total Sisa Saldo', bri+gp+ca, 'Total semua sumber dana');
+
+  // income table
+  const incs = state.incomes.filter(i=>inMonth(i.date)).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  document.getElementById('incBody').innerHTML = incs.length ? incs.map(i=>
+    '<tr><td>'+fdate(i.date)+'</td>'
+    + '<td><b>'+esc(i.source)+'</b>'+(i.planId?'<span class="tag">Rencana</span>':'')+'</td>'
+    + '<td class="num pos">+'+fmt(i.amount)+'</td>'
+    + '<td><span class="fund-badge">'+esc(i.fund)+'</span></td>'
+    + '<td><button class="btn tiny danger-ghost" data-act="del-inc" data-id="'+i.id+'">Hapus</button></td></tr>').join('')
+    : '<tr><td colspan="5" class="empty">Belum ada pemasukan pada periode ini.</td></tr>';
+
+  // expense table
+  const exps = state.expenses.filter(e=>inMonth(e.date)).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  document.getElementById('expBody').innerHTML = exps.length ? exps.map(e=>
+    '<tr><td>'+fdate(e.date)+'</td>'
+    + '<td><b>'+esc(e.jenis)+'</b>'+(e.jenis==='Tabungan'?'<span class="tag">Tabungan</span>':'')+'</td>'
+    + '<td class="num neg">−'+fmt(e.amount).replace('-','')+'</td>'
+    + '<td><span class="fund-badge">'+esc(e.fund)+'</span></td>'
+    + '<td><button class="btn tiny danger-ghost" data-act="del-exp" data-id="'+e.id+'">Hapus</button></td></tr>').join('')
+    : '<tr><td colspan="5" class="empty">Belum ada pengeluaran pada periode ini.</td></tr>';
+
+  // withdrawal table
+  const wds = state.withdrawals.filter(w=>inMonth(w.date)).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  document.getElementById('wdBody').innerHTML = wds.length ? wds.map(w=>
+    '<tr><td>'+fdate(w.date)+'</td>'
+    + '<td class="num">'+fmt(w.amount)+'</td>'
+    + '<td>'+esc(w.note||'—')+'</td>'
+    + '<td><button class="btn tiny danger-ghost" data-act="del-wd" data-id="'+w.id+'">Hapus</button></td></tr>').join('')
+    : '<tr><td colspan="4" class="empty">Belum ada tarik tunai pada periode ini.</td></tr>';
+  document.getElementById('wdTotal').innerHTML = 'Total ditarik tunai: <b>'+fmt(wdSum())+'</b>';
+
+  // recap totals
+  const tI = state.incomes.filter(i=>inMonth(i.date)).reduce((s,i)=>s+(Number(i.amount)||0),0);
+  const tE = state.expenses.filter(e=>inMonth(e.date)).reduce((s,e)=>s+(Number(e.amount)||0),0);
+  document.getElementById('rekapBody').innerHTML =
+    '<tr><td class="rk-label">Total Pemasukkan</td><td class="num rk-val pos">'+fmt(tI)+'</td></tr>'
+    + '<tr><td class="rk-label">Total Pengeluaran</td><td class="num rk-val neg">'+fmt(tE)+'</td></tr>'
+    + '<tr><td class="rk-label">Sisa Saldo</td><td class="num rk-val'+(tI-tE<0?' neg':'')+'">'+fmt(tI-tE)+'</td></tr>';
+}
+
+/* ---------- render all ---------- */
+function renderAll(){
+  renderTitle();
+  renderWishlist();
+  renderPlan();
+  updateJenisDatalist();
+  renderRekap();
+}
+
+/* ---------- auth ---------- */
+const loginScreen = document.getElementById('loginScreen');
+const loginForm = document.getElementById('loginForm');
+const loginCard = document.querySelector('.login-card');
+const loginError = document.getElementById('loginError');
+
+loginForm.addEventListener('submit', e=>{
+  e.preventDefault();
+  const u = document.getElementById('loginUser').value.trim();
+  const p = document.getElementById('loginPass').value;
+  if(u === AUTH_USER && p === AUTH_PASS){
+    sessionStorage.setItem('pk_auth','1');
+    loginError.textContent = '';
+    showApp();
+  }else{
+    loginError.textContent = 'Username atau password salah.';
+    loginCard.classList.remove('shake');
+    void loginCard.offsetWidth;
+    loginCard.classList.add('shake');
+  }
+});
+
+function showApp(){
+  loginScreen.classList.add('hidden');
+  document.getElementById('app').classList.remove('hidden');
+  applyTheme();
+  renderAll();
+}
+document.getElementById('logoutBtn').addEventListener('click', ()=>{
+  sessionStorage.removeItem('pk_auth');
+  document.getElementById('app').classList.add('hidden');
+  loginScreen.classList.remove('hidden');
+  document.getElementById('loginPass').value = '';
+  document.getElementById('loginUser').focus();
+});
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active', b===btn));
+    document.querySelectorAll('.tab').forEach(s=>s.classList.toggle('active', s.id==='tab-'+btn.dataset.tab));
+  });
+});
+
+/* ---------- forms: wishlist ---------- */
+document.getElementById('wishForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const name = document.getElementById('wishName').value.trim();
+  const price = Number(document.getElementById('wishPrice').value);
+  const alloc = Number(document.getElementById('wishAlloc').value);
+  if(!name || !(price>=0) || !(alloc>=0)) return;
+  state.wishlist.push({ id:uid(), name, price, alloc, done:false });
+  save(); renderWishlist(); e.target.reset();
+});
+
+/* ---------- forms: plan income ---------- */
+document.getElementById('planIncForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const name = document.getElementById('piName').value.trim();
+  const date = document.getElementById('piDate').value || todayISO();
+  const amount = Number(document.getElementById('piAmount').value);
+  const fund = document.getElementById('piFund').value;
+  if(!name || !(amount>=0)) return;
+  state.planIncomes.push({ id:uid(), name, date, amount, fund, checked:false });
+  save(); renderAll(); e.target.reset();
+  document.getElementById('piDate').value = todayISO();
+});
+
+/* ---------- forms: plan expense ---------- */
+const peMode = document.getElementById('peMode');
+peMode.addEventListener('change', ()=>{
+  document.getElementById('peValueText').textContent =
+    peMode.value==='percent' ? 'Persentase (%)' : 'Nominal (Rp)';
+});
+document.getElementById('planExpForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const name = document.getElementById('peName').value.trim();
+  const value = Number(document.getElementById('peValue').value);
+  if(!name || !(value>=0)) return;
+  state.planExpenses.push({ id:uid(), name, mode:peMode.value, value, category:document.getElementById('peCat').value });
+  save(); renderAll(); e.target.reset();
+  document.getElementById('peValueText').textContent = 'Persentase (%)';
+});
+
+/* ---------- forms: rekap income ---------- */
+document.getElementById('incForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const source = document.getElementById('riSource').value.trim();
+  const date = document.getElementById('riDate').value || todayISO();
+  const amount = Number(document.getElementById('riAmount').value);
+  const fund = document.getElementById('riFund').value;
+  if(!source || !(amount>=0)) return;
+  state.incomes.push({ id:uid(), date, source, amount, fund, planId:null });
+  save(); renderAll(); e.target.reset();
+  document.getElementById('riDate').value = todayISO();
+});
+
+/* ---------- forms: rekap expense ---------- */
+document.getElementById('expForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const jenis = document.getElementById('reJenis').value.trim();
+  const date = document.getElementById('reDate').value || todayISO();
+  const amount = Number(document.getElementById('reAmount').value);
+  const fund = document.getElementById('reFund').value;
+  if(!jenis || !(amount>=0)) return;
+  state.expenses.push({ id:uid(), date, jenis, amount, fund });
+  save(); renderAll(); e.target.reset();
+  document.getElementById('reDate').value = todayISO();
+});
+
+/* ---------- forms: withdrawal ---------- */
+document.getElementById('wdForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const date = document.getElementById('wdDate').value || todayISO();
+  const amount = Number(document.getElementById('wdAmount').value);
+  const note = document.getElementById('wdNote').value.trim();
+  if(!(amount>=0) || !amount) return;
+  state.withdrawals.push({ id:uid(), date, amount, note });
+  save(); renderAll(); e.target.reset();
+  document.getElementById('wdDate').value = todayISO();
+});
+
+/* ---------- delegated actions ---------- */
+const ACTIONS = {
+  'del-wish': id => { if(confirm('Hapus wishlist ini?')) state.wishlist = state.wishlist.filter(x=>x.id!==id); },
+  'del-planinc': id => { if(confirm('Hapus rencana pemasukan ini? (pemasukan yang sudah tercatat tetap ada)')) state.planIncomes = state.planIncomes.filter(x=>x.id!==id); },
+  'del-planexp': id => { if(confirm('Hapus rencana pengeluaran ini?')) state.planExpenses = state.planExpenses.filter(x=>x.id!==id); },
+  'del-inc': id => {
+      if(confirm('Hapus catatan pemasukan ini?')){
+        const inc = state.incomes.find(x=>x.id===id);
+        if(inc && inc.planId){
+          const p = state.planIncomes.find(x=>x.id===inc.planId);
+          if(p) p.checked = false;
+        }
+        state.incomes = state.incomes.filter(x=>x.id!==id);
+      }
+    },
+  'del-exp': id => { if(confirm('Hapus catatan pengeluaran ini?')) state.expenses = state.expenses.filter(x=>x.id!==id); },
+  'del-wd': id => { if(confirm('Hapus catatan tarik tunai ini?')) state.withdrawals = state.withdrawals.filter(x=>x.id!==id); }
+};
+document.addEventListener('click', e=>{
+  const btn = e.target.closest('[data-act]');
+  if(!btn) return;
+  const fn = ACTIONS[btn.dataset.act];
+  if(fn){ fn(btn.dataset.id); save(); renderAll(); }
+});
+document.addEventListener('change', e=>{
+  const t = e.target;
+  if(t.dataset.act === 'toggle-wish'){
+    const w = state.wishlist.find(x=>x.id===t.dataset.id);
+    if(w){
+      if(t.checked && saldoTabungan() < (Number(w.price)||0)){
+        if(!confirm('Saldo tabungan belum mencukupi harga wishlist ini. Tetap tandai tercapai?')){ t.checked = false; return; }
+      }
+      w.done = t.checked;
+      save(); renderAll();
+    }
+  }
+  if(t.dataset.act === 'toggle-planinc'){
+    const p = state.planIncomes.find(x=>x.id===t.dataset.id);
+    if(p){
+      p.checked = t.checked;
+      if(p.checked){
+        state.incomes.push({ id:uid(), date:p.date||todayISO(), source:p.name, amount:Number(p.amount)||0, fund:p.fund||'BRI', planId:p.id });
+      }else{
+        state.incomes = state.incomes.filter(i=>i.planId!==p.id);
+      }
+      save(); renderAll();
+    }
+  }
+  if(t.id === 'rekapMonth'){ rekapMonth = t.value; renderRekap(); }
+});
+
+/* ---------- settings ---------- */
+const settingsModal = document.getElementById('settingsModal');
+document.getElementById('settingsBtn').addEventListener('click', ()=>{ syncSettings(); settingsModal.classList.remove('hidden'); });
+document.getElementById('closeSettings').addEventListener('click', ()=> settingsModal.classList.add('hidden'));
+document.getElementById('doneSettings').addEventListener('click', ()=> settingsModal.classList.add('hidden'));
+settingsModal.addEventListener('click', e=>{
+  const modeBtn = e.target.closest('[data-mode]');
+  if(modeBtn){
+    state.theme.mode = modeBtn.dataset.mode;
+    applyTheme(); save(); syncSettings();
+  }
+  if(e.target === settingsModal) settingsModal.classList.add('hidden');
+});
+document.getElementById('setName').addEventListener('input', e=>{
+  state.name = e.target.value.trim() || 'NAMA PENGGUNA';
+  renderTitle(); save();
+});
+[['cMidnight','midnight'],['cSlate','slate'],['cApres','apres'],['cSlopes','slopes'],['cArctic','arctic']]
+.forEach(([elId,key])=>{
+  document.getElementById(elId).addEventListener('input', e=>{
+    state.theme[key] = e.target.value;
+    applyTheme(); save();
+  });
+});
+document.getElementById('resetData').addEventListener('click', ()=>{
+  if(confirm('Hapus SEMUA data (wishlist, rencana, rekap) dan kembalikan pengaturan awal? Tindakan ini tidak bisa dibatalkan.')){
+    state = clone(DEFAULT_STATE);
+    save(); applyTheme(); syncSettings(); renderAll();
+    settingsModal.classList.add('hidden');
+  }
+});
+function syncSettings(){
+  document.getElementById('setName').value = state.name === 'NAMA PENGGUNA' ? '' : state.name;
+  document.getElementById('setName').placeholder = state.name;
+  document.getElementById('cMidnight').value = state.theme.midnight;
+  document.getElementById('cSlate').value = state.theme.slate;
+  document.getElementById('cApres').value = state.theme.apres;
+  document.getElementById('cSlopes').value = state.theme.slopes;
+  document.getElementById('cArctic').value = state.theme.arctic;
+  document.querySelectorAll('.mode-row [data-mode]').forEach(b=>
+    b.classList.toggle('active', b.dataset.mode === state.theme.mode));
+}
+
+/* ---------- init ---------- */
+(function init(){
+  document.getElementById('piDate').value = todayISO();
+  document.getElementById('riDate').value = todayISO();
+  document.getElementById('reDate').value = todayISO();
+  document.getElementById('wdDate').value = todayISO();
+  applyTheme();
+  if(sessionStorage.getItem('pk_auth') === '1') showApp();
+})();
+</script>
+</body>
+</html>
