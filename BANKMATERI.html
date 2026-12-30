@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Media Bank — Bimbingan Belajar</title>
+<style>
+/* ============================================================
+   MEDIA BANK BIMBEL — CSS
+   Palet warna: #531B24 · #6A2931 · #C6B7A2 · #E7D8C3 · #F3ECE2
+   ============================================================ */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --maroon-900:#531B24;
+  --maroon-700:#6A2931;
+  --maroon-600:#7d3a43;          /* turunan terang dari #6A2931 */
+  --taupe:#C6B7A2;
+  --beige:#E7D8C3;
+  --cream:#F3ECE2;
+  --bg:#F3ECE2;
+  --card:#FFFDF9;
+  --heading:#531B24;
+  --text:#4a3833;
+  --muted:#8f7d70;
+  --border:#E7D8C3;
+  --border-strong:#d8c6ab;
+  --danger:#a83232;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(83,27,36,.10);
+  --ring:0 0 0 3px rgba(106,41,49,.15);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:var(--bg);color:var(--text);min-height:100vh;
+}
+.hidden{display:none !important}
+button{font-family:inherit;cursor:pointer}
+input,select{font-family:inherit;font-size:14px}
+:focus-visible{outline:2px solid var(--maroon-700);outline-offset:2px}
+.brand-logo img,.logo-badge img,.logo-preview img{
+  width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block;
+}
+
+/* ============ HALAMAN LOGIN (COVER) ============ */
+#loginScreen{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
+  background:linear-gradient(140deg,#3f1219 0%,#531B24 45%,#6A2931 78%,#7d4a3c 100%);
+  position:relative;overflow:hidden;
+}
+.bubble{position:absolute;border-radius:50%;background:rgba(243,236,226,.08)}
+.bubble.b1{width:360px;height:360px;top:-130px;left:-110px}
+.bubble.b2{width:260px;height:260px;bottom:-90px;right:-70px;background:rgba(198,183,162,.12)}
+.bubble.b3{width:120px;height:120px;top:16%;right:11%}
+.bubble.b4{width:70px;height:70px;bottom:14%;left:12%;background:rgba(198,183,162,.14)}
+.login-card{
+  position:relative;z-index:2;background:var(--card);width:100%;max-width:440px;
+  border-radius:24px;padding:38px 34px;box-shadow:0 25px 60px rgba(0,0,0,.4);
+  border:1px solid rgba(198,183,162,.4);
+}
+.logo-badge{
+  width:74px;height:74px;border-radius:20px;margin:0 auto 16px;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;font-size:36px;color:#F3ECE2;
+  background:linear-gradient(135deg,#6A2931,#531B24);
+  box-shadow:0 10px 25px rgba(83,27,36,.45);
+}
+.login-card h1{font-size:20px;text-align:center;margin-bottom:6px;color:var(--heading)}
+.login-card .sub{text-align:center;color:var(--muted);font-size:13.5px;line-height:1.55;margin-bottom:24px}
+.field-login{margin-bottom:14px}
+.field-login label{display:block;font-size:13px;font-weight:700;color:#5c4a40;margin-bottom:7px}
+.input{
+  width:100%;padding:12px 14px;border:1.5px solid var(--border-strong);border-radius:12px;
+  font-size:14.5px;background:#fff;transition:border-color .15s, box-shadow .15s;color:var(--text);
+}
+.input:focus{outline:none;border-color:var(--maroon-700);box-shadow:var(--ring)}
+.input::placeholder{color:#b3a396}
+.pass-wrap{position:relative}
+.pass-wrap .input{padding-right:46px}
+.eye-btn{
+  position:absolute;right:6px;top:50%;transform:translateY(-50%);
+  border:none;background:transparent;font-size:17px;padding:6px;border-radius:8px;
+}
+.btn-login{
+  width:100%;padding:13px;border:none;border-radius:12px;margin-top:6px;
+  background:linear-gradient(135deg,#6A2931,#531B24);color:#F3ECE2;font-weight:700;font-size:15px;
+  transition:transform .15s, filter .15s;box-shadow:0 8px 20px rgba(83,27,36,.35);
+}
+.btn-login:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.login-error{
+  background:#f9ece9;color:var(--danger);border:1px solid #e5c4bd;padding:10px 13px;
+  border-radius:10px;font-size:13px;margin-bottom:14px;display:flex;gap:8px;align-items:flex-start;line-height:1.5;
+}
+.login-hint{
+  margin-top:20px;background:var(--cream);border:1.5px dashed var(--taupe);
+  border-radius:12px;padding:12px 14px;font-size:12.5px;color:#7d6c5f;line-height:1.7;
+}
+.login-hint b{color:var(--maroon-900)}
+.login-footer{text-align:center;font-size:11.5px;color:#a6988a;margin-top:18px}
+
+/* ============ APLIKASI (SETELAH LOGIN) ============ */
+.topbar{
+  position:sticky;top:0;z-index:50;color:var(--cream);
+  background:linear-gradient(120deg,#531B24,#6A2931);
+  box-shadow:0 3px 14px rgba(63,18,25,.35);
+  padding:12px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-logo{
+  width:42px;height:42px;border-radius:12px;overflow:hidden;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:21px;
+  background:rgba(243,236,226,.14);border:1px solid rgba(198,183,162,.45);
+}
+.brand-text b{display:block;font-size:15.5px;line-height:1.2;color:var(--cream)}
+.brand-text small{color:rgba(243,236,226,.65);font-size:11.5px}
+.tabs{display:flex;gap:6px;margin-left:8px}
+.tab-btn{
+  padding:8px 16px;border-radius:10px;border:none;background:transparent;
+  color:rgba(243,236,226,.75);font-weight:600;font-size:13.5px;transition:background .15s,color .15s;
+}
+.tab-btn:hover{background:rgba(243,236,226,.14);color:var(--cream)}
+.tab-btn.active{background:var(--cream);color:var(--maroon-900)}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.user-badge{
+  background:rgba(243,236,226,.14);color:var(--cream);border:1px solid rgba(198,183,162,.4);
+  padding:8px 15px;border-radius:999px;font-size:13px;font-weight:700;
+  max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.btn-logout{
+  padding:8px 15px;border-radius:10px;border:1.5px solid rgba(243,236,226,.4);background:transparent;
+  color:var(--cream);font-weight:700;font-size:13px;transition:background .15s;
+}
+.btn-logout:hover{background:rgba(243,236,226,.14)}
+
+main{max-width:1200px;margin:0 auto;padding:22px 20px 60px}
+.page-head{margin:6px 0 4px}
+.page-head h2{font-size:21px;margin-bottom:4px;color:var(--heading)}
+.page-head p{color:var(--muted);font-size:13.5px;line-height:1.55}
+
+/* Toolbar & filter */
+.toolbar{
+  background:var(--card);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow);
+  border:1px solid var(--border);display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 12px;
+}
+.toolbar input,.toolbar select{
+  padding:9px 12px;border:1.5px solid var(--border-strong);border-radius:10px;background:#fff;
+  color:var(--text);outline:none;min-width:132px;transition:border-color .15s;
+}
+.toolbar input:focus,.toolbar select:focus{border-color:var(--maroon-700);box-shadow:var(--ring)}
+.toolbar .search{flex:1 1 200px}
+.btn{padding:9px 16px;border-radius:10px;font-weight:700;font-size:13.5px;border:none;transition:transform .15s,filter .15s,background .15s}
+.btn-primary{background:linear-gradient(135deg,#6A2931,#531B24);color:var(--cream);box-shadow:0 6px 16px rgba(83,27,36,.35)}
+.btn-primary:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.btn-outline{background:#fff;border:1.5px solid var(--border-strong);color:#5c4a40}
+.btn-outline:hover{background:var(--cream)}
+
+.stat-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.stat-chip{
+  background:var(--card);border:1px solid var(--border);border-radius:999px;padding:7px 14px;
+  font-size:12.5px;color:#5c4a40;box-shadow:0 3px 10px rgba(83,27,36,.06);
+  display:flex;align-items:center;gap:6px;font-weight:600;
+}
+.stat-chip b{color:var(--maroon-900)}
+.result-info{font-size:13px;color:var(--muted);margin:2px 2px 12px}
+
+/* Kartu media */
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(252px,1fr));gap:16px;
+}
+.media-card{
+  background:var(--card);border-radius:16px;padding:18px;border:1.5px solid var(--border);
+  box-shadow:var(--shadow);cursor:pointer;display:flex;flex-direction:column;gap:10px;
+  transition:transform .18s,box-shadow .18s,border-color .18s;
+}
+.media-card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(83,27,36,.16);border-color:var(--taupe)}
+.mc-top{display:flex;align-items:center;gap:10px}
+.mc-icon{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.mc-type{font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;letter-spacing:.3px;white-space:nowrap}
+.mc-actions{margin-left:auto;display:flex;gap:6px}
+.card-act{
+  width:30px;height:30px;border-radius:8px;border:1.5px solid var(--border-strong);background:#fff;font-size:13px;
+  display:flex;align-items:center;justify-content:center;transition:border-color .15s,background .15s;
+}
+.card-act:hover{border-color:var(--maroon-700);background:var(--cream)}
+.mc-title{font-size:15.5px;line-height:1.4;color:var(--heading)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;background:var(--beige);padding:4px 11px;border-radius:999px;color:#5a3a34;font-weight:700}
+.mc-sub{font-size:12.5px;color:var(--muted);line-height:1.55;flex:1}
+.mc-sub b{color:#6b564b}
+.mc-footer{font-size:12px;color:var(--maroon-700);font-weight:800;margin-top:2px}
+.mc-footer span{transition:transform .18s;display:inline-block}
+.media-card:hover .mc-footer span{transform:translateX(4px)}
+
+.empty{
+  grid-column:1/-1;background:var(--card);border:1px solid var(--border);border-radius:16px;
+  padding:52px 20px;text-align:center;color:var(--muted);box-shadow:var(--shadow);
+}
+.empty .empty-ikon{font-size:46px;margin-bottom:10px}
+.empty h3{color:var(--heading);margin-bottom:6px;font-size:17px}
+.empty p{font-size:13.5px;line-height:1.6;max-width:420px;margin:0 auto}
+
+/* Tabel tutor */
+.tbl-card{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);overflow:auto;margin-top:16px}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th{
+  background:var(--cream);text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;
+  color:#7d6c5f;padding:13px 16px;border-bottom:1px solid var(--border);
+}
+td{padding:13px 16px;border-bottom:1px solid var(--cream);font-size:14px;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+td code{background:var(--beige);padding:3px 9px;border-radius:7px;font-size:13px;color:#5a3a34}
+.td-empty{text-align:center;color:var(--muted);padding:36px 16px !important;font-size:13.5px}
+.row-act{display:flex;gap:8px}
+.btn-mini{
+  padding:7px 12px;border-radius:9px;border:1.5px solid var(--border-strong);background:#fff;
+  font-size:12.5px;font-weight:700;color:#5c4a40;transition:background .15s,border-color .15s;
+}
+.btn-mini:hover{background:var(--cream);border-color:var(--taupe)}
+.btn-mini.danger{color:var(--danger);border-color:#e0bcb5}
+.btn-mini.danger:hover{background:#f9ece9}
+
+/* Pengaturan bimbel */
+.set-card{
+  background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);
+  padding:22px;display:flex;gap:26px;align-items:flex-start;margin-top:16px;flex-wrap:wrap;
+}
+.set-left{
+  display:flex;flex-direction:column;align-items:center;gap:12px;flex-shrink:0;
+}
+.logo-preview{
+  width:104px;height:104px;border-radius:50%;overflow:hidden;font-size:42px;
+  display:flex;align-items:center;justify-content:center;color:var(--maroon-700);
+  background:var(--cream);border:2px dashed var(--taupe);
+}
+.btn-file{display:inline-flex;align-items:center;gap:6px}
+.set-right{flex:1;min-width:240px}
+.set-note{font-size:12.5px;color:var(--muted);line-height:1.6;margin-top:10px}
+
+/* Modal */
+.overlay{
+  position:fixed;inset:0;background:rgba(63,18,25,.58);backdrop-filter:blur(3px);
+  display:none;align-items:center;justify-content:center;padding:18px;z-index:100;
+}
+.overlay.tampil{display:flex}
+.modal{
+  background:var(--card);width:100%;max-width:580px;border-radius:20px;padding:26px;
+  max-height:92vh;overflow:auto;box-shadow:0 30px 70px rgba(0,0,0,.45);
+  animation:pop .18s ease;
+}
+@keyframes pop{from{transform:scale(.95);opacity:0}}
+.modal h3{font-size:17.5px;margin-bottom:18px;color:var(--heading)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px 14px}
+.field label{display:block;font-size:12.5px;font-weight:700;color:#5c4a40;margin-bottom:6px}
+.field .input{padding:10px 12px;border-radius:10px}
+.field select.input{cursor:pointer}
+.span2{grid-column:1/-1}
+.req{color:var(--danger)}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+.btn-ghost{background:#fff;border:1.5px solid var(--border-strong);color:#5c4a40;padding:10px 18px;border-radius:11px;font-weight:700;font-size:13.5px}
+.btn-ghost:hover{background:var(--cream)}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(16px);
+  background:var(--maroon-900);color:var(--cream);padding:12px 22px;border-radius:12px;
+  font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+  z-index:200;max-width:90vw;text-align:center;box-shadow:0 12px 30px rgba(63,18,25,.45);
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.err{background:var(--danger)}
+
+/* Responsif */
+@media (max-width:720px){
+  .form-grid{grid-template-columns:1fr}
+  .topbar{padding:12px 14px}
+  .tabs{order:3;width:100%;margin-left:0}
+  .user-badge{max-width:150px}
+  main{padding:16px 12px 50px}
+  .toolbar input,.toolbar select{min-width:calc(50% - 5px);flex:1 1 calc(50% - 5px)}
+  .login-card{padding:30px 22px}
+  .set-card{flex-direction:column;align-items:center}
+  .set-right{width:100%}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= HALAMAN LOGIN / COVER ================= -->
+<div id="loginScreen">
+  <div class="bubble b1"></div>
+  <div class="bubble b2"></div>
+  <div class="bubble b3"></div>
+  <div class="bubble b4"></div>
+
+  <div class="login-card">
+    <div class="logo-badge" id="loginLogo">📚</div>
+    <h1 id="loginTitle">Selamat Datang di Media Bank</h1>
+    <p class="sub">Akses materi, buku, latihan soal, try out,<br>dan game pembelajaran dalam satu tempat.</p>
+
+    <div class="login-error hidden" id="loginError"></div>
+
+    <form id="loginForm" autocomplete="off">
+      <div class="field-login">
+        <label for="loginUser">Username</label>
+        <input class="input" type="text" id="loginUser" placeholder="Masukkan username" required />
+      </div>
+      <div class="field-login">
+        <label for="loginPass">Password</label>
+        <div class="pass-wrap">
+          <input class="input" type="password" id="loginPass" placeholder="Masukkan password" required autocomplete="current-password" />
+          <button type="button" class="eye-btn" id="togglePass" title="Tampilkan / sembunyikan password">👁️</button>
+        </div>
+      </div>
+      <button type="submit" class="btn-login">🔑 Masuk</button>
+    </form>
+
+    <div class="login-hint">
+      <b>👑 Bimbel (Admin):</b> masuk dengan akun admin bimbel.<br>
+      <b>👨‍🏫 Tutor:</b> masuk dengan akun yang telah didaftarkan oleh bimbel.<br>
+      Belum punya akun tutor? Hubungi pihak bimbel.
+    </div>
+    <div class="login-footer" id="loginFooter">© Media Bank Bimbingan Belajar</div>
+  </div>
+</div>
+
+<!-- ================= APLIKASI SETELAH LOGIN ================= -->
+<div id="appScreen" class="hidden">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo" id="brandLogo">📚</div>
+      <div class="brand-text"><b id="brandName">Media Bank</b><small>Bimbingan Belajar</small></div>
+    </div>
+    <nav class="tabs">
+      <button class="tab-btn active" data-view="bank" type="button">📚 Bank Media</button>
+      <button class="tab-btn" data-view="tutor" id="tabTutorBtn" type="button">👨‍🏫 Kelola Tutor</button>
+      <button class="tab-btn" data-view="pengaturan" id="tabSetBtn" type="button">⚙️ Pengaturan</button>
+    </nav>
+    <div class="topbar-right">
+      <span class="user-badge" id="userBadge"></span>
+      <button class="btn-logout" id="btnLogout" type="button">Keluar</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== VIEW: BANK MEDIA ===== -->
+    <section id="view-bank">
+      <div class="page-head">
+        <h2>📚 Bank Media Pembelajaran</h2>
+        <p>Klik salah satu media untuk membukanya. Gunakan filter di bawah untuk mempermudah pencarian — filter boleh diisi sebagian saja.</p>
+      </div>
+
+      <div class="toolbar">
+        <input type="search" id="searchInput" class="search" placeholder="🔍 Cari judul / topik / bab…" />
+        <select id="fltJenis" title="Filter jenis media"></select>
+        <select id="fltKelas" title="Filter kelas"></select>
+        <select id="fltMapel" title="Filter mata pelajaran"></select>
+        <select id="fltTopik" title="Filter topik"></select>
+        <select id="fltBab" title="Filter bab"></select>
+        <button class="btn btn-outline" id="btnResetFilter" type="button">↺ Reset</button>
+        <button class="btn btn-primary" id="btnAddMedia" type="button">＋ Tambah Media</button>
+      </div>
+
+      <div class="stat-row" id="statRow"></div>
+      <div class="result-info" id="resultInfo"></div>
+      <div class="grid" id="mediaGrid"></div>
+    </section>
+
+    <!-- ===== VIEW: KELOLA TUTOR (KHUSUS BIMBEL) ===== -->
+    <section id="view-tutor" class="hidden">
+      <div class="page-head">
+        <h2>👨‍🏫 Kelola Akun Tutor</h2>
+        <p>Tambahkan username &amp; password untuk tutor. Akun inilah yang dipakai tutor untuk masuk ke Media Bank.</p>
+      </div>
+      <div class="toolbar">
+        <button class="btn btn-primary" id="btnAddTutor" type="button">＋ Tambah Tutor</button>
+      </div>
+      <div class="tbl-card">
+        <table>
+          <thead>
+            <tr><th style="width:50px">No</th><th>Nama Tutor</th><th>Username</th><th>Password</th><th style="width:180px">Aksi</th></tr>
+          </thead>
+          <tbody id="tutorTbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== VIEW: PENGATURAN BIMBEL (KHUSUS BIMBEL) ===== -->
+    <section id="view-pengaturan" class="hidden">
+      <div class="page-head">
+        <h2>⚙️ Pengaturan Bimbel</h2>
+        <p>Atur nama dan logo bimbel — keduanya tampil pada halaman login dan bilah atas aplikasi.</p>
+      </div>
+
+      <div class="set-card">
+        <div class="set-left">
+          <div class="logo-preview" id="logoPreview">📚</div>
+          <label class="btn btn-outline btn-file" for="setLogo">🖼️ Pilih Logo…</label>
+          <input type="file" id="setLogo" accept="image/*" hidden />
+          <button class="btn-mini danger" id="btnRemoveLogo" type="button">🗑️ Hapus Logo</button>
+        </div>
+        <form id="settingsForm" class="set-right" autocomplete="off">
+          <div class="field">
+            <label>Nama Bimbel</label>
+            <input class="input" type="text" id="setNama" maxlength="40" placeholder="Contoh: Bimbel Bimantara" />
+          </div>
+          <p class="set-note">
+            Kosongkan nama untuk memakai nama default “Media Bank”. Logo otomatis diperkecil
+            agar hemat ruang penyimpanan browser. Perubahan langsung terlihat di halaman login &amp; bilah atas.
+          </p>
+          <div class="modal-actions" style="justify-content:flex-start">
+            <button class="btn btn-primary" type="submit">💾 Simpan Pengaturan</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ================= MODAL: TAMBAH / UBAH MEDIA ================= -->
+<div class="overlay" id="overlayMedia">
+  <div class="modal">
+    <h3 id="judulModalMedia">＋ Tambah Media Baru</h3>
+    <form id="mediaForm" autocomplete="off">
+      <input type="hidden" id="mId" />
+      <div class="form-grid">
+        <div class="field span2">
+          <label>Judul Media <span class="req">*</span></label>
+          <input class="input" type="text" id="mJudul" placeholder="Contoh: Modul Aljabar Dasar" required />
+        </div>
+        <div class="field span2">
+          <label>Link Media <span class="req">*</span></label>
+          <input class="input" type="text" id="mLink" placeholder="https://drive.google.com/… atau link lainnya" required />
+        </div>
+        <div class="field">
+          <label>Jenis Media <span class="req">*</span></label>
+          <select class="input" id="mJenis" required></select>
+        </div>
+        <div class="field">
+          <label>Kelas <span class="req">*</span></label>
+          <select class="input" id="mKelas" required></select>
+        </div>
+        <div class="field">
+          <label>Mata Pelajaran <span class="req">*</span></label>
+          <input class="input" type="text" id="mMapel" list="dlMapel" placeholder="Contoh: Matematika" required />
+          <datalist id="dlMapel"></datalist>
+        </div>
+        <div class="field">
+          <label>Topik <span class="req">*</span></label>
+          <input class="input" type="text" id="mTopik" placeholder="Contoh: Aljabar" required />
+        </div>
+        <div class="field span2">
+          <label>Bab <span class="req">*</span></label>
+          <input class="input" type="text" id="mBab" placeholder="Contoh: Bab 1 – Bilangan dan Pola" required />
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" id="btnBatalMedia">Batal</button>
+        <button type="submit" class="btn btn-primary">💾 Simpan Media</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ================= MODAL: TAMBAH / UBAH TUTOR ================= -->
+<div class="overlay" id="overlayTutor">
+  <div class="modal">
+    <h3 id="judulModalTutor">＋ Tambah Akun Tutor</h3>
+    <form id="tutorForm" autocomplete="off">
+      <input type="hidden" id="tId" />
+      <div class="form-grid">
+        <div class="field span2">
+          <label>Nama Tutor <span class="req">*</span></label>
+          <input class="input" type="text" id="tNama" placeholder="Contoh: Bu Rina" required />
+        </div>
+        <div class="field span2">
+          <label>Username <span class="req">*</span></label>
+          <input class="input" type="text" id="tUser" placeholder="Username untuk login tutor" required />
+        </div>
+        <div class="field span2">
+          <label>Password <span class="req">*</span></label>
+          <input class="input" type="text" id="tPass" placeholder="Password untuk login tutor" required />
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" id="btnBatalTutor">Batal</button>
+        <button type="submit" class="btn btn-primary">💾 Simpan Akun</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ============================================================
+   MEDIA BANK BIMBEL — JAVASCRIPT
+   Data disimpan di localStorage browser (tidak butuh server).
+
+   ⚠️ GANTI AKUN BIMBEL DI SINI JIKA PERLU:
+   ============================================================ */
+const AKUN_BIMBEL = { username: "anandanbla", password: "bimantara10" };
+
+const JENIS_MEDIA = {
+  "Buku"         : { ikon:"📚", warna:"#6A2931", latar:"#f3e2df" },
+  "Materi"       : { ikon:"📄", warna:"#8a6146", latar:"#f2e9db" },
+  "Latihan Soal" : { ikon:"✏️", warna:"#a1703c", latar:"#f5e9d2" },
+  "Try Out"      : { ikon:"📝", warna:"#8c4a56", latar:"#f5e2e2" },
+  "Game"         : { ikon:"🎮", warna:"#531B24", latar:"#ecdcd6" }
+};
+const JENIS_LIST = Object.keys(JENIS_MEDIA);
+
+const KELOMPOK_KELAS = [
+  { jenjang:"SD",  dari:1,  sampai:6  },
+  { jenjang:"SMP", dari:7,  sampai:9  },
+  { jenjang:"SMA", dari:10, sampai:12 }
+];
+const SUGESTI_MAPEL = [
+  "Matematika","Fisika","Kimia","Biologi","IPA","IPS","Bahasa Indonesia","Bahasa Inggris",
+  "Sejarah","Geografi","Ekonomi","Sosiologi","PKN","Agama","Informatika","Seni Budaya","PJOK"
+];
+
+/* ---------- Data contoh (bisa dihapus lewat aplikasi) ---------- */
+const DATA_CONTOH = [
+  { id:"contoh-1", dibuat:1, judul:"Modul Materi: Aljabar Dasar", link:"https://example.com/materi-aljabar",
+    mapel:"Matematika", topik:"Aljabar", bab:"Bab 1 – Bilangan dan Pola", kelas:"Kelas 7", jenis:"Materi" },
+  { id:"contoh-2", dibuat:2, judul:"Latihan Soal: Gerak Lurus", link:"https://example.com/latihan-fisika",
+    mapel:"Fisika", topik:"Kinematika", bab:"Bab 3 – Gerak Lurus Beraturan", kelas:"Kelas 10", jenis:"Latihan Soal" },
+  { id:"contoh-3", dibuat:3, judul:"Game: Tebak Kosakata Bahasa Inggris", link:"https://example.com/game-vocab",
+    mapel:"Bahasa Inggris", topik:"Vocabulary", bab:"Unit 2 – Daily Activities", kelas:"Kelas 5", jenis:"Game" }
+];
+
+/* ================= PENYIMPANAN (localStorage) ================= */
+const KUNCI_MEDIA      = "mb_media_v1";
+const KUNCI_TUTOR      = "mb_tutor_v1";
+const KUNCI_SESI       = "mb_sesi_v1";
+const KUNCI_PENGATURAN = "mb_pengaturan_v1";
+
+function muat(kunci, bawaan){
+  try{
+    const v = JSON.parse(localStorage.getItem(kunci));
+    return (v === null || v === undefined) ? bawaan : v;
+  }catch(e){ return bawaan; }
+}
+function simpan(kunci, nilai){ localStorage.setItem(kunci, JSON.stringify(nilai)); }
+
+let daftarMedia = muat(KUNCI_MEDIA, DATA_CONTOH.slice());
+if(!Array.isArray(daftarMedia)) daftarMedia = DATA_CONTOH.slice();
+let daftarTutor = muat(KUNCI_TUTOR, []);
+if(!Array.isArray(daftarTutor)) daftarTutor = [];
+let sesi = muat(KUNCI_SESI, null);
+let pengaturan = muat(KUNCI_PENGATURAN, { namaBimbel:"", logoBimbel:null });
+if(!pengaturan || typeof pengaturan !== "object")
+  pengaturan = { namaBimbel:"", logoBimbel:null };
+
+/* ================= UTIL ================= */
+const $ = (id) => document.getElementById(id);
+function escHtml(s){
+  return String(s ?? "").replace(/[&<>"']/g, c => (
+    {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]
+  ));
+}
+let toastTimer = null;
+function toast(pesan, tipe){
+  const t = $("toast");
+  t.textContent = pesan;
+  t.className = "toast show" + (tipe === "err" ? " err" : "");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+}
+function openOverlay(o){ o.classList.add("tampil"); }
+function closeOverlay(o){ o.classList.remove("tampil"); }
+
+/* ================= PENGATURAN BIMBEL (NAMA & LOGO) ================= */
+let logoSementara = undefined;   // undefined = belum diubah di form; null = dihapus; string = logo baru
+
+function namaTampil(){
+  return (pengaturan.namaBimbel || "").trim() || "Media Bank";
+}
+function applyPengaturan(){
+  document.title = namaTampil() + " — Media Bank";
+  $("brandLogo").innerHTML  = pengaturan.logoBimbel ? `<img src="${pengaturan.logoBimbel}" alt="Logo bimbel">` : "📚";
+  $("brandName").textContent = namaTampil();
+  $("loginLogo").innerHTML   = pengaturan.logoBimbel ? `<img src="${pengaturan.logoBimbel}" alt="Logo bimbel">` : "📚";
+  $("loginTitle").textContent = "Selamat Datang di " + namaTampil();
+  $("loginFooter").textContent = "© " + namaTampil() + " — Media Bank Pembelajaran";
+}
+function renderPreviewLogo(){
+  const src = (logoSementara !== undefined) ? logoSementara : pengaturan.logoBimbel;
+  $("logoPreview").innerHTML = src ? `<img src="${src}" alt="Logo bimbel">` : "📚";
+}
+function bukaPengaturan(){
+  $("setNama").value = pengaturan.namaBimbel || "";
+  logoSementara = undefined;
+  renderPreviewLogo();
+}
+
+/* ================= ISI OPSI SELECT ================= */
+function isiOpsiJenis(sel, mode){
+  let html = mode === "filter"
+    ? '<option value="">Semua Jenis Media</option>'
+    : '<option value="" disabled selected>— Pilih Jenis Media —</option>';
+  html += JENIS_LIST.map(n => `<option value="${n}">${JENIS_MEDIA[n].ikon} ${n}</option>`).join("");
+  sel.innerHTML = html;
+}
+function isiOpsiKelas(sel, mode){
+  let html = mode === "filter"
+    ? '<option value="">Semua Kelas</option>'
+    : '<option value="" disabled selected>— Pilih Kelas —</option>';
+  KELOMPOK_KELAS.forEach(k => {
+    html += `<optgroup label="${k.jenjang}">`;
+    for(let n = k.dari; n <= k.sampai; n++){
+      const label = "Kelas " + n;
+      html += `<option value="${label}">${label} (${k.jenjang})</option>`;
+    }
+    html += `</optgroup>`;
+  });
+  sel.innerHTML = html;
+}
+function isiDatalistMapel(){
+  $("dlMapel").innerHTML = SUGESTI_MAPEL.map(v => `<option value="${v}"></option>`).join("");
+}
+/* Opsi filter mapel/topik/bab diambil otomatis dari data media yang ada */
+function isiFilterDariData(sel, ambil){
+  const sekarang = sel.value;
+  const unik = [...new Set(
+    daftarMedia.map(m => String(ambil(m) ?? "").trim()).filter(Boolean)
+  )].sort((a,b) => a.localeCompare(b, "id"));
+  sel.innerHTML = '<option value="">Semua</option>' +
+    unik.map(v => `<option value="${escHtml(v)}">${escHtml(v)}</option>`).join("");
+  if([...sel.options].some(o => o.value === sekarang)) sel.value = sekarang;
+}
+function perbaruiFilterDinamis(){
+  isiFilterDariData($("fltMapel"), m => m.mapel);
+  isiFilterDariData($("fltTopik"), m => m.topik);
+  isiFilterDariData($("fltBab"),  m => m.bab);
+}
+
+/* ================= FILTER & TAMPILAN BANK MEDIA ================= */
+function mediaTersaring(){
+  const fJenis = $("fltJenis").value, fKelas = $("fltKelas").value,
+        fMapel = $("fltMapel").value, fTopik = $("fltTopik").value, fBab = $("fltBab").value;
+  const q = $("searchInput").value.trim().toLowerCase();
+  const list = daftarMedia.filter(m => {
+    if(fJenis && m.jenis   !== fJenis) return false;
+    if(fKelas && m.kelas   !== fKelas) return false;
+    if(fMapel && m.mapel   !== fMapel) return false;
+    if(fTopik && m.topik   !== fTopik) return false;
+    if(fBab   && m.bab     !== fBab)   return false;
+    if(q){
+      const gab = (m.judul + " " + m.mapel + " " + m.topik + " " + m.bab).toLowerCase();
+      if(!gab.includes(q)) return false;
+    }
+    return true;
+  });
+  return list.slice().sort((a,b) => (b.dibuat || 0) - (a.dibuat || 0));
+}
+function kotakKosong(ikon, judul, pesan){
+  return `<div class="empty"><div class="empty-ikon">${ikon}</div><h3>${judul}</h3><p>${pesan}</p></div>`;
+}
+function kartuMedia(m){
+  const j = JENIS_MEDIA[m.jenis] || { ikon:"🔗", warna:"#6b564b", latar:"#efe5d6" };
+  const admin = sesi && sesi.role === "bimbel";
+  return `
+  <div class="media-card" data-id="${escHtml(m.id)}" title="Klik untuk membuka media">
+    <div class="mc-top">
+      <div class="mc-icon" style="background:${j.latar}">${j.ikon}</div>
+      <span class="mc-type" style="color:${j.warna};background:${j.latar}">${escHtml(m.jenis)}</span>
+      ${admin ? `
+      <div class="mc-actions">
+        <button class="card-act" data-act="edit"  title="Ubah media" type="button">✏️</button>
+        <button class="card-act" data-act="hapus" title="Hapus media" type="button">🗑️</button>
+      </div>` : ""}
+    </div>
+    <h3 class="mc-title">${escHtml(m.judul)}</h3>
+    <div class="chips">
+      <span class="chip">📖 ${escHtml(m.mapel)}</span>
+      <span class="chip">🎓 ${escHtml(m.kelas)}</span>
+    </div>
+    <div class="mc-sub">Topik: <b>${escHtml(m.topik)}</b><br>${escHtml(m.bab)}</div>
+    <div class="mc-footer">Buka media <span>→</span></div>
+  </div>`;
+}
+function renderBank(){
+  const grid = $("mediaGrid");
+  const admin = sesi && sesi.role === "bimbel";
+  if(daftarMedia.length === 0){
+    grid.innerHTML = kotakKosong("🗃️", "Belum Ada Media",
+      admin
+        ? "Klik tombol <b>＋ Tambah Media</b> di atas untuk menambahkan buku, materi, latihan soal, try out, atau game beserta link-nya."
+        : "Belum ada media yang ditambahkan oleh bimbel. Silakan hubungi pihak bimbel.");
+  }else{
+    const list = mediaTersaring();
+    $("resultInfo").textContent = `Menampilkan ${list.length} dari ${daftarMedia.length} media`;
+    grid.innerHTML = list.length
+      ? list.map(kartuMedia).join("")
+      : kotakKosong("🔍", "Tidak Ada Media yang Cocok",
+          "Tidak ada media yang cocok dengan filter yang dipilih. Coba longgarkan filter atau klik tombol <b>↺ Reset</b>.");
+  }
+}
+function renderStat(){
+  const el = $("statRow");
+  let html = `<div class="stat-chip">🗃️ Total: <b>${daftarMedia.length}</b></div>`;
+  html += JENIS_LIST.map(n =>
+    `<div class="stat-chip">${JENIS_MEDIA[n].ikon} ${n}: <b>${daftarMedia.filter(m => m.jenis === n).length}</b></div>`
+  ).join("");
+  el.innerHTML = html;
+}
+function bukaMedia(id){
+  const m = daftarMedia.find(x => String(x.id) === String(id));
+  if(!m) return;
+  window.open(m.link, "_blank", "noopener");
+}
+function renderSemua(){
+  perbaruiFilterDinamis();
+  renderStat();
+  renderBank();
+  renderTutor();
+}
+
+/* ================= CRUD MEDIA ================= */
+function bukaModalMedia(id){
+  const form = $("mediaForm");
+  form.reset();
+  const m = id ? daftarMedia.find(x => String(x.id) === String(id)) : null;
+  $("judulModalMedia").textContent = m ? "✏️ Ubah Media" : "＋ Tambah Media Baru";
+  $("mId").value    = m ? m.id : "";
+  $("mJudul").value = m ? m.judul : "";
+  $("mLink").value  = m ? m.link  : "";
+  $("mJenis").value = m ? m.jenis : "";
+  $("mKelas").value = m ? m.kelas : "";
+  $("mMapel").value = m ? m.mapel : "";
+  $("mTopik").value = m ? m.topik : "";
+  $("mBab").value   = m ? m.bab   : "";
+  openOverlay($("overlayMedia"));
+  $("mJudul").focus();
+}
+function hapusMedia(id){
+  const m = daftarMedia.find(x => String(x.id) === String(id));
+  if(!m) return;
+  if(!confirm(`Hapus media "${m.judul}"?\nTindakan ini tidak bisa dibatalkan.`)) return;
+  daftarMedia = daftarMedia.filter(x => String(x.id) !== String(id));
+  simpan(KUNCI_MEDIA, daftarMedia);
+  renderSemua();
+  toast("Media berhasil dihapus 🗑️");
+}
+
+/* ================= CRUD TUTOR ================= */
+function renderTutor(){
+  const tb = $("tutorTbody");
+  if(daftarTutor.length === 0){
+    tb.innerHTML = `<tr><td colspan="5" class="td-empty">Belum ada akun tutor. Klik <b>＋ Tambah Tutor</b> untuk membuat akun tutor (nama, username, dan password).</td></tr>`;
+    return;
+  }
+  tb.innerHTML = daftarTutor.map((t, i) => `
+    <tr>
+      <td>${i + 1}</td>
+      <td><b>${escHtml(t.nama)}</b></td>
+      <td><code>${escHtml(t.username)}</code></td>
+      <td><code>${escHtml(t.password)}</code></td>
+      <td>
+        <div class="row-act">
+          <button class="btn-mini" data-act="edit"  data-id="${escHtml(t.id)}" type="button">✏️ Ubah</button>
+          <button class="btn-mini danger" data-act="hapus" data-id="${escHtml(t.id)}" type="button">🗑️ Hapus</button>
+        </div>
+      </td>
+    </tr>`).join("");
+}
+function bukaModalTutor(id){
+  $("tutorForm").reset();
+  const t = id ? daftarTutor.find(x => String(x.id) === String(id)) : null;
+  $("judulModalTutor").textContent = t ? "✏️ Ubah Akun Tutor" : "＋ Tambah Akun Tutor";
+  $("tId").value    = t ? t.id : "";
+  $("tNama").value  = t ? t.nama  : "";
+  $("tUser").value  = t ? t.username : "";
+  $("tPass").value  = t ? t.password : "";
+  openOverlay($("overlayTutor"));
+  $("tNama").focus();
+}
+function hapusTutor(id){
+  const t = daftarTutor.find(x => String(x.id) === String(id));
+  if(!t) return;
+  if(!confirm(`Hapus akun tutor "${t.nama}" (username: ${t.username})?\nTutor tidak akan bisa login lagi dengan akun ini.`)) return;
+  daftarTutor = daftarTutor.filter(x => String(x.id) !== String(id));
+  simpan(KUNCI_TUTOR, daftarTutor);
+  renderTutor();
+  toast("Akun tutor berhasil dihapus 🗑️");
+}
+
+/* ================= LOGIN / SESI ================= */
+function tampilkanErrorLogin(pesan){
+  const el = $("loginError");
+  el.innerHTML = "⚠️ " + pesan;
+  el.classList.remove("hidden");
+}
+function sesiValid(s){
+  if(!s || typeof s !== "object") return false;
+  if(s.role === "bimbel") return true;
+  if(s.role === "tutor") return daftarTutor.some(t => t.username === s.username);
+  return false;
+}
+function masuk(dataSesi){
+  sesi = dataSesi;
+  simpan(KUNCI_SESI, sesi);
+  tampilkanApp();
+}
+function tampilkanApp(){
+  $("loginScreen").classList.add("hidden");
+  $("appScreen").classList.remove("hidden");
+  const admin = sesi.role === "bimbel";
+  $("userBadge").textContent = admin ? "👑 " + sesi.nama : "👨‍🏫 " + sesi.nama;
+  $("tabTutorBtn").classList.toggle("hidden", !admin);
+  $("tabSetBtn").classList.toggle("hidden", !admin);
+  $("btnAddMedia").classList.toggle("hidden", !admin);
+  gantiView("bank");
+  renderSemua();
+}
+function tampilkanLogin(){
+  $("appScreen").classList.add("hidden");
+  $("loginScreen").classList.remove("hidden");
+  $("userBadge").textContent = "";
+  $("loginForm").reset();
+  $("loginPass").type = "password";
+  $("togglePass").textContent = "👁️";
+  $("loginError").classList.add("hidden");
+  $("loginUser").focus();
+}
+function keluar(){
+  sesi = null;
+  localStorage.removeItem(KUNCI_SESI);
+  tampilkanLogin();
+}
+function gantiView(v){
+  document.querySelectorAll(".tab-btn").forEach(b =>
+    b.classList.toggle("active", b.dataset.view === v));
+  ["bank","tutor","pengaturan"].forEach(n => {
+    const el = $("view-" + n);
+    if(el) el.classList.toggle("hidden", n !== v);
+  });
+  if(v === "pengaturan") bukaPengaturan();
+}
+
+/* ================= EVENT BINDING ================= */
+function init(){
+  isiOpsiJenis($("fltJenis"), "filter");  isiOpsiJenis($("mJenis"), "form");
+  isiOpsiKelas($("fltKelas"), "filter");  isiOpsiKelas($("mKelas"), "form");
+  isiDatalistMapel();
+  applyPengaturan();
+
+  /* --- Login --- */
+  $("loginForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const u = $("loginUser").value.trim();
+    const p = $("loginPass").value;
+    $("loginError").classList.add("hidden");
+
+    if(u === AKUN_BIMBEL.username && p === AKUN_BIMBEL.password){
+      masuk({ role:"bimbel", nama:"Bimbel (Admin)" });
+      return;
+    }
+    const t = daftarTutor.find(t =>
+      t.username.toLowerCase() === u.toLowerCase() && t.password === p);
+    if(t){
+      masuk({ role:"tutor", nama:t.nama, username:t.username });
+      return;
+    }
+    tampilkanErrorLogin(
+      "Username atau password salah. Silakan cek kembali" +
+      (daftarTutor.length === 0 ? " — atau hubungi bimbel bila akun tutor belum dibuat." : ".")
+    );
+  });
+  $("togglePass").addEventListener("click", () => {
+    const inp = $("loginPass");
+    const show = inp.type === "password";
+    inp.type = show ? "text" : "password";
+    $("togglePass").textContent = show ? "🙈" : "👁️";
+  });
+  $("btnLogout").addEventListener("click", keluar);
+
+  /* --- Tab navigasi --- */
+  document.querySelectorAll(".tab-btn").forEach(b =>
+    b.addEventListener("click", () => gantiView(b.dataset.view)));
+
+  /* --- Filter bank media --- */
+  ["fltJenis","fltKelas","fltMapel","fltTopik","fltBab"].forEach(id =>
+    $(id).addEventListener("change", renderBank));
+  $("searchInput").addEventListener("input", renderBank);
+  $("btnResetFilter").addEventListener("click", () => {
+    ["fltJenis","fltKelas","fltMapel","fltTopik","fltBab"].forEach(id => $(id).value = "");
+    $("searchInput").value = "";
+    renderBank();
+  });
+
+  /* --- Klik kartu media (buka link / aksi admin) --- */
+  $("mediaGrid").addEventListener("click", e => {
+    const kartu = e.target.closest(".media-card");
+    if(!kartu) return;
+    const aksi = e.target.closest(".card-act");
+    if(aksi){
+      if(aksi.dataset.act === "edit")  bukaModalMedia(kartu.dataset.id);
+      else                             hapusMedia(kartu.dataset.id);
+      return;
+    }
+    bukaMedia(kartu.dataset.id);
+  });
+
+  /* --- Modal media --- */
+  $("btnAddMedia").addEventListener("click", () => bukaModalMedia(null));
+  $("btnBatalMedia").addEventListener("click", () => closeOverlay($("overlayMedia")));
+  $("mediaForm").addEventListener("submit", e => {
+    e.preventDefault();
+    let link = $("mLink").value.trim();
+    if(!/^https?:\/\//i.test(link)) link = "https://" + link;
+    try{ new URL(link); }
+    catch(_){
+      toast("Link tidak valid. Contoh: https://drive.google.com/file/…", "err");
+      return;
+    }
+    const data = {
+      judul: $("mJudul").value.trim(),
+      link,
+      jenis: $("mJenis").value,
+      kelas: $("mKelas").value,
+      mapel: $("mMapel").value.trim(),
+      topik: $("mTopik").value.trim(),
+      bab:   $("mBab").value.trim()
+    };
+    const id = $("mId").value;
+    if(id){
+      const m = daftarMedia.find(x => String(x.id) === String(id));
+      if(m) Object.assign(m, data);
+      toast("Media berhasil diperbarui ✅");
+    }else{
+      data.id = Date.now() + "-" + Math.random().toString(36).slice(2, 7);
+      data.dibuat = Date.now();
+      daftarMedia.unshift(data);
+      toast("Media baru berhasil ditambahkan ✅");
+    }
+    simpan(KUNCI_MEDIA, daftarMedia);
+    closeOverlay($("overlayMedia"));
+    renderSemua();
+  });
+
+  /* --- Modal tutor --- */
+  $("btnAddTutor").addEventListener("click", () => bukaModalTutor(null));
+  $("btnBatalTutor").addEventListener("click", () => closeOverlay($("overlayTutor")));
+  $("tutorForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const nama     = $("tNama").value.trim();
+    const username = $("tUser").value.trim();
+    const password = $("tPass").value.trim();
+    const id = $("tId").value;
+    const dipakai = daftarTutor.find(t =>
+      t.username.toLowerCase() === username.toLowerCase() && String(t.id) !== String(id));
+    if(dipakai){
+      toast("Username sudah dipakai akun lain, gunakan username berbeda.", "err");
+      return;
+    }
+    if(id){
+      const t = daftarTutor.find(x => String(x.id) === String(id));
+      if(t) Object.assign(t, { nama, username, password });
+      toast("Akun tutor berhasil diperbarui ✅");
+    }else{
+      daftarTutor.push({
+        id: Date.now() + "-" + Math.random().toString(36).slice(2, 7),
+        nama, username, password
+      });
+      toast("Akun tutor berhasil ditambahkan ✅");
+    }
+    simpan(KUNCI_TUTOR, daftarTutor);
+    closeOverlay($("overlayTutor"));
+    renderTutor();
+  });
+  $("tutorTbody").addEventListener("click", e => {
+    const b = e.target.closest("[data-act]");
+    if(!b) return;
+    if(b.dataset.act === "edit") bukaModalTutor(b.dataset.id);
+    else                         hapusTutor(b.dataset.id);
+  });
+
+  /* --- Pengaturan bimbel (nama & logo) --- */
+  $("setLogo").addEventListener("change", e => {
+    const f = e.target.files && e.target.files[0];
+    if(!f) return;
+    if(!/^image\//.test(f.type)){
+      toast("File harus berupa gambar (JPG/PNG).", "err");
+      e.target.value = "";
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const MAKS = 320;   // perkecil agar hemat penyimpanan
+        const skala = Math.min(1, MAKS / Math.max(img.width, img.height));
+        const w = Math.max(1, Math.round(img.width * skala));
+        const h = Math.max(1, Math.round(img.height * skala));
+        const cv = document.createElement("canvas");
+        cv.width = w; cv.height = h;
+        cv.getContext("2d").drawImage(img, 0, 0, w, h);
+        logoSementara = cv.toDataURL("image/png");
+        renderPreviewLogo();
+        toast("Logo siap. Klik “Simpan Pengaturan” untuk menerapkan.");
+      };
+      img.onerror = () => toast("Gambar tidak dapat dibaca.", "err");
+      img.src = reader.result;
+    };
+    reader.onerror = () => toast("Gagal membaca file gambar.", "err");
+    reader.readAsDataURL(f);
+    e.target.value = "";
+  });
+  $("btnRemoveLogo").addEventListener("click", () => {
+    logoSementara = null;
+    renderPreviewLogo();
+    toast("Logo dihapus. Klik “Simpan Pengaturan” untuk menerapkan.");
+  });
+  $("settingsForm").addEventListener("submit", e => {
+    e.preventDefault();
+    pengaturan.namaBimbel = $("setNama").value.trim();
+    if(logoSementara !== undefined) pengaturan.logoBimbel = logoSementara;
+    try{
+      simpan(KUNCI_PENGATURAN, pengaturan);
+      applyPengaturan();
+      toast("Pengaturan berhasil disimpan ✅");
+    }catch(_){
+      toast("Penyimpanan browser penuh. Coba gunakan logo berukuran lebih kecil.", "err");
+    }
+  });
+
+  /* --- Tutup modal: klik luar / tombol ESC --- */
+  document.querySelectorAll(".overlay").forEach(o =>
+    o.addEventListener("click", e => { if(e.target === o) closeOverlay(o); }));
+  document.addEventListener("keydown", e => {
+    if(e.key === "Escape")
+      document.querySelectorAll(".overlay.tampil").forEach(closeOverlay);
+  });
+
+  /* --- Pulihkan sesi sebelumnya (jika masih valid) --- */
+  if(sesiValid(sesi)) tampilkanApp();
+  else tampilkanLogin();
+}
+
+init();
+</script>
+</body>
+</html>
