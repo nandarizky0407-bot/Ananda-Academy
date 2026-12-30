@@ -1,0 +1,1792 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistem Jadwal &amp; Presensi Bimbel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============ DASAR & PALET ============ */
+:root{
+  --wine:#531B24; --wine2:#6A2931; --sand:#C6B7A2; --beige:#E7D8C3; --cream:#F3ECE2;
+  --paper:#FFFDF8; --ink:#3B2428; --muted:#8A7668; --line:#EDE3D4;
+  --ok:#3E7A54; --okbg:#E6EFE7; --warn:#8A6420; --warnbg:#F4EAD2; --bad:#8C3B35; --badbg:#F4E1DD;
+  --shadow:0 10px 30px rgba(83,27,36,.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Plus Jakarta Sans',-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--cream);color:var(--ink);font-size:14px}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit}
+img{max-width:100%}
+h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif}
+.hidden{display:none!important}
+:focus-visible{outline:2px solid rgba(83,27,36,.45);outline-offset:2px}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:#D8C8B0;border-radius:99px;border:2px solid var(--cream)}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ============ TOMBOL & INPUT ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--wine);color:#F6EEDF;border:1.5px solid var(--wine);padding:10px 18px;border-radius:12px;font-weight:700;font-size:13.5px;transition:.15s;white-space:nowrap}
+.btn:hover{background:var(--wine2);border-color:var(--wine2)}
+.btn.o{background:transparent;color:var(--wine)}
+.btn.o:hover{background:rgba(83,27,36,.08)}
+.btn.ok{background:var(--ok);border-color:var(--ok)}
+.btn.ok:hover{background:#2F6443;border-color:#2F6443}
+.btn.d{background:#7E2A33;border-color:#7E2A33;color:#F6EEDF}
+.btn.d:hover{background:#692029;border-color:#692029}
+.btn.d.o{background:transparent;color:var(--bad);border-color:rgba(140,59,53,.45)}
+.btn.d.o:hover{background:var(--badbg)}
+.btn.g{background:transparent;border-color:transparent;color:var(--wine);text-decoration:underline;text-underline-offset:3px}
+.btn.s{padding:7px 13px;font-size:12.5px;border-radius:10px}
+.btn.block{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.iconbtn{width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--wine);transition:.15s;flex:none}
+.iconbtn:hover{background:var(--beige)}
+.iconbtn.dl{color:var(--bad)}
+.iconbtn.dl:hover{background:var(--badbg)}
+.inp{width:100%;padding:10px 12px;border:1.5px solid #D9CBB4;border-radius:10px;background:var(--paper);font-size:13.5px;color:var(--ink);transition:border .15s, box-shadow .15s}
+.inp:focus{outline:none;border-color:var(--wine);box-shadow:0 0 0 3px rgba(83,27,36,.12)}
+textarea.inp{resize:vertical;min-height:90px}
+label.f{display:block;margin-bottom:13px}
+label.f .lb{font-size:12px;font-weight:700;color:#6E5540;display:block;margin-bottom:6px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.f3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 14px}
+.pw-wrap{position:relative}
+.pw-wrap .inp{padding-right:42px}
+.pw-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;background:transparent;color:var(--muted);display:flex;align-items:center;justify-content:center;border-radius:8px}
+.pw-eye:hover{background:var(--beige);color:var(--wine)}
+.inp-file{font-size:12.5px;color:var(--muted)}
+.sel{width:auto;padding-right:28px}
+
+/* Checkbox chip */
+.fgrp{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:13px}
+.fgrp .glb{width:100%;font-size:12px;font-weight:700;color:#6E5540;margin-bottom:2px}
+.chk{position:relative}
+.chk input{position:absolute;opacity:0;width:0;height:0}
+.chk span{display:inline-block;padding:6px 13px;border-radius:99px;border:1.5px solid #D9CBB4;background:var(--paper);font-size:12px;font-weight:600;color:#6E5540;transition:.12s;user-select:none}
+.chk span:hover{border-color:var(--wine)}
+.chk input:checked+span{background:var(--wine);border-color:var(--wine);color:var(--cream)}
+.chk input:focus-visible+span{outline:2px solid rgba(83,27,36,.5);outline-offset:2px}
+
+/* ============ HALAMAN LOGIN ============ */
+#loginScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:26px;background:linear-gradient(168deg,#F7F1E6 0%,#E7D8C3 26%,#9A5B50 60%,#531B24 100%)}
+.login-wrap{display:grid;grid-template-columns:1.08fr 1fr;max-width:940px;width:100%;border-radius:26px;overflow:hidden;box-shadow:0 30px 80px rgba(46,10,16,.5)}
+.login-brand{position:relative;background:linear-gradient(160deg,#5A1F29 0%,#531B24 55%,#43141C 100%);color:var(--cream);padding:46px 42px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.login-brand::before,.login-brand::after{content:'';position:absolute;border-radius:50%;border:1.5px solid rgba(198,183,162,.22)}
+.login-brand::before{width:280px;height:280px;right:-110px;top:-110px}
+.login-brand::after{width:200px;height:200px;left:-90px;bottom:-90px;background:rgba(106,41,49,.55);border:0}
+.lb-logo{margin-bottom:20px}
+.login-brand h1{font-size:30px;font-weight:800;color:#F6EEDF;letter-spacing:.4px}
+.lb-tag{margin-top:8px;color:var(--sand);font-size:13.5px;line-height:1.55;max-width:300px}
+.lb-feat{list-style:none;margin:26px 0 0;display:flex;flex-direction:column;gap:12px}
+.lb-feat li{display:flex;align-items:center;gap:11px;font-size:13px;color:#E9DCC8;font-weight:600}
+.lb-feat li svg{color:var(--sand);flex:none}
+.lb-pal{display:flex;gap:8px;margin-top:30px}
+.lb-pal i{width:26px;height:12px;border-radius:99px;display:block;border:1px solid rgba(243,236,226,.25)}
+.login-form{background:var(--paper);padding:46px 42px;display:flex;flex-direction:column;justify-content:center}
+.login-form h2{font-size:24px;color:var(--wine)}
+.lf-sub{color:var(--muted);font-size:13px;margin:8px 0 26px;line-height:1.5}
+.err{background:var(--badbg);color:var(--bad);border:1px solid rgba(140,59,53,.3);padding:10px 13px;border-radius:10px;font-size:12.5px;font-weight:600;margin-bottom:14px}
+.lf-hint{margin-top:22px;font-size:11.5px;color:var(--muted);line-height:1.6;border-top:1px dashed var(--line);padding-top:16px}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shake{animation:shake .3s}
+
+/* ============ KERANGKA APLIKASI ============ */
+#app{display:flex;min-height:100vh}
+#sidebar{width:250px;background:linear-gradient(180deg,#5A1F29 0%,#531B24 55%,#43141C 100%);color:var(--beige);display:flex;flex-direction:column;position:fixed;inset:0 auto 0 0;z-index:40;transition:transform .25s}
+.brand{display:flex;align-items:center;gap:12px;padding:20px 18px;border-bottom:1px solid rgba(198,183,162,.16)}
+.brand-logo{flex:none;display:inline-flex}
+.brand-txt b{display:block;font-family:'Playfair Display',serif;font-size:17px;color:#F6EEDF;line-height:1.2}
+.brand-txt small{font-size:10.5px;color:var(--sand);letter-spacing:.5px;text-transform:uppercase}
+#navMenu{padding:14px 12px;display:flex;flex-direction:column;gap:4px;flex:1;overflow-y:auto}
+.nav-item{display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:12px;color:#E9DCC8;font-size:13.5px;font-weight:600;text-decoration:none;cursor:pointer;border:0;background:transparent;text-align:left;transition:.15s;position:relative}
+.nav-item:hover{background:rgba(106,41,49,.6);color:#F6EEDF}
+.nav-item.active{background:var(--wine2);color:#fff;box-shadow:inset 3px 0 0 var(--sand)}
+.nav-item svg{flex:none;opacity:.9}
+.side-user{display:flex;align-items:center;gap:10px;padding:14px 16px;border-top:1px solid rgba(198,183,162,.16)}
+.su-txt{flex:1;min-width:0}
+.su-txt b{display:block;font-size:13px;color:#F6EEDF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.su-txt small{font-size:11px;color:var(--sand)}
+.side-out{width:34px;height:34px;border-radius:10px;border:1px solid rgba(198,183,162,.3);background:transparent;color:var(--sand);display:flex;align-items:center;justify-content:center;flex:none}
+.side-out:hover{background:var(--wine2);color:#fff}
+#mobileDim{display:none}
+.main{margin-left:250px;flex:1;min-width:0;display:flex;flex-direction:column}
+#topbar{position:sticky;top:0;z-index:30;background:rgba(243,236,226,.9);backdrop-filter:blur(8px);border-bottom:1px solid #E3D6C2;padding:13px 26px;display:flex;align-items:center;gap:14px}
+#burger{display:none;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--wine);align-items:center;justify-content:center}
+#pageTitle{font-size:20px;font-weight:700;color:var(--wine);flex:1;min-width:0}
+.top-right{display:flex;align-items:center;gap:12px}
+.periode{display:flex;align-items:center;gap:8px}
+.periode>span{font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+.periode .inp{padding:7px 10px;font-size:12.5px}
+.uchip{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px 13px 5px 6px}
+.uchip b{font-size:12.5px;color:var(--wine)}
+.uchip small{display:block;font-size:10px;color:var(--muted);text-align:left}
+#pageRoot{padding:24px 26px 64px;flex:1}
+
+/* ============ KOMPONEN HALAMAN ============ */
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.page-head h2{font-size:22px;color:var(--wine)}
+.page-head .sub{color:var(--muted);font-size:13px;margin-top:5px;max-width:640px;line-height:1.5}
+.toolbar{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;align-items:center}
+.search{flex:1;min-width:210px;max-width:360px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:auto}
+.card-t{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.card-t h3{font-size:16.5px;color:var(--wine)}
+.card-t .sub{font-size:12px;color:var(--muted);margin-top:3px}
+.tbl{width:100%;border-collapse:collapse;min-width:640px}
+.tbl th{background:#F6EFE3;color:var(--wine);font-size:11px;text-transform:uppercase;letter-spacing:.5px;padding:11px 13px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:11px 13px;border-bottom:1px solid #F1E8DA;vertical-align:middle;font-size:13px}
+.tbl tbody tr:last-child td{border-bottom:0}
+.tbl tbody tr:hover{background:#FBF6EC}
+.tbl .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl .act{white-space:nowrap;text-align:right}
+.tbl .c{text-align:center}
+.tbl tfoot td{background:#F6EFE3;font-weight:800;color:var(--wine)}
+.mut{color:var(--muted);font-size:12px}
+.warn-t{color:var(--warn)}
+.empty{padding:44px 20px;text-align:center;color:var(--muted);font-size:13px}
+.empty svg{opacity:.4;margin-bottom:10px}
+.bdg{display:inline-block;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:700;background:var(--beige);color:var(--wine);margin:2px 4px 2px 0;white-space:nowrap}
+.bdg.lite{background:#F3ECE2;color:#7A5A4A}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:99px;font-size:11.5px;font-weight:800;white-space:nowrap}
+.pill i{width:7px;height:7px;border-radius:99px;background:currentColor;flex:none}
+.pill.belum{background:#F1E9DB;color:#7B6A55}
+.pill.terlaksana{background:var(--okbg);color:#2F6B45}
+.pill.libur{background:var(--badbg);color:var(--bad)}
+.pill.resched{background:var(--warnbg);color:var(--warn)}
+.flex{display:flex;align-items:center;gap:9px}
+.avatar{border-radius:99px;object-fit:cover;flex:none;display:inline-flex;align-items:center;justify-content:center;font-weight:800;color:#F6EEDF;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.logo-circle{display:inline-flex;border-radius:99px;overflow:hidden;flex:none;background:#fff}
+.logo-circle img{width:100%;height:100%;object-fit:cover;display:block}
+.bar{height:8px;background:#EFE4D2;border-radius:99px;overflow:hidden;min-width:90px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--wine2),var(--wine));border-radius:99px}
+.paycell{display:flex;align-items:center;gap:9px;font-weight:700;color:var(--wine);cursor:pointer;white-space:nowrap}
+.paycell input{width:19px;height:19px;accent-color:var(--wine);cursor:pointer}
+.lgd{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:#6E5540;font-weight:600}
+.lgd .lg{display:flex;align-items:center;gap:7px}
+.lgd .lg i{width:10px;height:10px;border-radius:4px;display:block}
+.note{background:#F8F1E4;border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:12.5px;color:#6E5540;margin:10px 0;line-height:1.5}
+.note.warn{background:var(--warnbg);border-color:rgba(138,100,32,.25);color:var(--warn)}
+.note.bad{background:var(--badbg);border-color:rgba(140,59,53,.25);color:var(--bad)}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.info-grid .ig{background:#F8F1E4;border-radius:11px;padding:9px 13px}
+.info-grid .ig span{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);font-weight:800;margin-bottom:3px}
+.info-grid .ig b{font-size:13.5px;color:var(--wine)}
+
+/* ============ GRID JADWAL ============ */
+.grid-scroll{overflow:auto;max-height:calc(100vh - 235px);border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--shadow)}
+table.grid{border-collapse:separate;border-spacing:0}
+.grid th,.grid td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:0}
+.grid thead th{position:sticky;top:0;z-index:3;background:var(--wine);color:var(--cream);font-size:10px;text-align:center;padding:6px 2px;min-width:104px}
+.grid thead th .dw{font-size:9px;letter-spacing:.5px;text-transform:uppercase;color:var(--sand)}
+.grid thead th .dn{font-size:13px;font-weight:800;color:#F6EEDF;font-family:'Playfair Display',serif}
+.grid thead th.weekend{background:#45161F}
+.grid thead th.t-col{left:0;z-index:5;min-width:62px;background:#43141C;color:var(--sand);font-size:11px;font-weight:800}
+.grid td.t-col{position:sticky;left:0;z-index:2;background:var(--cream);font-weight:800;color:var(--wine);font-size:11px;text-align:center;padding:6px 4px}
+.grid td{height:42px;min-width:104px;vertical-align:top;padding:3px 3px 2px}
+.grid td.weekend{background:#FBF5EB}
+.grid td.today,.grid thead th.today{box-shadow:inset 0 0 0 2px #B98A3C}
+.grid thead th.today{box-shadow:inset 0 -3px 0 #E7D8C3, inset 0 0 0 2px #B98A3C}
+.chip{width:100%;text-align:left;border:0;border-radius:8px;padding:4px 7px;margin-bottom:3px;cursor:pointer;display:block;transition:.12s;overflow:hidden}
+.chip:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(83,27,36,.18)}
+.chip b{display:block;font-size:10.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip span{display:block;font-size:9px;line-height:1.3;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip.belum{background:var(--beige);color:var(--wine)}
+.chip.terlaksana{background:var(--wine);color:var(--cream)}
+.chip.libur{background:var(--badbg);color:var(--bad)}
+.chip.libur b{text-decoration:line-through}
+.chip.resched{background:var(--warnbg);color:var(--warn)}
+.chip.resched b{text-decoration:line-through}
+
+/* ============ MODAL, KONFIRMASI, TOAST ============ */
+#modalOverlay{position:fixed;inset:0;background:rgba(43,12,18,.55);backdrop-filter:blur(3px);z-index:60;display:flex;align-items:center;justify-content:center;padding:18px}
+#modalCard{background:var(--paper);border-radius:20px;max-width:600px;width:100%;max-height:94vh;overflow:auto;box-shadow:0 30px 70px rgba(0,0,0,.4);animation:pop .18s}
+#modalCard.wide{max-width:820px}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:scale(1);opacity:1}}
+.m-head{display:flex;justify-content:space-between;align-items:center;padding:17px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--paper);z-index:2}
+.m-head h3{font-size:17px;color:var(--wine)}
+.m-head .x{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--wine);display:flex;align-items:center;justify-content:center}
+.m-body{padding:20px 22px}
+.m-foot{padding:15px 22px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end;align-items:center;flex-wrap:wrap;position:sticky;bottom:0;background:var(--paper)}
+.grow{flex:1}
+.pres-top{display:flex;align-items:center;gap:14px}
+.pres-siswa{font-family:'Playfair Display',serif;font-size:19px;color:var(--wine);font-weight:700}
+.pres-tutor{font-size:12.5px;color:var(--muted);margin:3px 0 7px}
+.pres-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.pres-actions .btn{flex:1;min-width:150px}
+.pres-actions2{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.opt-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.opt-card{border:1.5px solid var(--line);border-radius:14px;background:#fff;padding:16px;text-align:left;display:flex;flex-direction:column;gap:7px;transition:.15s}
+.opt-card:hover{border-color:var(--wine);background:#FBF4E9}
+.opt-card b{color:var(--wine);font-size:14px}
+.opt-card small{color:var(--muted);font-size:11.5px;line-height:1.45}
+.opt-card svg{color:var(--wine)}
+#confirmOverlay{position:fixed;inset:0;background:rgba(43,12,18,.55);backdrop-filter:blur(3px);z-index:80;display:flex;align-items:center;justify-content:center;padding:20px}
+.confirm-card{background:var(--paper);border-radius:18px;max-width:420px;width:100%;padding:24px;box-shadow:0 30px 70px rgba(0,0,0,.4);animation:pop .18s}
+.confirm-card h3{color:var(--wine);font-size:18px;margin-bottom:8px}
+.confirm-card p{color:var(--muted);font-size:13px;line-height:1.55;margin-bottom:20px}
+.cf-btns{display:flex;gap:10px;justify-content:flex-end}
+#toastRoot{position:fixed;top:18px;right:18px;z-index:120;display:flex;flex-direction:column;gap:10px;max-width:340px}
+.toast{background:#43141C;color:var(--cream);padding:12px 16px;border-radius:12px;box-shadow:0 12px 30px rgba(46,10,16,.35);font-size:13px;font-weight:600;display:flex;gap:10px;align-items:flex-start;animation:tin .2s}
+.toast svg{flex:none;margin-top:1px;color:var(--sand)}
+.toast.err svg{color:#E7A6A0}
+@keyframes tin{from{transform:translateX(20px);opacity:0}to{transform:none;opacity:1}}
+.toast.out{transition:.25s;opacity:0;transform:translateX(20px)}
+
+/* ============ REKAP & KEUANGAN ============ */
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+.kcard{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.kcard::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--wine)}
+.kcard.in::before{background:var(--ok)}
+.kcard.out::before{background:#8C3B35}
+.kcard .kl{font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);font-weight:800}
+.kcard .kv{font-family:'Playfair Display',serif;font-size:28px;color:var(--wine);font-weight:800;margin-top:7px}
+.kcard .ks{font-size:11.5px;color:var(--muted);margin-top:5px}
+.rekap-filter{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.rekap-filter label{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.7px}
+.tarif-form{display:grid;grid-template-columns:1.3fr .8fr 1.3fr 1fr 1fr auto;gap:9px;align-items:end;padding:15px 18px;border-bottom:1px solid var(--line);background:#FBF6EC}
+.tarif-form label{margin:0}
+.tarif-form .lb{margin-bottom:5px}
+.doc-wrap{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;max-height:58vh;overflow:auto}
+
+/* ============ DOKUMEN (INVOICE & SLIP) ============ */
+.doc{font-size:12.5px;line-height:1.55;color:#2E1A1E;background:#fff;padding:30px 34px;max-width:760px;margin:0 auto}
+.d-head{display:flex;justify-content:space-between;gap:20px;border-bottom:3px solid var(--wine);padding-bottom:16px;flex-wrap:wrap}
+.d-brand{display:flex;gap:13px;align-items:center}
+.d-brand h3{font-size:19px;color:var(--wine)}
+.d-meta{text-align:right}
+.d-meta h2{font-size:24px;color:var(--wine);letter-spacing:1px}
+.d-meta>div{font-size:12px;color:#6E5540;margin-top:3px}
+.d-info{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;margin:18px 0 6px}
+.d-info>div>span{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);font-weight:800;margin-bottom:4px}
+.d-info>div>b{font-size:13.5px;color:var(--wine)}
+.doc table{width:100%;border-collapse:collapse;margin-top:14px}
+.doc th{background:var(--wine);color:var(--cream);padding:8px 9px;font-size:10.5px;text-align:left;letter-spacing:.4px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.doc th.r{text-align:right}
+.doc td{border-bottom:1px solid #E5DACB;padding:7px 9px;font-size:12px}
+.doc td.r{text-align:right;font-variant-numeric:tabular-nums}
+.doc tr.tot td{background:#F6EFE3;font-weight:800;color:var(--wine);font-size:13px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.d-tot{display:flex;justify-content:flex-end;margin-top:14px;gap:26px;align-items:center;flex-wrap:wrap}
+.d-tot>div{text-align:right}
+.d-tot span{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);font-weight:800}
+.d-tot b{font-size:15px;color:var(--wine)}
+.d-big b{font-family:'Playfair Display',serif;font-size:24px}
+.d-pay{margin-top:14px;background:#F8F1E4;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:12.5px}
+.d-note{margin-top:12px;font-size:10.5px;color:var(--muted);font-style:italic;line-height:1.5}
+.d-sign{display:flex;justify-content:space-between;gap:40px;margin-top:34px;flex-wrap:wrap}
+.d-sign>div{flex:1;min-width:180px;text-align:center;font-size:12px;color:#6E5540}
+.d-sign .sig{margin-top:58px;border-top:1.5px solid #B9A88F;padding-top:7px;font-weight:800;color:var(--wine)}
+
+/* ============ KARTU SISWA (TUTOR) ============ */
+.siswa-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.scard{overflow:hidden}
+.scard-h{display:flex;align-items:center;gap:12px;padding:15px 17px;border-bottom:1px solid var(--line);background:#FBF6EC}
+.scard-h b{font-size:14.5px;color:var(--wine)}
+.scard-b{padding:13px 17px}
+.scard-b .srow{display:flex;gap:10px;padding:5px 0;font-size:12.5px}
+.scard-b .srow>span{width:110px;flex:none;color:var(--muted);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;padding-top:2px}
+.scard-b .srow>div{flex:1;min-width:0}
+
+/* ============ CETAK ============ */
+#printSheet{display:none}
+@media print{
+  @page{size:A4;margin:14mm}
+  #app,#loginScreen,#modalOverlay,#toastRoot,#confirmOverlay{display:none!important}
+  #printSheet{display:block!important}
+  body{background:#fff}
+  #printSheet .doc{max-width:none;padding:0}
+}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:940px){
+  #sidebar{transform:translateX(-100%)}
+  body.nav-open #sidebar{transform:none}
+  body.nav-open #mobileDim{display:block;position:fixed;inset:0;background:rgba(43,12,18,.5);z-index:35}
+  .main{margin-left:0}
+  #burger{display:flex}
+  .cards3{grid-template-columns:1fr}
+  .f2,.f3,.info-grid,.opt-cards{grid-template-columns:1fr}
+  .tarif-form{grid-template-columns:1fr 1fr}
+  .login-wrap{grid-template-columns:1fr;max-width:480px}
+  .login-brand{padding:30px 30px 24px}
+  .lb-feat,.lb-pal{display:none}
+  .login-form{padding:32px 30px 36px}
+  .periode>span{display:none}
+  .uchip small{display:none}
+  .d-info{grid-template-columns:1fr}
+  .grid-scroll{max-height:calc(100vh - 300px)}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ COVER / LOGIN ============ -->
+<div id="loginScreen">
+  <div class="login-wrap">
+    <div class="login-brand">
+      <div class="lb-logo" id="lLogo"></div>
+      <h1 id="lBrandName">Bimbel</h1>
+      <p class="lb-tag">Sistem manajemen jadwal mengajar, presensi tutor, dan keuangan bimbingan belajar.</p>
+      <ul class="lb-feat" id="loginFeatures"></ul>
+      <div class="lb-pal"><i style="background:#531B24"></i><i style="background:#6A2931"></i><i style="background:#C6B7A2"></i><i style="background:#E7D8C3"></i><i style="background:#F3ECE2"></i></div>
+    </div>
+    <div class="login-form">
+      <h2>Selamat Datang</h2>
+      <p class="lf-sub">Masukkan username dan password akun yang telah didaftarkan oleh pihak bimbel.</p>
+      <form id="loginForm" data-form="login" autocomplete="off">
+        <label class="f"><span class="lb">Username</span>
+          <input class="inp" id="loginUser" name="l_user" placeholder="Masukkan username" required>
+        </label>
+        <label class="f"><span class="lb">Password</span>
+          <div class="pw-wrap">
+            <input class="inp" type="password" id="loginPass" name="l_pass" placeholder="Masukkan password" required>
+            <button type="button" class="pw-eye" data-act="togglePw" data-tgt="#loginPass" id="loginEye" aria-label="Tampilkan password"></button>
+          </div>
+        </label>
+        <div class="err" id="loginErr" hidden></div>
+        <button class="btn block" type="submit">Masuk</button>
+      </form>
+      <p class="lf-hint">Akun admin (bimbel) dan akun tutor didaftarkan oleh admin bimbel melalui menu Data Tutor &amp; Pengaturan. Data tersimpan aman di peramban (browser) Anda.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ APLIKASI ============ -->
+<div id="app" class="hidden">
+  <aside id="sidebar">
+    <div class="brand">
+      <span class="brand-logo" id="brandLogo"></span>
+      <span class="brand-txt"><b id="brandName">Bimbel</b><small>Sistem Bimbel</small></span>
+    </div>
+    <nav id="navMenu"></nav>
+    <div class="side-user">
+      <span id="sideAvatar"></span>
+      <span class="su-txt"><b id="sideName"></b><small id="sideRole"></small></span>
+      <button class="side-out" data-act="logout" title="Keluar" id="btnLogout"></button>
+    </div>
+  </aside>
+  <div id="mobileDim" data-act="burger"></div>
+  <div class="main">
+    <header id="topbar">
+      <button id="burger" data-act="burger" aria-label="Menu"></button>
+      <h1 id="pageTitle">—</h1>
+      <div class="top-right">
+        <div class="periode">
+          <span>Periode</span>
+          <select id="selMonth" class="inp sel" data-chg="setMonth"></select>
+          <select id="selYear" class="inp sel" data-chg="setYear"></select>
+        </div>
+        <div class="uchip" id="userChip"></div>
+      </div>
+    </header>
+    <main id="pageRoot"></main>
+  </div>
+</div>
+
+<!-- ============ MODAL, KONFIRMASI, TOAST, CETAK ============ -->
+<div id="modalOverlay" class="hidden"><div id="modalCard" role="dialog" aria-modal="true"></div></div>
+<div id="confirmOverlay" class="hidden">
+  <div class="confirm-card">
+    <h3 id="cfTitle"></h3>
+    <p id="cfMsg"></p>
+    <div class="cf-btns">
+      <button class="btn o" data-act="confirmNo">Batal</button>
+      <button class="btn d" data-act="confirmYes">Ya, Lanjutkan</button>
+    </div>
+  </div>
+</div>
+<div id="toastRoot"></div>
+<div id="printSheet"></div>
+
+<script>
+'use strict';
+/* ==================== KONSTANTA ==================== */
+// Akun admin (bimbel) — ubah di sini bila diperlukan.
+const ADMIN_USERS = ['andanla', 'andanbla', 'anandanbla']; // mendukung beberapa ejaan yang dimaksud
+const ADMIN_PASS  = 'bimantara10';
+
+const PROGRAMS = ['Kurikulum Merdeka', 'Kurikulum Internasional', 'TKA', 'Olimpiade', 'SNBT'];
+const MAPELS = ['Matematika', 'Matematika Tingkat Lanjut', 'Bahasa Inggris', 'Fisika', 'Kimia', 'Biologi', 'Informatika', 'Ekonomi', 'Sejarah', 'Bahasa Indonesia', 'Geografi', 'Sosiologi'];
+const SHORT_M = {'Matematika':'MTK', 'Matematika Tingkat Lanjut':'MTL', 'Bahasa Inggris':'B.Ing', 'Bahasa Indonesia':'B.Ind', 'Fisika':'Fisika', 'Kimia':'Kimia', 'Biologi':'Biologi', 'Informatika':'Informatika', 'Ekonomi':'Ekonomi', 'Sejarah':'Sejarah', 'Geografi':'Geografi', 'Sosiologi':'Sosiologi'};
+const KELAS_LIST = [1,2,3,4,5,6,7,8,9,10,11,12];
+const DAYS = ['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Minggu'];
+const DAYS_MIN = ['Sen','Sel','Rab','Kam','Jum','Sab','Min'];
+const MONTHS = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const METHODS = ['Transfer Bank','QRIS','Tunai','E-Wallet','Lainnya'];
+const DURATIONS = [30,45,60,90,120,150,180];
+const STT = {belum:'Belum Presensi', terlaksana:'Terlaksana', libur:'Libur / Tidak Terlaksana', resched:'Direschedule'};
+const LS_KEY = 'sistemBimbel.v1';
+
+/* ==================== UTIL ==================== */
+const $  = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const pad2 = n => String(n).padStart(2, '0');
+function fmtT(min){ return pad2(Math.floor(min/60)) + '.' + pad2(min%60); }
+const SLOT_MIN = []; for (let m = 480; m <= 1320; m += 30) SLOT_MIN.push(m); // 08.00 - 22.00
+const SLOT_LBL = SLOT_MIN.map(fmtT);
+const rp = n => 'Rp ' + Math.round(n || 0).toLocaleString('id-ID');
+const dstr = d => d.getFullYear() + '-' + pad2(d.getMonth()+1) + '-' + pad2(d.getDate());
+const parseD = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const todayStr = () => dstr(new Date());
+const daysInMonth = (y, m) => new Date(y, m, 0).getDate(); // m 1-based
+const dowOf = ds => (parseD(ds).getDay() + 6) % 7; // 0=Senin
+const perOf = ds => ds.slice(0, 7);
+const periodeStr = () => periode.y + '-' + pad2(periode.m);
+const periodeLabelOf = per => { const [y,m] = per.split('-').map(Number); return MONTHS[m-1] + ' ' + y; };
+const periodeLabel = () => periodeLabelOf(periodeStr());
+const fmtDateLong = ds => { const d = parseD(ds); return DAYS[dowOf(ds)] + ', ' + d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear(); };
+const fmtDateShort = ds => { const d = parseD(ds); return d.getDate() + ' ' + MONTHS[d.getMonth()].slice(0,3) + ' ' + d.getFullYear(); };
+const sessStart = e => 480 + e.startIdx * 30;
+const sessEnd = e => sessStart(e) + e.dur;
+const sessRange = e => fmtT(sessStart(e)) + ' – ' + fmtT(sessEnd(e));
+const overlap = (aS,aE,bS,bE) => aS < bE && bS < aE;
+function sttLabel(e){
+  let t = STT[e.status] || e.status;
+  if (e.status === 'resched' && e.reschedTo) t += ' ke ' + fmtDateShort(e.reschedTo.date) + ' ' + fmtT(480 + e.reschedTo.startIdx*30);
+  if (e.status === 'libur' && e.alasan) t += ' — ' + e.alasan;
+  return t;
+}
+
+/* ==================== IKON SVG ==================== */
+const ICONS = {
+  users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  book:'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+  cal:'<rect x="3" y="4" width="18" height="16" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+  clip:'<path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 13.5l2 2 4-4"/>',
+  wallet:'<rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
+  out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>',
+  eye:'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
+  eyeoff:'<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>',
+  plus:'<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
+  trash:'<polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+  edit:'<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4z"/>',
+  print:'<polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
+  x:'<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+  check:'<polyline points="20 6 9 17 4 12"/>',
+  menu:'<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/>',
+  doc:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>',
+  down:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+  up:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>',
+  info:'<circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>',
+  refresh:'<polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.3 11.3 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.6 6.3l1.4-1.4"/>'
+};
+function icon(n, s = 18){
+  return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n] || ''}</svg>`;
+}
+const LOGO_SVG = '<svg viewBox="0 0 64 64" width="100%" height="100%"><circle cx="32" cy="32" r="32" fill="#531B24"/><path d="M32 15 10 26l22 11 22-11z" fill="#F3ECE2"/><path d="M20 32.5V41c0 4.4 5.4 8 12 8s12-3.6 12-8v-8.5l-12 6z" fill="#C6B7A2"/><rect x="50" y="26" width="2.6" height="13" rx="1.3" fill="#E7D8C3"/><circle cx="51.3" cy="41.5" r="2.4" fill="#E7D8C3"/></svg>';
+function logoHTML(sz){
+  const st = `width:${sz}px;height:${sz}px`;
+  const inner = (db && db.settings && db.settings.logo) ? `<img src="${db.settings.logo}" alt="Logo bimbel">` : LOGO_SVG;
+  return `<span class="logo-circle" style="${st}">${inner}</span>`;
+}
+function avatar(p, sz = 36, src){
+  const st = `width:${sz}px;height:${sz}px;font-size:${Math.max(11, Math.round(sz*.38))}px`;
+  const foto = src || (p && p.foto);
+  if (foto) return `<span class="avatar" style="${st}"><img src="${foto}" alt="Foto"></span>`;
+  const nm = (p && p.nama) || '?';
+  const ini = nm.trim().split(/\s+/).slice(0,2).map(w => w[0].toUpperCase()).join('');
+  const bg = p && p.gender === 'P' ? '#7C4A3A' : p && p.gender === 'L' ? '#531B24' : '#6A2931';
+  return `<span class="avatar" style="${st};background:${bg}">${esc(ini)}</span>`;
+}
+
+/* ==================== STATE ==================== */
+let db = null, session = null;
+let periode = { m: new Date().getMonth() + 1, y: new Date().getFullYear() };
+let ui = { page: null, rekapTab: 'tarif', qTutor: '', qSiswa: '', masukAll: false, keluarAll: false };
+let tempFoto = null, presCtx = null, confirmCb = null;
+
+const studentById = id => db.students.find(s => s.id === id);
+const tutorById = id => db.tutors.find(t => t.id === id);
+function findTariff(p, k, m, arr){ const a = arr || db.tariffs; return a.find(t => t.program === p && String(t.kelas) === String(k) && t.mapel === m); }
+
+function sessionsPer(per, fn){
+  return db.schedules.filter(s => perOf(s.date) === per && (!fn || fn(s)))
+    .sort((a,b) => a.date.localeCompare(b.date) || a.startIdx - b.startIdx);
+}
+function billCore(sid, per, schs, tariffs){
+  const list = schs.filter(s => s.studentId === sid && perOf(s.date) === per && s.status === 'terlaksana')
+    .sort((a,b) => a.date.localeCompare(b.date) || a.startIdx - b.startIdx);
+  let total = 0, missing = false;
+  const rows = list.map(s => { const t = findTariff(s.program, s.kelas, s.mapel, tariffs); const h = t ? t.hargaSiswa : 0; if (!t) missing = true; total += h; return { s, h }; });
+  return { rows, total, count: rows.length, missing };
+}
+const billFor = (sid, per) => billCore(sid, per, db.schedules, db.tariffs);
+function salaryFor(tid, per){
+  const list = db.schedules.filter(s => s.tutorId === tid && perOf(s.date) === per && s.status === 'terlaksana')
+    .sort((a,b) => a.date.localeCompare(b.date) || a.startIdx - b.startIdx);
+  let total = 0, missing = false;
+  const rows = list.map(s => { const t = findTariff(s.program, s.kelas, s.mapel); const h = t ? t.gajiTutor : 0; if (!t) missing = true; total += h; return { s, h }; });
+  return { rows, total, count: rows.length, missing };
+}
+
+/* ==================== PENYIMPANAN ==================== */
+function saveDB(){ try { localStorage.setItem(LS_KEY, JSON.stringify(db)); } catch(e){ toast('Gagal menyimpan: penyimpanan browser penuh', 'err'); } }
+function loadDB(){ try { const r = localStorage.getItem(LS_KEY); return r ? JSON.parse(r) : null; } catch(e){ return null; } }
+function freshDB(st){
+  return { settings: Object.assign({ name: 'Bimbel Bimantara', logo: null, seeded: false }, st || {}), tutors: [], students: [], schedules: [], tariffs: [], payments: [], salaries: [] };
+}
+
+/* ==================== DATA CONTOH (SEED) ==================== */
+function seedDB(){
+  const now = new Date(); const ty = now.getFullYear(), tm = now.getMonth();
+  const tutors = [
+    { id:'tw1', nama:'Rania Putri', gender:'P', foto:null, username:'rania', password:'rania123', program:['Kurikulum Merdeka','SNBT'], kelas:[7,8,9,10,11,12], mapel:['Matematika','Fisika'], rek:'BCA 7310845212' },
+    { id:'tw2', nama:'Dimas Prasetyo', gender:'L', foto:null, username:'dimas', password:'dimas123', program:['Kurikulum Merdeka','Olimpiade'], kelas:[7,8,9], mapel:['Matematika','Informatika'], rek:'BNI 0581234567' },
+    { id:'tw3', nama:'Salsabila Rahma', gender:'P', foto:null, username:'salsa', password:'salsa123', program:['Kurikulum Merdeka','Kurikulum Internasional'], kelas:[1,2,3,4,5,6], mapel:['Bahasa Inggris'], rek:'Mandiri 130009876543' },
+    { id:'tw4', nama:'Arif Nugroho', gender:'L', foto:null, username:'arif', password:'arif123', program:['SNBT','Olimpiade'], kelas:[10,11,12], mapel:['Kimia','Biologi'], rek:'BRI 008112345678' }
+  ];
+  const students = [
+    { id:'sw1', nama:'Aisyah Nur Fadhilah', username:'aisyah', password:'aisyah01', kelas:7, program:['Kurikulum Merdeka'], mapel:['Matematika','Fisika'], ortu:'Bapak Fadhil', kontakSiswa:'0812-3456-7890', kontakOrtu:'0813-2222-1111', tutorIds:['tw1'], tetap:[{hari:'Senin',jam:'15.30'},{hari:'Kamis',jam:'15.30'}] },
+    { id:'sw2', nama:'Bima Aditya Wardana', username:'bima', password:'bima01', kelas:12, program:['SNBT'], mapel:['Matematika','Fisika'], ortu:'Bapak Wardana', kontakSiswa:'0821-9999-8888', kontakOrtu:'0812-7777-6666', tutorIds:['tw1','tw4'], tetap:[{hari:'Selasa',jam:'16.00'},{hari:'Jumat',jam:'16.00'}] },
+    { id:'sw3', nama:'Citra Maharani', username:'citra', password:'citra01', kelas:4, program:['Kurikulum Merdeka'], mapel:['Bahasa Inggris'], ortu:'Ibu Maharani', kontakSiswa:'-', kontakOrtu:'0815-3333-4444', tutorIds:['tw3'], tetap:[{hari:'Rabu',jam:'16.00'}] },
+    { id:'sw4', nama:'Dafa Al-Kautsar', username:'dafa', password:'dafa01', kelas:9, program:['Olimpiade'], mapel:['Matematika'], ortu:'Bapak Kautsar', kontakSiswa:'0857-1234-4321', kontakOrtu:'0812-8888-9999', tutorIds:['tw2'], tetap:[{hari:'Sabtu',jam:'09.00'}] },
+    { id:'sw5', nama:'Eka Pramesti Wijaya', username:'eka', password:'eka01', kelas:11, program:['Kurikulum Merdeka'], mapel:['Kimia'], ortu:'Ibu Pramesti', kontakSiswa:'0896-5555-7777', kontakOrtu:'0813-4444-2222', tutorIds:['tw4'], tetap:[{hari:'Rabu',jam:'15.00'}] }
+  ];
+  const tariffs = [
+    { program:'Kurikulum Merdeka', kelas:7,  mapel:'Matematika',      hargaSiswa:120000, gajiTutor:70000 },
+    { program:'Kurikulum Merdeka', kelas:7,  mapel:'Fisika',          hargaSiswa:120000, gajiTutor:70000 },
+    { program:'SNBT',              kelas:12, mapel:'Matematika',      hargaSiswa:150000, gajiTutor:85000 },
+    { program:'SNBT',              kelas:12, mapel:'Fisika',          hargaSiswa:150000, gajiTutor:85000 },
+    { program:'Kurikulum Merdeka', kelas:4,  mapel:'Bahasa Inggris',  hargaSiswa:100000, gajiTutor:55000 },
+    { program:'Olimpiade',         kelas:9,  mapel:'Matematika',      hargaSiswa:175000, gajiTutor:100000 },
+    { program:'Kurikulum Merdeka', kelas:11, mapel:'Kimia',           hargaSiswa:130000, gajiTutor:75000 }
+  ].map(t => Object.assign({ id: uid() }, t));
+  const patterns = [
+    { sid:'sw1', tid:'tw1', mapel:'Matematika',     program:'Kurikulum Merdeka', kelas:7,  dow:0, slot:15, dur:90 },
+    { sid:'sw1', tid:'tw1', mapel:'Fisika',         program:'Kurikulum Merdeka', kelas:7,  dow:3, slot:15, dur:90 },
+    { sid:'sw2', tid:'tw1', mapel:'Matematika',     program:'SNBT',              kelas:12, dow:1, slot:16, dur:90 },
+    { sid:'sw2', tid:'tw4', mapel:'Fisika',         program:'SNBT',              kelas:12, dow:4, slot:16, dur:90 },
+    { sid:'sw3', tid:'tw3', mapel:'Bahasa Inggris', program:'Kurikulum Merdeka', kelas:4,  dow:2, slot:16, dur:60 },
+    { sid:'sw4', tid:'tw2', mapel:'Matematika',     program:'Olimpiade',         kelas:9,  dow:5, slot:2,  dur:120 },
+    { sid:'sw5', tid:'tw4', mapel:'Kimia',          program:'Kurikulum Merdeka', kelas:11, dow:2, slot:14, dur:90 }
+  ];
+  const todayD = new Date(ty, tm, now.getDate());
+  const scheds = [];
+  for (let off = -1; off <= 1; off++){
+    const base = new Date(ty, tm + off, 1); const Y = base.getFullYear(), M = base.getMonth();
+    const dim = new Date(Y, M + 1, 0).getDate();
+    for (let d = 1; d <= dim; d++){
+      const dt = new Date(Y, M, d); const dow = (dt.getDay() + 6) % 7;
+      patterns.forEach(p => {
+        if (p.dow !== dow) return;
+        scheds.push({ id: uid(), date: Y + '-' + pad2(M+1) + '-' + pad2(d), startIdx: p.slot, dur: p.dur,
+          studentId: p.sid, tutorId: p.tid, mapel: p.mapel, kelas: p.kelas, program: p.program,
+          status: dt < todayD ? 'terlaksana' : 'belum', alasan: '', presensiAt: null, reschedFromId: null, reschedTo: null });
+      });
+    }
+  }
+  // Pengecualian pada bulan lalu: satu sesi libur, satu sesi direschedule
+  const prev = new Date(ty, tm - 1, 1); const pY = prev.getFullYear(), pM = prev.getMonth();
+  const pPer = pY + '-' + pad2(pM + 1);
+  const s3 = scheds.filter(s => s.studentId === 'sw3' && perOf(s.date) === pPer);
+  if (s3[1]) { s3[1].status = 'libur'; s3[1].alasan = 'Siswa berlibur keluar kota (konfirmasi orang tua)'; }
+  const s1m = scheds.filter(s => s.studentId === 'sw1' && s.mapel === 'Matematika' && perOf(s.date) === pPer);
+  if (s1m[0]){
+    const old = s1m[0]; const od = parseD(old.date);
+    const nd = new Date(od.getFullYear(), od.getMonth(), od.getDate() + 2); const nds = dstr(nd);
+    old.status = 'resched'; old.reschedTo = { date: nds, startIdx: old.startIdx };
+    scheds.push({ id: uid(), date: nds, startIdx: old.startIdx, dur: old.dur, studentId: old.studentId, tutorId: old.tutorId,
+      mapel: old.mapel, kelas: old.kelas, program: old.program, status: 'terlaksana', alasan: '', presensiAt: null,
+      reschedFromId: old.id, reschedTo: null });
+  }
+  const seed = { settings: { name: 'Bimbel Bimantara', logo: null, seeded: true }, tutors, students, tariffs, schedules: scheds, payments: [], salaries: [] };
+  // Pelunasan & gaji bulan lalu (contoh arus dana)
+  ['sw1','sw3'].forEach((sid, i) => {
+    const b = billCore(sid, pPer, scheds, tariffs); const st = students.find(x => x.id === sid);
+    if (b.total > 0) seed.payments.push({ id: uid(), studentId: sid, studentName: st.nama, periode: pPer, amount: b.total, method: i ? 'QRIS' : 'Transfer Bank', date: pY + '-' + pad2(pM+1) + '-25' });
+  });
+  ['tw1','tw3'].forEach(tid => {
+    const list = scheds.filter(s => s.tutorId === tid && perOf(s.date) === pPer && s.status === 'terlaksana');
+    let total = 0; list.forEach(s => { const t = findTariff(s.program, s.kelas, s.mapel, tariffs); total += t ? t.gajiTutor : 0; });
+    if (total > 0) seed.salaries.push({ id: uid(), tutorId: tid, tutorName: tutors.find(x => x.id === tid).nama, periode: pPer, amount: total, date: pY + '-' + pad2(pM+1) + '-28' });
+  });
+  return seed;
+}
+
+/* ==================== AUTENTIKASI ==================== */
+function tryLogin(u, p){
+  u = (u || '').trim().toLowerCase(); p = (p || '').trim();
+  if (ADMIN_USERS.includes(u) && p === ADMIN_PASS){ session = { role: 'admin' }; return true; }
+  const t = db.tutors.find(t => t.username.trim().toLowerCase() === u && t.password === p);
+  if (t){ session = { role: 'tutor', tutorId: t.id }; return true; }
+  return false;
+}
+function doLogout(){
+  sessionStorage.removeItem('bimbelSession'); session = null; closeModal(); closeConfirm();
+  $('#app').classList.add('hidden'); $('#loginScreen').classList.remove('hidden');
+  $('#loginForm').reset(); $('#loginErr').hidden = true;
+}
+function enterApp(){
+  $('#loginScreen').classList.add('hidden'); $('#app').classList.remove('hidden');
+  syncBrand(); renderNav();
+  if (session.role === 'admin') go('jadwal'); else go('tjadwal');
+  document.body.classList.remove('nav-open');
+}
+function syncBrand(){
+  $('#brandName').textContent = db.settings.name || 'Bimbel';
+  $('#lBrandName').textContent = db.settings.name || 'Bimbel';
+  $('#brandLogo').innerHTML = logoHTML(40); $('#lLogo').innerHTML = logoHTML(76);
+}
+
+/* ==================== NAVIGASI ==================== */
+const NAV_ADMIN = [
+  ['tutor','Data Tutor','users'], ['siswa','Data Siswa','book'], ['jadwal','Jadwal & Presensi','cal'],
+  ['keterlaksanaan','Keterlaksanaan Tutor','clip'], ['rekap','Rekap Gaji & Keuangan','wallet'], ['settings','Pengaturan','gear']
+];
+const NAV_TUTOR = [['tsiswa','Data Siswa','book'], ['tjadwal','Jadwal & Presensi','cal']];
+const TITLES = { tutor:'Data Tutor', siswa:'Data Siswa', jadwal:'Jadwal & Presensi', keterlaksanaan:'Rekap Keterlaksanaan per Tutor', rekap:'Rekap Gaji & Keuangan', settings:'Pengaturan', tsiswa:'Data Siswa yang Diampu', tjadwal:'Jadwal & Presensi Saya' };
+function renderNav(){
+  const items = session.role === 'admin' ? NAV_ADMIN : NAV_TUTOR;
+  $('#navMenu').innerHTML = items.map(([id, lb, ic]) =>
+    `<a class="nav-item ${ui.page === id ? 'active' : ''}" data-act="nav" data-page="${id}" href="javascript:void(0)">${icon(ic,19)}<span>${lb}</span></a>`).join('');
+}
+function go(page){
+  ui.page = page; renderNav();
+  $('#pageTitle').textContent = TITLES[page] || '';
+  renderPage(); document.body.classList.remove('nav-open'); window.scrollTo(0,0);
+}
+function renderPage(){
+  if (!session) return;
+  const me = session.role === 'tutor' ? tutorById(session.tutorId) : null;
+  if (me) { $('#sideName').textContent = me.nama; $('#sideRole').textContent = 'Tutor'; $('#sideAvatar').innerHTML = avatar(me, 38); $('#userChip').innerHTML = avatar(me, 30) + `<span><b>${esc(me.nama.split(' ')[0])}</b><small>Tutor</small></span>`; }
+  else { $('#sideName').textContent = 'Admin Bimbel'; $('#sideRole').textContent = 'Bimbel / Admin'; $('#sideAvatar').innerHTML = avatar({nama:'AB', gender:'L'}, 38); $('#userChip').innerHTML = avatar({nama:'AB', gender:'L'}, 30) + '<span><b>Admin</b><small>Bimbel</small></span>'; }
+  if (session.role === 'admin'){
+    switch (ui.page){
+      case 'tutor': $('#pageRoot').innerHTML = pageTutor(); break;
+      case 'siswa': $('#pageRoot').innerHTML = pageSiswa(); break;
+      case 'jadwal': $('#pageRoot').innerHTML = pageJadwal(); break;
+      case 'keterlaksanaan': $('#pageRoot').innerHTML = pageKeterlaksanaan(); break;
+      case 'rekap': $('#pageRoot').innerHTML = pageRekap(); break;
+      case 'settings': $('#pageRoot').innerHTML = pageSettings(); break;
+      default: go('jadwal');
+    }
+  } else {
+    if (ui.page === 'tsiswa') $('#pageRoot').innerHTML = pageTSiswa(); else $('#pageRoot').innerHTML = pageJadwal();
+  }
+}
+
+/* ==================== MODAL / TOAST / KONFIRMASI ==================== */
+function openModal(html, wide){
+  $('#modalCard').className = wide ? 'wide' : '';
+  $('#modalCard').innerHTML = html;
+  $('#modalOverlay').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(){
+  $('#modalOverlay').classList.add('hidden'); $('#modalCard').innerHTML = '';
+  document.body.style.overflow = ''; presCtx = null; tempFoto = null;
+}
+function askConfirm(title, msg, cb){ confirmCb = cb; $('#cfTitle').textContent = title; $('#cfMsg').textContent = msg; $('#confirmOverlay').classList.remove('hidden'); }
+function closeConfirm(){ $('#confirmOverlay').classList.add('hidden'); confirmCb = null; }
+function toast(msg, type = 'ok'){
+  const d = document.createElement('div'); d.className = 'toast ' + type;
+  d.innerHTML = icon(type === 'err' ? 'x' : type === 'info' ? 'info' : 'check', 17) + '<span>' + esc(msg) + '</span>';
+  $('#toastRoot').appendChild(d);
+  setTimeout(() => { d.classList.add('out'); setTimeout(() => d.remove(), 260); }, 3400);
+}
+function submitForm(id){
+  const f = document.getElementById(id); if (!f) return;
+  if (f.requestSubmit) f.requestSubmit(); else f.dispatchEvent(new Event('submit', { cancelable: true }));
+}
+function chkVals(f, name){ return [...f.querySelectorAll(`input[name="${name}"]:checked`)].map(i => i.value); }
+function readImage(input, max, cb){
+  const file = input.files && input.files[0]; if (!file) return;
+  const rd = new FileReader();
+  rd.onload = () => { const img = new Image();
+    img.onload = () => { const sc = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); cb(c.toDataURL('image/jpeg', .85)); };
+    img.src = rd.result; };
+  rd.readAsDataURL(file);
+}
+function findClash(date, idx, dur, excludeId, tutorId, studentId){
+  const s = 480 + idx * 30, e = s + dur;
+  return db.schedules.find(o => o.id !== excludeId && o.date === date && o.status !== 'resched' && o.status !== 'libur' &&
+    (o.tutorId === tutorId || o.studentId === studentId) &&
+    overlap(s, e, 480 + o.startIdx * 30, 480 + o.startIdx * 30 + o.dur));
+}
+
+/* ==================== EVENT: KLIK ==================== */
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]');
+  if (el){
+    const a = el.dataset.act, id = el.dataset.id;
+    switch (a){
+      case 'nav': go(el.dataset.page); return;
+      case 'burger': document.body.classList.toggle('nav-open'); return;
+      case 'logout': doLogout(); toast('Anda telah keluar', 'info'); return;
+      case 'closeModal': closeModal(); return;
+      case 'confirmYes': { const cb = confirmCb; closeConfirm(); if (cb) cb(); return; }
+      case 'confirmNo': closeConfirm(); return;
+      case 'togglePw': { const t = document.querySelector(el.dataset.tgt);
+        if (t){ t.type = t.type === 'password' ? 'text' : 'password'; el.innerHTML = icon(t.type === 'text' ? 'eyeoff' : 'eye', 16); } return; }
+      case 'openTutorModal': tutorModal(null); return;
+      case 'editTutor': tutorModal(tutorById(id)); return;
+      case 'delTutor': {
+        const t = tutorById(id); if (!t) return;
+        askConfirm('Hapus Tutor?', `Tutor "${t.nama}" beserta seluruh jadwalnya akan dihapus, dan tutor dilepas dari data siswa. Lanjutkan?`, () => {
+          db.schedules = db.schedules.filter(s => s.tutorId !== id);
+          db.students.forEach(st => st.tutorIds = (st.tutorIds || []).filter(x => x !== id));
+          db.tutors = db.tutors.filter(x => x.id !== id);
+          saveDB(); toast('Tutor dihapus'); renderPage();
+        }); return; }
+      case 'clearFoto': { tempFoto = null; const pv = $('#fotoPrev'); if (pv) pv.innerHTML = avatar({ nama: ($('#tNama') || {}).value || '' }, 56); return; }
+      case 'submitTutor': submitForm('tutorForm'); return;
+      case 'openSiswaModal': siswaModal(null); return;
+      case 'editSiswa': siswaModal(studentById(id)); return;
+      case 'delSiswa': {
+        const st = studentById(id); if (!st) return;
+        askConfirm('Hapus Siswa?', `Siswa "${st.nama}" beserta seluruh jadwalnya akan dihapus. Catatan dana masuk lama tetap tersimpan. Lanjutkan?`, () => {
+          db.schedules = db.schedules.filter(s => s.studentId !== id);
+          db.students = db.students.filter(x => x.id !== id);
+          saveDB(); toast('Siswa dihapus'); renderPage();
+        }); return; }
+      case 'submitSiswa': submitForm('siswaForm'); return;
+      case 'addTetapRow': $('#tetapRows').insertAdjacentHTML('beforeend', tetapRow()); return;
+      case 'delTetapRow': { const r = el.closest('.tetap-row'); if (r) r.remove(); return; }
+      case 'openJadwalModal': jadwalModal({}); return;
+      case 'submitJadwal': submitForm('jadwalForm'); return;
+      case 'presOpen': presOpen(id); return;
+      case 'presDone': presDone(); return;
+      case 'presNot': if (presCtx){ presCtx.step = 'not'; renderPres(); } return;
+      case 'presLibur': if (presCtx){ presCtx.step = 'libur'; renderPres(); } return;
+      case 'presResched': if (presCtx){ presCtx.step = 'resched'; renderPres(); } return;
+      case 'presBack': if (presCtx){ presCtx.step = 'main'; renderPres(); } return;
+      case 'presReset': presReset(); return;
+      case 'presEdit': { const e2 = db.schedules.find(x => x.id === presCtx.id); closeModal(); if (e2) jadwalModal({ edit: e2 }); return; }
+      case 'presDelete': delSched(presCtx && presCtx.id); return;
+      case 'delSched': delSched(id); return;
+      case 'submitTariff': submitForm('tariffForm'); return;
+      case 'editTariff': editTariff(id); return;
+      case 'delTariff': {
+        const t = db.tariffs.find(x => x.id === id); if (!t) return;
+        askConfirm('Hapus Tarif?', `Tarif ${t.program} — Kelas ${t.kelas} — ${t.mapel} akan dihapus. Lanjutkan?`, () => {
+          db.tariffs = db.tariffs.filter(x => x.id !== id); saveDB(); toast('Tarif dihapus'); renderPage();
+        }); return; }
+      case 'openInvoice': openInvoice(id); return;
+      case 'openSlip': openSlip(id); return;
+      case 'printDoc': printDoc(el.dataset.type, id); return;
+      case 'delPay': {
+        askConfirm('Hapus Catatan Dana Masuk?', 'Tanda lunas siswa pada catatan ini akan dicabut. Lanjutkan?', () => {
+          db.payments = db.payments.filter(p => p.id !== id); saveDB(); toast('Catatan dana masuk dihapus'); renderPage();
+        }); return; }
+      case 'delSal': {
+        askConfirm('Hapus Catatan Dana Keluar?', 'Tanda sudah digaji tutor pada catatan ini akan dicabut. Lanjutkan?', () => {
+          db.salaries = db.salaries.filter(s => s.id !== id); saveDB(); toast('Catatan dana keluar dihapus'); renderPage();
+        }); return; }
+      case 'exportData': exportData(); return;
+      case 'logoClear': db.settings.logo = null; saveDB(); syncBrand(); renderPage(); toast('Logo dihapus'); return;
+      case 'resetDemo': askConfirm('Muat Ulang Data Contoh?', 'Seluruh data saat ini akan DIGANTI dengan data contoh. Lanjutkan?', () => {
+        db = seedDB(); saveDB(); syncBrand(); renderPage(); toast('Data contoh dimuat ulang'); }); return;
+      case 'wipeData': askConfirm('Hapus Semua Data?', 'Tutor, siswa, jadwal, tarif, dan catatan keuangan akan dikosongkan. Nama & logo bimbel tetap tersimpan. Lanjutkan?', () => {
+        const st = { name: db.settings.name, logo: db.settings.logo };
+        db = freshDB(st); saveDB(); renderPage(); toast('Semua data dihapus'); }); return;
+    }
+    return;
+  }
+  // Klik sel kosong pada grid jadwal (admin) -> tambah jadwal
+  const td = e.target.closest('td[data-date]');
+  if (td && session && session.role === 'admin' && ui.page === 'jadwal'){
+    jadwalModal({ date: td.dataset.date, idx: +td.dataset.idx });
+  }
+});
+
+/* ==================== EVENT: FORM / CHANGE / INPUT / KEY ==================== */
+document.addEventListener('submit', e => {
+  const f = e.target.closest('[data-form]'); if (!f) return;
+  e.preventDefault();
+  const el = f.elements;
+  switch (f.dataset.form){
+    case 'login': {
+      if (tryLogin(el.l_user.value, el.l_pass.value)){
+        sessionStorage.setItem('bimbelSession', JSON.stringify(session));
+        $('#loginErr').hidden = true;
+        enterApp();
+        toast('Selamat datang, ' + (session.role === 'admin' ? 'Admin Bimbel' : tutorById(session.tutorId).nama) + '!');
+      } else {
+        const er = $('#loginErr'); er.hidden = false; er.textContent = 'Username atau password salah. Silakan coba lagi.';
+        const card = document.querySelector('.login-form'); card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+      }
+      break; }
+    case 'saveTutor': saveTutor(f); break;
+    case 'saveSiswa': saveSiswa(f); break;
+    case 'saveJadwal': saveJadwal(f); break;
+    case 'saveTariff': saveTariff(f); break;
+    case 'saveBimbel': {
+      const nm = el.s_name.value.trim(); if (!nm){ toast('Nama bimbel tidak boleh kosong', 'err'); return; }
+      db.settings.name = nm; saveDB(); syncBrand(); toast('Identitas bimbel tersimpan'); break; }
+    case 'presLibur': {
+      const al = el.l_alasan.value.trim(); if (!al){ toast('Isi alasan libur terlebih dahulu', 'err'); return; }
+      const e2 = db.schedules.find(x => x.id === presCtx.id);
+      e2.status = 'libur'; e2.alasan = al; saveDB();
+      toast('Sesi ditandai LIBUR — tidak akan ditagihkan');
+      closeModal(); renderPage(); break; }
+    case 'presResched': saveResched(f); break;
+  }
+});
+document.addEventListener('change', e => {
+  const el = e.target, a = el.dataset.chg; if (!a) return;
+  switch (a){
+    case 'setMonth': periode.m = +el.value; renderPage(); break;
+    case 'setYear': periode.y = +el.value; renderPage(); break;
+    case 'setRekap': ui.rekapTab = el.value; renderPage(); break;
+    case 'masukAll': ui.masukAll = el.checked; renderPage(); break;
+    case 'keluarAll': ui.keluarAll = el.checked; renderPage(); break;
+    case 'tutorFoto': readImage(el, 320, d => { tempFoto = d; $('#fotoPrev').innerHTML = `<span class="avatar" style="width:56px;height:56px"><img src="${d}" alt="Foto"></span>`; }); break;
+    case 'logoFile': readImage(el, 260, d => { db.settings.logo = d; saveDB(); syncBrand(); renderPage(); toast('Logo bimbel tersimpan'); }); break;
+    case 'importFile': {
+      const file = el.files && el.files[0]; if (!file) return;
+      const rd = new FileReader();
+      rd.onload = () => { try { const data = JSON.parse(rd.result);
+          if (!data || !Array.isArray(data.tutors) || !Array.isArray(data.students) || !Array.isArray(data.schedules)) throw 0;
+          db = Object.assign(freshDB(), data); saveDB(); syncBrand(); renderPage(); toast('Data berhasil diimpor');
+        } catch(err){ toast('File tidak valid', 'err'); } };
+      rd.readAsText(file); break; }
+    case 'jadwalSiswa': {
+      const f = $('#jadwalForm'); if (!f) return;
+      const st = studentById(f.elements.j_siswa.value); if (!st) return;
+      f.elements.j_kelas.value = st.kelas;
+      if (st.program && st.program.length && [...f.elements.j_program.options].some(o => o.value === st.program[0])) f.elements.j_program.value = st.program[0];
+      if (st.tutorIds && st.tutorIds.length && tutorById(st.tutorIds[0])) f.elements.j_tutor.value = st.tutorIds[0];
+      if (st.mapel && st.mapel.length && [...f.elements.j_mapel.options].some(o => o.value === st.mapel[0])) f.elements.j_mapel.value = st.mapel[0];
+      updateEndT(); break; }
+    case 'jadwalTime': updateEndT(); break;
+    case 'payMethod': {
+      const sid = el.dataset.id, per = periodeStr();
+      const pay = db.payments.find(p => p.studentId === sid && p.periode === per);
+      if (pay){ pay.method = el.value; saveDB(); toast('Metode pembayaran diperbarui'); }
+      break; }
+    case 'togglePay': {
+      const sid = el.dataset.id, per = periodeStr();
+      if (el.checked){
+        const b = billFor(sid, per);
+        if (!b.total){ toast('Tidak ada pertemuan terlaksana / tarif belum diatur', 'err'); el.checked = false; return; }
+        const st = studentById(sid);
+        const sel = el.closest('tr').querySelector('select');
+        db.payments = db.payments.filter(p => !(p.studentId === sid && p.periode === per));
+        db.payments.push({ id: uid(), studentId: sid, studentName: st ? st.nama : '-', periode: per, amount: b.total, method: sel ? sel.value : 'Transfer Bank', date: todayStr() });
+        saveDB(); toast('Pelunasan tercatat — masuk ke Dana Masuk'); renderPage();
+      } else {
+        db.payments = db.payments.filter(p => !(p.studentId === sid && p.periode === per));
+        saveDB(); toast('Tanda lunas dibatalkan', 'info'); renderPage();
+      }
+      break; }
+    case 'toggleSal': {
+      const tid = el.dataset.id, per = periodeStr();
+      if (el.checked){
+        const g = salaryFor(tid, per);
+        if (!g.total){ toast('Tidak ada pertemuan terlaksana / tarif gaji belum diatur', 'err'); el.checked = false; return; }
+        const t = tutorById(tid);
+        db.salaries = db.salaries.filter(s => !(s.tutorId === tid && s.periode === per));
+        db.salaries.push({ id: uid(), tutorId: tid, tutorName: t ? t.nama : '-', periode: per, amount: g.total, date: todayStr() });
+        saveDB(); toast('Penggajian tercatat — masuk ke Dana Keluar'); renderPage();
+      } else {
+        db.salaries = db.salaries.filter(s => !(s.tutorId === tid && s.periode === per));
+        saveDB(); toast('Tanda sudah digaji dibatalkan', 'info'); renderPage();
+      }
+      break; }
+  }
+});
+document.addEventListener('input', e => {
+  const a = e.target.dataset.inp; if (!a) return;
+  if (a === 'qTutor'){ ui.qTutor = e.target.value; renderPage(); focusInput('qTutor'); }
+  if (a === 'qSiswa'){ ui.qSiswa = e.target.value; renderPage(); focusInput('qSiswa'); }
+});
+function focusInput(name){
+  const i = document.querySelector(`[data-inp="${name}"]`);
+  if (i){ i.focus(); const v = i.value; i.setSelectionRange(v.length, v.length); }
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape'){
+    if (!$('#confirmOverlay').classList.contains('hidden')) closeConfirm();
+    else if (!$('#modalOverlay').classList.contains('hidden')) closeModal();
+  }
+});
+document.getElementById('modalOverlay').addEventListener('click', e => { if (e.target.id === 'modalOverlay') closeModal(); });
+document.getElementById('confirmOverlay').addEventListener('click', e => { if (e.target.id === 'confirmOverlay') closeConfirm(); });
+function exportData(){
+  const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = 'backup-sistem-bimbel-' + todayStr() + '.json'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  toast('Backup data diunduh');
+}
+
+/* ==================== BOOT ==================== */
+function boot(){
+  db = loadDB();
+  if (!db){ db = seedDB(); saveDB(); }
+  if (!db.settings) db.settings = { name: 'Bimbel Bimantara', logo: null, seeded: false };
+  // Selector periode di topbar
+  $('#selMonth').innerHTML = MONTHS.map((m, i) => `<option value="${i+1}" ${i+1 === periode.m ? 'selected' : ''}>${m}</option>`).join('');
+  const y0 = new Date().getFullYear();
+  $('#selYear').innerHTML = [y0-1, y0, y0+1, y0+2].map(y => `<option value="${y}" ${y === periode.y ? 'selected' : ''}>${y}</option>`).join('');
+  $('#burger').innerHTML = icon('menu', 19);
+  $('#btnLogout').innerHTML = icon('out', 17);
+  $('#loginEye').innerHTML = icon('eye', 16);
+  $('#loginFeatures').innerHTML = [
+    ['cal', 'Jadwal bulanan interaktif 08.00 - 22.00'],
+    ['clip', 'Presensi: terlaksana, reschedule, atau libur'],
+    ['wallet', 'Invoice siswa, slip gaji tutor, dan saldo bimbel']
+  ].map(([ic, tx]) => `<li>${icon(ic, 17)}<span>${tx}</span></li>`).join('');
+  syncBrand();
+  const ss = sessionStorage.getItem('bimbelSession');
+  if (ss){ try { session = JSON.parse(ss);
+      if (session && session.role === 'tutor' && !tutorById(session.tutorId)) session = null;
+    } catch(e){ session = null; }
+    if (session) enterApp();
+  }
+}
+boot();
+/* ==================== HALAMAN: DATA TUTOR ==================== */
+function pageTutor(){
+  const q = ui.qTutor.trim().toLowerCase();
+  const list = db.tutors.filter(t => !q || t.nama.toLowerCase().includes(q) || t.username.toLowerCase().includes(q));
+  const rows = list.map(t => `
+    <tr>
+      <td><div class="flex">${avatar(t, 38)}<div><b>${esc(t.nama)}</b><div class="mut">@${esc(t.username)}</div></div></div></td>
+      <td>${t.gender === 'P' ? 'Perempuan' : 'Laki-laki'}</td>
+      <td>${t.program.map(p => `<span class="bdg lite">${esc(p)}</span>`).join('')}</td>
+      <td style="max-width:150px"><span class="mut">${t.kelas.slice().sort((a,b)=>a-b).map(k => 'Kelas ' + k).join(', ')}</span></td>
+      <td>${t.mapel.map(m => `<span class="bdg">${esc(m)}</span>`).join('')}</td>
+      <td><span class="mut">${esc(t.rek || '-')}</span></td>
+      <td class="act">
+        <button class="iconbtn" data-act="editTutor" data-id="${t.id}" title="Ubah">${icon('edit',15)}</button>
+        <button class="iconbtn dl" data-act="delTutor" data-id="${t.id}" title="Hapus">${icon('trash',15)}</button>
+      </td>
+    </tr>`).join('');
+  return `
+  <div class="page-head">
+    <div><h2>Data Tutor</h2><p class="sub">Kelola identitas, kompetensi (program, kelas, mapel), akun login tutor, dan nomor rekening untuk penggajian.</p></div>
+    <button class="btn" data-act="openTutorModal">${icon('plus',16)} Tambah Tutor</button>
+  </div>
+  <div class="toolbar"><input class="inp search" data-inp="qTutor" value="${esc(ui.qTutor)}" placeholder="Cari nama / username tutor..."></div>
+  <div class="card">
+    <table class="tbl">
+      <thead><tr><th>Tutor</th><th>Gender</th><th>Program</th><th>Kelas</th><th>Mata Pelajaran</th><th>Rekening</th><th style="text-align:right">Aksi</th></tr></thead>
+      <tbody>${rows || `<tr><td colspan="7"><div class="empty">${icon('users',34)}<br>Belum ada tutor. Klik <b>Tambah Tutor</b> untuk membuat akun pertama.</div></td></tr>`}</tbody>
+    </table>
+  </div>`;
+}
+function tutorModal(t){
+  tempFoto = t ? t.foto : null;
+  const kelasChk = KELAS_LIST.map(k => `<label class="chk"><input type="checkbox" name="p_kelas" value="${k}" ${t && t.kelas.includes(k) ? 'checked' : ''}><span>Kelas ${k}</span></label>`).join('');
+  openModal(`
+  <div class="m-head"><h3>${t ? 'Ubah Data Tutor' : 'Tambah Tutor Baru'}</h3><button class="x" data-act="closeModal" aria-label="Tutup">${icon('x',16)}</button></div>
+  <div class="m-body">
+    <form data-form="saveTutor" id="tutorForm" autocomplete="off">
+      <input type="hidden" name="t_id" value="${t ? t.id : ''}">
+      <div class="foto-row">
+        <span id="fotoPrev">${avatar(t || { nama: '' }, 56, tempFoto)}</span>
+        <div style="flex:1">
+          <span class="lb" style="font-size:12px;font-weight:700;color:#6E5540;display:block;margin-bottom:6px">Foto tutor (opsional)</span>
+          <input type="file" class="inp inp-file" data-chg="tutorFoto" accept="image/*">
+          <button type="button" class="btn s g" data-act="clearFoto" style="margin-top:4px;padding-left:0">Hapus foto</button>
+        </div>
+      </div>
+      <div class="f2">
+        <label class="f"><span class="lb">Nama tutor *</span><input class="inp" id="tNama" name="t_nama" value="${t ? esc(t.nama) : ''}" required></label>
+        <label class="f"><span class="lb">Gender *</span>
+          <select class="inp" name="t_gender">${['L','P'].map(g => `<option value="${g}" ${t && t.gender === g ? 'selected' : ''}>${g === 'L' ? 'Laki-laki' : 'Perempuan'}</option>`).join('')}</select>
+        </label>
+      </div>
+      <div class="f2">
+        <label class="f"><span class="lb">Username (untuk login tutor) *</span><input class="inp" name="t_username" value="${t ? esc(t.username) : ''}" required></label>
+        <label class="f"><span class="lb">Password *</span>
+          <div class="pw-wrap"><input class="inp" type="password" name="t_password" id="tPass" value="${t ? esc(t.password) : ''}" required>
+          <button type="button" class="pw-eye" data-act="togglePw" data-tgt="#tPass">${icon('eye',16)}</button></div>
+        </label>
+      </div>
+      <div class="fgrp"><span class="glb">Program yang diajarkan * (pilih satu atau lebih)</span>
+        ${PROGRAMS.map(p => `<label class="chk"><input type="checkbox" name="p_prog" value="${esc(p)}" ${t && t.program.includes(p) ? 'checked' : ''}><span>${esc(p)}</span></label>`).join('')}
+      </div>
+      <div class="fgrp"><span class="glb">Kelas yang diajarkan * (1 - 12)</span>${kelasChk}</div>
+      <div class="fgrp"><span class="glb">Mata pelajaran yang diajarkan *</span>
+        ${MAPELS.map(m => `<label class="chk"><input type="checkbox" name="p_mapel" value="${esc(m)}" ${t && t.mapel.includes(m) ? 'checked' : ''}><span>${esc(m)}</span></label>`).join('')}
+      </div>
+      <label class="f"><span class="lb">Nomor rekening tutor (untuk penggajian)</span><input class="inp" name="t_rek" value="${t ? esc(t.rek || '') : ''}" placeholder="cth: BCA 1234567890"></label>
+    </form>
+  </div>
+  <div class="m-foot">
+    <button class="btn o" data-act="closeModal">Batal</button>
+    <button class="btn" data-act="submitTutor">${icon('check',15)} Simpan Tutor</button>
+  </div>`);
+}
+function saveTutor(f){
+  const el = f.elements;
+  const id = el.t_id.value, nama = el.t_nama.value.trim(), gender = el.t_gender.value;
+  const username = el.t_username.value.trim(), password = el.t_password.value, rek = el.t_rek.value.trim();
+  const program = chkVals(f, 'p_prog'), kelas = chkVals(f, 'p_kelas').map(Number).sort((a,b) => a-b), mapel = chkVals(f, 'p_mapel');
+  if (!nama || !username || !password){ toast('Nama, username, dan password wajib diisi', 'err'); return; }
+  if (!program.length || !kelas.length || !mapel.length){ toast('Pilih minimal satu program, kelas, dan mata pelajaran', 'err'); return; }
+  if (ADMIN_USERS.includes(username.toLowerCase())){ toast('Username tersebut dipakai oleh akun admin — gunakan yang lain', 'err'); return; }
+  const dup = db.tutors.find(t => t.username.toLowerCase() === username.toLowerCase() && t.id !== id);
+  if (dup){ toast('Username sudah dipakai tutor lain', 'err'); return; }
+  const data = { nama, gender, username, password, rek, program, kelas, mapel, foto: tempFoto };
+  if (id){ Object.assign(tutorById(id), data); } else { db.tutors.push(Object.assign({ id: uid() }, data)); }
+  saveDB(); closeModal(); toast('Data tutor tersimpan'); renderPage();
+}
+
+/* ==================== HALAMAN: DATA SISWA ==================== */
+function tetapRow(h = 'Senin', j = '15.00'){
+  return `<div class="tetap-row" style="display:flex;gap:8px;margin-bottom:8px">
+    <select class="inp" name="t_hari" style="flex:1">${DAYS.map(d => `<option ${d === h ? 'selected' : ''}>${d}</option>`).join('')}</select>
+    <select class="inp" name="t_jam" style="flex:1">${SLOT_LBL.map(l => `<option ${l === j ? 'selected' : ''}>${l}</option>`).join('')}</select>
+    <button type="button" class="iconbtn dl" data-act="delTetapRow" title="Hapus baris">${icon('trash',14)}</button>
+  </div>`;
+}
+function pageSiswa(){
+  const q = ui.qSiswa.trim().toLowerCase();
+  const list = db.students.filter(s => !q || s.nama.toLowerCase().includes(q) || s.username.toLowerCase().includes(q));
+  const rows = list.map(s => {
+    const tuts = (s.tutorIds || []).map(id => tutorById(id)).filter(Boolean);
+    return `
+    <tr>
+      <td><div class="flex">${avatar(s, 38)}<div><b>${esc(s.nama)}</b><div class="mut">@${esc(s.username)}</div></div></div></td>
+      <td>Kelas ${s.kelas}</td>
+      <td>${s.program.map(p => `<span class="bdg lite">${esc(p)}</span>`).join('')}</td>
+      <td>${s.mapel.map(m => `<span class="bdg">${esc(m)}</span>`).join('')}</td>
+      <td>${esc(s.ortu || '-')}<div class="mut">${esc(s.kontakOrtu || '')}</div></td>
+      <td><span class="mut">${esc(s.kontakSiswa || '-')}</span></td>
+      <td style="max-width:160px">${tuts.length ? tuts.map(t => `<span class="bdg lite">${esc(t.nama)}</span>`).join('') : '<span class="mut">-</span>'}</td>
+      <td style="max-width:130px"><span class="mut">${(s.tetap || []).map(t => `${esc(t.hari)} ${esc(t.jam)}`).join('<br>') || '-'}</span></td>
+      <td class="act">
+        <button class="iconbtn" data-act="editSiswa" data-id="${s.id}" title="Ubah">${icon('edit',15)}</button>
+        <button class="iconbtn dl" data-act="delSiswa" data-id="${s.id}" title="Hapus">${icon('trash',15)}</button>
+      </td>
+    </tr>`;
+  }).join('');
+  return `
+  <div class="page-head">
+    <div><h2>Data Siswa</h2><p class="sub">Data lengkap siswa: akun LMS, kelas &amp; program, kontak, orang tua, tutor pemegang, dan jadwal tetap.</p></div>
+    <button class="btn" data-act="openSiswaModal">${icon('plus',16)} Tambah Siswa</button>
+  </div>
+  <div class="toolbar"><input class="inp search" data-inp="qSiswa" value="${esc(ui.qSiswa)}" placeholder="Cari nama / username siswa..."></div>
+  <div class="card">
+    <table class="tbl" style="min-width:1020px">
+      <thead><tr><th>Siswa</th><th>Kelas</th><th>Program</th><th>Mapel</th><th>Orang Tua</th><th>Kontak Siswa</th><th>Tutor Pemegang</th><th>Jadwal Tetap</th><th style="text-align:right">Aksi</th></tr></thead>
+      <tbody>${rows || `<tr><td colspan="9"><div class="empty">${icon('book',34)}<br>Belum ada siswa. Klik <b>Tambah Siswa</b> untuk menginput data pertama.</div></td></tr>`}</tbody>
+    </table>
+  </div>`;
+}
+function siswaModal(s){
+  const tuts = db.tutors;
+  openModal(`
+  <div class="m-head"><h3>${s ? 'Ubah Data Siswa' : 'Tambah Siswa Baru'}</h3><button class="x" data-act="closeModal" aria-label="Tutup">${icon('x',16)}</button></div>
+  <div class="m-body">
+    <form data-form="saveSiswa" id="siswaForm" autocomplete="off">
+      <input type="hidden" name="s_id" value="${s ? s.id : ''}">
+      <div class="f2">
+        <label class="f"><span class="lb">Nama siswa *</span><input class="inp" name="s_nama" value="${s ? esc(s.nama) : ''}" required></label>
+        <label class="f"><span class="lb">Kelas *</span>
+          <select class="inp" name="s_kelas">${KELAS_LIST.map(k => `<option value="${k}" ${s && s.kelas === k ? 'selected' : ''}>Kelas ${k}</option>`).join('')}</select>
+        </label>
+      </div>
+      <div class="f2">
+        <label class="f"><span class="lb">Username akun LMS siswa *</span><input class="inp" name="s_username" value="${s ? esc(s.username) : ''}" required></label>
+        <label class="f"><span class="lb">Password akun LMS *</span>
+          <div class="pw-wrap"><input class="inp" type="password" name="s_password" id="sPass" value="${s ? esc(s.password) : ''}" required>
+          <button type="button" class="pw-eye" data-act="togglePw" data-tgt="#sPass">${icon('eye',16)}</button></div>
+        </label>
+      </div>
+      <div class="fgrp"><span class="glb">Program yang dipilih *</span>
+        ${PROGRAMS.map(p => `<label class="chk"><input type="checkbox" name="p_prog" value="${esc(p)}" ${s && s.program.includes(p) ? 'checked' : ''}><span>${esc(p)}</span></label>`).join('')}
+      </div>
+      <div class="fgrp"><span class="glb">Mata pelajaran *</span>
+        ${MAPELS.map(m => `<label class="chk"><input type="checkbox" name="p_mapel" value="${esc(m)}" ${s && s.mapel.includes(m) ? 'checked' : ''}><span>${esc(m)}</span></label>`).join('')}
+      </div>
+      <div class="f3">
+        <label class="f"><span class="lb">Nama orang tua</span><input class="inp" name="s_ortu" value="${s ? esc(s.ortu || '') : ''}"></label>
+        <label class="f"><span class="lb">Kontak siswa</span><input class="inp" name="s_ks" value="${s ? esc(s.kontakSiswa || '') : ''}" placeholder="cth: 0812-..."></label>
+        <label class="f"><span class="lb">Kontak orang tua</span><input class="inp" name="s_ko" value="${s ? esc(s.kontakOrtu || '') : ''}" placeholder="cth: 0813-..."></label>
+      </div>
+      <div class="fgrp"><span class="glb">Tutor pemegang * (bisa lebih dari satu)</span>
+        ${tuts.length ? tuts.map(t => `<label class="chk"><input type="checkbox" name="p_tutor" value="${t.id}" ${s && (s.tutorIds || []).includes(t.id) ? 'checked' : ''}><span>${esc(t.nama)}</span></label>`).join('') : '<span class="mut">Belum ada tutor — tambahkan tutor terlebih dahulu.</span>'}
+      </div>
+      <label class="f" style="margin-bottom:8px"><span class="lb">Jadwal tetap siswa (hari &amp; jam — bisa lebih dari satu)</span></label>
+      <div id="tetapRows">${(s && s.tetap && s.tetap.length ? s.tetap : [{hari:'Senin',jam:'15.00'}]).map(t => tetapRow(t.hari, t.jam)).join('')}</div>
+      <button type="button" class="btn s o" data-act="addTetapRow">${icon('plus',14)} Tambah Hari &amp; Jam</button>
+    </form>
+  </div>
+  <div class="m-foot">
+    <button class="btn o" data-act="closeModal">Batal</button>
+    <button class="btn" data-act="submitSiswa">${icon('check',15)} Simpan Siswa</button>
+  </div>`);
+}
+function saveSiswa(f){
+  const el = f.elements;
+  const id = el.s_id.value, nama = el.s_nama.value.trim(), kelas = +el.s_kelas.value;
+  const username = el.s_username.value.trim(), password = el.s_password.value;
+  const program = chkVals(f, 'p_prog'), mapel = chkVals(f, 'p_mapel'), tutorIds = chkVals(f, 'p_tutor');
+  const ortu = el.s_ortu.value.trim(), ks = el.s_ks.value.trim(), ko = el.s_ko.value.trim();
+  const tetap = [...f.querySelectorAll('.tetap-row')].map(r => ({ hari: r.querySelector('select[name="t_hari"]').value, jam: r.querySelector('select[name="t_jam"]').value }));
+  if (!nama || !username || !password){ toast('Nama, username, dan password wajib diisi', 'err'); return; }
+  if (!program.length || !mapel.length){ toast('Pilih minimal satu program dan mata pelajaran', 'err'); return; }
+  if (!tutorIds.length){ toast('Pilih minimal satu tutor pemegang', 'err'); return; }
+  const dup = db.students.find(s => s.username.toLowerCase() === username.toLowerCase() && s.id !== id);
+  if (dup){ toast('Username sudah dipakai siswa lain', 'err'); return; }
+  const data = { nama, kelas, username, password, program, mapel, ortu, kontakSiswa: ks, kontakOrtu: ko, tutorIds, tetap };
+  if (id){ Object.assign(studentById(id), data); } else { db.students.push(Object.assign({ id: uid() }, data)); }
+  saveDB(); closeModal(); toast('Data siswa tersimpan'); renderPage();
+}
+
+/* ==================== HALAMAN: KETERLAKSANAAN PER TUTOR ==================== */
+function pageKeterlaksanaan(){
+  const per = periodeStr();
+  const list = sessionsPer(per);
+  const rows = db.tutors.map(t => {
+    const ss = list.filter(s => s.tutorId === t.id);
+    const ter = ss.filter(s => s.status === 'terlaksana').length;
+    const lib = ss.filter(s => s.status === 'libur').length;
+    const res = ss.filter(s => s.status === 'resched').length;
+    const bel = ss.filter(s => s.status === 'belum').length;
+    const eff = ss.length - res;
+    const pct = eff > 0 ? Math.round(ter / eff * 100) : null;
+    return `
+    <tr>
+      <td><div class="flex">${avatar(t, 36)}<b>${esc(t.nama)}</b></div></td>
+      <td>${t.program.map(p => `<span class="bdg lite">${esc(p)}</span>`).join('')}</td>
+      <td class="num">${ss.length}</td>
+      <td class="num" style="color:var(--ok);font-weight:800">${ter}</td>
+      <td class="num" style="color:var(--bad);font-weight:700">${lib}</td>
+      <td class="num" style="color:var(--warn);font-weight:700">${res}</td>
+      <td class="num">${bel}</td>
+      <td>${pct === null ? '<span class="mut">-</span>' : `<div class="flex"><div class="bar" style="flex:1"><i style="width:${pct}%"></i></div><b style="min-width:44px;text-align:right">${pct}%</b></div>`}</td>
+    </tr>`;
+  }).join('');
+  const totTer = list.filter(s => s.status === 'terlaksana').length;
+  return `
+  <div class="page-head">
+    <div><h2>Rekap Keterlaksanaan per Tutor</h2><p class="sub">Ringkasan keterlaksanaan sesi bimbingan setiap tutor pada periode <b>${periodeLabel()}</b>, berdasarkan data presensi.</p></div>
+  </div>
+  <div class="cards3">
+    <div class="kcard"><div class="kl">Total Sesi Terjadwal</div><div class="kv">${list.length}</div><div class="ks">periode ${periodeLabel()}</div></div>
+    <div class="kcard in"><div class="kl">Sesi Terlaksana</div><div class="kv">${totTer}</div><div class="ks">sudah dipresensi tutor</div></div>
+    <div class="kcard out"><div class="kl">Tidak Terlaksana</div><div class="kv">${list.filter(s => s.status === 'libur' || s.status === 'resched').length}</div><div class="ks">libur / direschedule</div></div>
+  </div>
+  <div class="card">
+    <table class="tbl">
+      <thead><tr><th>Tutor</th><th>Program Diampu</th><th class="num">Total Sesi</th><th class="num">Terlaksana</th><th class="num">Libur</th><th class="num">Reschedule</th><th class="num">Belum Presensi</th><th>Keterlaksanaan</th></tr></thead>
+      <tbody>${rows || `<tr><td colspan="8"><div class="empty">${icon('users',34)}<br>Belum ada tutor.</div></td></tr>`}</tbody>
+    </table>
+  </div>
+  <p class="mut" style="margin-top:12px;line-height:1.6">Persentase dihitung dari <b>sesi efektif</b> (total sesi dikurangi sesi yang direschedule). Sesi hasil reschedule muncul sebagai sesi baru pada slot jadwal yang dipilih.</p>`;
+}
+
+/* ==================== HALAMAN: DATA SISWA (TUTOR) ==================== */
+function pageTSiswa(){
+  const me = tutorById(session.tutorId);
+  const list = db.students.filter(s => (s.tutorIds || []).includes(me.id));
+  const cards = list.map(s => `
+    <div class="card scard">
+      <div class="scard-h">${avatar(s, 44)}<div><b>${esc(s.nama)}</b><div class="mut">Kelas ${s.kelas} · @${esc(s.username)}</div></div></div>
+      <div class="scard-b">
+        <div class="srow"><span>Program</span><div>${s.program.map(p => `<span class="bdg lite">${esc(p)}</span>`).join('')}</div></div>
+        <div class="srow"><span>Mapel</span><div>${s.mapel.map(m => `<span class="bdg">${esc(m)}</span>`).join('')}</div></div>
+        <div class="srow"><span>Orang Tua</span><div>${esc(s.ortu || '-')} · ${esc(s.kontakOrtu || '-')}</div></div>
+        <div class="srow"><span>Kontak Siswa</span><div>${esc(s.kontakSiswa || '-')}</div></div>
+        <div class="srow"><span>Tutor Pemegang</span><div>${(s.tutorIds || []).map(id => tutorById(id)).filter(Boolean).map(t => esc(t.nama)).join(', ')}</div></div>
+        <div class="srow"><span>Jadwal Tetap</span><div>${(s.tetap || []).map(t => `${esc(t.hari)}, ${esc(t.jam)}`).join('<br>') || '-'}</div></div>
+      </div>
+    </div>`).join('');
+  return `
+  <div class="page-head">
+    <div><h2>Data Siswa yang Diampu</h2><p class="sub">Halo, ${esc(me.nama)}! Berikut ${list.length} siswa yang Anda ampu beserta kontak dan jadwal tetapnya.</p></div>
+  </div>
+  ${list.length ? `<div class="siswa-cards">${cards}</div>` : `<div class="card"><div class="empty">${icon('book',34)}<br>Belum ada siswa yang ditugaskan kepada Anda.<br>Hubungi admin bimbel bila terdapat kekeliruan.</div></div>`}`;
+}
+
+/* ==================== HALAMAN: PENGATURAN ==================== */
+function pageSettings(){
+  const counts = [
+    ['Tutor', db.tutors.length], ['Siswa', db.students.length], ['Jadwal', db.schedules.length],
+    ['Tarif', db.tariffs.length], ['Dana Masuk', db.payments.length], ['Dana Keluar', db.salaries.length]
+  ];
+  return `
+  <div class="page-head">
+    <div><h2>Pengaturan</h2><p class="sub">Identitas bimbel (nama &amp; logo) digunakan pada halaman login, invoice siswa, dan slip gaji tutor.</p></div>
+  </div>
+  <div class="card" style="margin-bottom:16px">
+    <div class="card-t"><div><h3>Identitas Bimbel</h3><div class="sub">Nama dan logo akan tampil di cover login &amp; dokumen keuangan.</div></div>${db.settings.seeded ? '<span class="pill resched"><i></i>Data contoh aktif</span>' : ''}</div>
+    <div class="m-body" style="padding:18px 22px">
+      <div class="f2">
+        <form data-form="saveBimbel" id="bimbelForm" autocomplete="off">
+          <label class="f"><span class="lb">Nama bimbel</span><input class="inp" name="s_name" value="${esc(db.settings.name || '')}" required></label>
+          <button class="btn" type="submit">${icon('check',15)} Simpan Identitas</button>
+        </form>
+        <div>
+          <span class="lb" style="font-size:12px;font-weight:700;color:#6E5540;display:block;margin-bottom:6px">Logo bimbel</span>
+          <div class="flex" style="margin-bottom:10px">${logoHTML(58)}<div class="mut">Disarankan gambar persegi (PNG/JPG).</div></div>
+          <input type="file" class="inp inp-file" data-chg="logoFile" accept="image/*" style="margin-bottom:8px">
+          <button class="btn s d o" data-act="logoClear">Hapus Logo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card" style="margin-bottom:16px">
+    <div class="card-t"><div><h3>Data Saat Ini</h3><div class="sub">Ringkasan jumlah data yang tersimpan di peramban ini.</div></div></div>
+    <div class="m-body" style="padding:16px 22px"><div class="flex" style="flex-wrap:wrap;gap:8px">
+      ${counts.map(([l, n]) => `<span class="bdg" style="font-size:12px;padding:6px 13px">${l}: ${n}</span>`).join('')}
+    </div></div>
+  </div>
+  <div class="card">
+    <div class="card-t"><div><h3>Data &amp; Cadangan</h3><div class="sub">Seluruh data tersimpan di localStorage peramban komputer ini — lakukan backup secara berkala.</div></div></div>
+    <div class="m-body" style="padding:18px 22px">
+      <div class="flex" style="flex-wrap:wrap;gap:10px">
+        <button class="btn o" data-act="exportData">${icon('down',15)} Ekspor Data (JSON)</button>
+        <label class="btn o" style="cursor:pointer">${icon('up',15)} Impor Data<input type="file" data-chg="importFile" accept="application/json" hidden></label>
+        <button class="btn o" data-act="resetDemo">${icon('refresh',15)} Muat Ulang Data Contoh</button>
+        <button class="btn d" data-act="wipeData">${icon('trash',15)} Hapus Semua Data</button>
+      </div>
+      <div class="note" style="margin-top:16px">
+        <b>Info akun admin:</b> login bimbel menggunakan username &amp; password yang telah ditetapkan (dapat diubah pada bagian atas kode, konstanta <code>ADMIN_USERS</code> / <code>ADMIN_PASS</code>). Akun tutor didaftarkan melalui menu <b>Data Tutor</b>.
+      </div>
+    </div>
+  </div>`;
+}
+/* ==================== HALAMAN: JADWAL & PRESENSI ==================== */
+function chipHTML(e){
+  const s = studentById(e.studentId), t = tutorById(e.tutorId);
+  const sn = s ? s.nama : '(siswa terhapus)', tn = t ? t.nama : '(tutor terhapus)';
+  const tip = `${sn} · ${tn} | ${e.mapel} — ${e.program} (Kelas ${e.kelas}) | ${fmtDateLong(e.date)}, ${sessRange(e)} | Status: ${sttLabel(e)}`;
+  return `<button class="chip ${e.status}" data-act="presOpen" data-id="${e.id}" title="${esc(tip)}"><b>${esc(sn.split(' ')[0])}</b><span>${esc(tn.split(' ')[0])} · ${esc(SHORT_M[e.mapel] || e.mapel)}</span></button>`;
+}
+function pageJadwal(){
+  const isT = session.role === 'tutor';
+  const Y = periode.y, M = periode.m, dim = daysInMonth(Y, M), tS = todayStr();
+  const list = db.schedules.filter(s => perOf(s.date) === periodeStr() && (!isT || s.tutorId === session.tutorId));
+  const byCell = {};
+  list.forEach(s => { const k = s.date + '|' + s.startIdx; (byCell[k] = byCell[k] || []).push(s); });
+  let head = '<th class="t-col">Jam</th>';
+  for (let d = 1; d <= dim; d++){
+    const ds = `${Y}-${pad2(M)}-${pad2(d)}`, dow = dowOf(ds);
+    head += `<th class="${dow >= 5 ? 'weekend' : ''} ${ds === tS ? 'today' : ''}"><div class="dw">${DAYS_MIN[dow]}</div><div class="dn">${d}</div></th>`;
+  }
+  let body = '';
+  for (let i = 0; i < SLOT_MIN.length; i++){
+    body += `<tr><td class="t-col">${SLOT_LBL[i]}</td>`;
+    for (let d = 1; d <= dim; d++){
+      const ds = `${Y}-${pad2(M)}-${pad2(d)}`, dow = dowOf(ds);
+      const ents = (byCell[ds + '|' + i] || []);
+      body += `<td data-date="${ds}" data-idx="${i}" class="${dow >= 5 ? 'weekend' : ''} ${ds === tS ? 'today' : ''}">${ents.map(chipHTML).join('')}</td>`;
+    }
+    body += '</tr>';
+  }
+  const cnt = st => list.filter(s => s.status === st).length;
+  return `
+  <div class="page-head">
+    <div><h2>${isT ? 'Jadwal &amp; Presensi Saya' : 'Jadwal &amp; Presensi'}</h2>
+    <p class="sub">${isT ? 'Klik kartu sesi untuk melakukan presensi. Anda hanya melihat sesi dengan Anda sebagai tutor.' : 'Klik <b>sel kosong</b> untuk menambah jadwal, klik <b>kartu sesi</b> untuk melihat detail &amp; melakukan presensi.'}</p></div>
+    ${!isT ? `<button class="btn" data-act="openJadwalModal">${icon('plus',16)} Tambah Data Jadwal</button>` : ''}
+  </div>
+  <div class="toolbar" style="justify-content:space-between">
+    <div class="lgd">
+      <span class="lg"><i style="background:var(--beige)"></i>Belum Presensi (${cnt('belum')})</span>
+      <span class="lg"><i style="background:var(--wine)"></i>Terlaksana (${cnt('terlaksana')})</span>
+      <span class="lg"><i style="background:#D9A29B"></i>Libur (${cnt('libur')})</span>
+      <span class="lg"><i style="background:#D9BC85"></i>Reschedule (${cnt('resched')})</span>
+    </div>
+    <span class="mut">Periode: <b>${periodeLabel()}</b> (ubah lewat dropdown Periode di atas)</span>
+  </div>
+  <div class="grid-scroll">
+    <table class="grid"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>
+  </div>
+  <p class="mut" style="margin-top:10px">Sesi tampil pada baris <b>jam mulai</b> di kolom <b>tanggal</b> sesi berlangsung. Sesi panjang tetap hanya tampil pada baris jam mulai.</p>`;
+}
+function updateEndT(){
+  const f = $('#jadwalForm'); if (!f) return;
+  const idx = +f.elements.j_slot.value, dur = +f.elements.j_dur.value;
+  const t = $('#endT'); if (t) t.textContent = fmtT(480 + idx * 30 + dur);
+}
+function jadwalModal(o = {}){
+  const e = o.edit || null;
+  const date = e ? e.date : (o.date || todayStr());
+  const idx = e ? e.startIdx : (o.idx != null ? o.idx : 16);
+  const dur = e ? e.dur : 90;
+  const kelasOpts = KELAS_LIST.map(k => `<option value="${k}" ${e && e.kelas == k ? 'selected' : ''}>Kelas ${k}</option>`).join('');
+  openModal(`
+  <div class="m-head"><h3>${e ? 'Ubah Jadwal' : 'Tambah Data Jadwal'}</h3><button class="x" data-act="closeModal" aria-label="Tutup">${icon('x',16)}</button></div>
+  <div class="m-body">
+    <form data-form="saveJadwal" id="jadwalForm" autocomplete="off">
+      <input type="hidden" name="j_id" value="${e ? e.id : ''}">
+      <div class="f3">
+        <label class="f"><span class="lb">Hari / tanggal mulai *</span><input type="date" class="inp" name="j_date" value="${date}" required></label>
+        <label class="f"><span class="lb">Jam mulai *</span>
+          <select class="inp" name="j_slot" data-chg="jadwalTime">${SLOT_LBL.map((l, i) => `<option value="${i}" ${i === idx ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+        <label class="f"><span class="lb">Durasi belajar *</span>
+          <select class="inp" name="j_dur" data-chg="jadwalTime">${DURATIONS.map(v => `<option value="${v}" ${v === dur ? 'selected' : ''}>${v} menit</option>`).join('')}</select></label>
+      </div>
+      <div class="note">Berakhir pukul: <b id="endT">${fmtT(480 + idx * 30 + dur)}</b></div>
+      <div class="f2">
+        <label class="f"><span class="lb">Nama siswa *</span>
+          <select class="inp" name="j_siswa" data-chg="jadwalSiswa" required><option value="">— Pilih siswa —</option>
+          ${db.students.map(s => `<option value="${s.id}" ${e && e.studentId === s.id ? 'selected' : ''}>${esc(s.nama)} — Kelas ${s.kelas}</option>`).join('')}</select></label>
+        <label class="f"><span class="lb">Nama tutor *</span>
+          <select class="inp" name="j_tutor" required><option value="">— Pilih tutor —</option>
+          ${db.tutors.map(t => `<option value="${t.id}" ${e && e.tutorId === t.id ? 'selected' : ''}>${esc(t.nama)}</option>`).join('')}</select></label>
+      </div>
+      <div class="f3">
+        <label class="f"><span class="lb">Mata pelajaran *</span>
+          <select class="inp" name="j_mapel">${MAPELS.map(m => `<option value="${esc(m)}" ${e && e.mapel === m ? 'selected' : ''}>${esc(m)}</option>`).join('')}</select></label>
+        <label class="f"><span class="lb">Kelas *</span><select class="inp" name="j_kelas">${kelasOpts}</select></label>
+        <label class="f"><span class="lb">Program belajar *</span>
+          <select class="inp" name="j_program">${PROGRAMS.map(p => `<option value="${esc(p)}" ${e && e.program === p ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select></label>
+      </div>
+    </form>
+  </div>
+  <div class="m-foot">
+    ${e ? `<button class="btn s d o" data-act="delSched" data-id="${e.id}">${icon('trash',14)} Hapus Jadwal</button>` : ''}
+    <span class="grow"></span>
+    <button class="btn o" data-act="closeModal">Batal</button>
+    <button class="btn" data-act="submitJadwal">${icon('check',15)} Simpan Jadwal</button>
+  </div>`);
+}
+function saveJadwal(f){
+  const el = f.elements;
+  const id = el.j_id.value, date = el.j_date.value;
+  const idx = +el.j_slot.value, dur = +el.j_dur.value;
+  const sid = el.j_siswa.value, tid = el.j_tutor.value, mapel = el.j_mapel.value, kelas = +el.j_kelas.value, program = el.j_program.value;
+  if (!date || !sid || !tid){ toast('Lengkapi tanggal, siswa, dan tutor terlebih dahulu', 'err'); return; }
+  const clash = findClash(date, idx, dur, id, tid, sid);
+  if (clash){
+    const cs = studentById(clash.studentId), ct = tutorById(clash.tutorId);
+    toast(`Konflik jadwal: ${cs ? cs.nama : '?'} & ${ct ? ct.nama : '?'} sudah memiliki sesi ${sessRange(clash)} pada tanggal tersebut`, 'err');
+    return;
+  }
+  const data = { date, startIdx: idx, dur, studentId: sid, tutorId: tid, mapel, kelas, program };
+  if (id){ const e2 = db.schedules.find(x => x.id === id); Object.assign(e2, data); toast('Jadwal diperbarui'); }
+  else { db.schedules.push(Object.assign({ id: uid(), status: 'belum', alasan: '', presensiAt: null, reschedFromId: null, reschedTo: null }, data)); toast('Jadwal baru ditambahkan'); }
+  saveDB(); closeModal(); renderPage();
+}
+function delSched(id){
+  const e2 = db.schedules.find(x => x.id === id); if (!e2) return;
+  askConfirm('Hapus Jadwal?', `Sesi ${studentById(e2.studentId) ? studentById(e2.studentId).nama : '-'} pada ${fmtDateLong(e2.date)}, ${sessRange(e2)} akan dihapus. Lanjutkan?`, () => {
+    db.schedules = db.schedules.filter(x => x.id !== id);
+    saveDB(); closeModal(); toast('Jadwal dihapus'); renderPage();
+  });
+}
+
+/* ==================== PRESENSI ==================== */
+function presOpen(id){
+  const e = db.schedules.find(x => x.id === id); if (!e) return;
+  if (session.role === 'tutor' && e.tutorId !== session.tutorId){ toast('Anda tidak berhak mengakses sesi ini', 'err'); return; }
+  presCtx = { id, step: 'main' };
+  renderPres();
+}
+function presDone(){
+  const e = db.schedules.find(x => x.id === presCtx.id); if (!e) return;
+  e.status = 'terlaksana'; e.alasan = ''; e.presensiAt = new Date().toISOString();
+  saveDB(); toast('Presensi TERLAKSANA dicatat'); closeModal(); renderPage();
+}
+function presReset(){
+  const e = db.schedules.find(x => x.id === presCtx.id); if (!e) return;
+  if (e.status === 'resched'){ toast('Sesi yang sudah direschedule tidak dapat dibatalkan', 'err'); return; }
+  e.status = 'belum'; e.alasan = ''; e.presensiAt = null;
+  saveDB(); toast('Presensi dibatalkan — kembali ke Belum Presensi', 'info');
+  presCtx.step = 'main'; renderPres(); renderPage();
+}
+function saveResched(f){
+  const e2 = db.schedules.find(x => x.id === presCtx.id); if (!e2) return;
+  const el = f.elements;
+  const date = el.r_date.value, idx = +el.r_slot.value, dur = +el.r_dur.value;
+  if (!date){ toast('Pilih tanggal jadwal baru', 'err'); return; }
+  const clash = findClash(date, idx, dur, e2.id, e2.tutorId, e2.studentId);
+  if (clash){
+    const cs = studentById(clash.studentId), ct = tutorById(clash.tutorId);
+    toast(`Konflik: ${cs ? cs.nama : '?'} / ${ct ? ct.nama : '?'} sudah memiliki sesi pada slot tersebut`, 'err');
+    return;
+  }
+  const nid = uid();
+  db.schedules.push({ id: nid, date, startIdx: idx, dur, studentId: e2.studentId, tutorId: e2.tutorId,
+    mapel: e2.mapel, kelas: e2.kelas, program: e2.program, status: 'belum', alasan: '', presensiAt: null,
+    reschedFromId: e2.id, reschedTo: null });
+  e2.status = 'resched'; e2.reschedTo = { date, startIdx: idx };
+  saveDB();
+  toast(`Jadwal dipindahkan ke ${fmtDateLong(date)}, ${fmtT(480 + idx * 30)}`);
+  closeModal(); renderPage();
+}
+function renderPres(){
+  const e = db.schedules.find(x => x.id === presCtx.id); if (!e){ closeModal(); return; }
+  const s = studentById(e.studentId), t = tutorById(e.tutorId);
+  const head = `<div class="m-head"><h3>Detail Jadwal &amp; Presensi</h3><button class="x" data-act="closeModal" aria-label="Tutup">${icon('x',16)}</button></div><div class="m-body">`;
+  let body = '';
+  if (presCtx.step === 'main'){
+    body = `
+    <div class="pres-top">
+      ${t ? avatar(t, 64) : avatar({ nama: '?' }, 64)}
+      <div>
+        <div class="pres-siswa">${esc(s ? s.nama : '-')}</div>
+        <div class="pres-tutor">Tutor: <b>${esc(t ? t.nama : '-')}</b></div>
+        <span class="pill ${e.status}"><i></i>${esc(sttLabel(e))}</span>
+      </div>
+    </div>
+    <div class="info-grid">
+      <div class="ig"><span>Tanggal</span><b>${esc(fmtDateLong(e.date))}</b></div>
+      <div class="ig"><span>Waktu</span><b>${sessRange(e)}</b></div>
+      <div class="ig"><span>Durasi</span><b>${e.dur} menit</b></div>
+      <div class="ig"><span>Mata Pelajaran</span><b>${esc(e.mapel)}</b></div>
+      <div class="ig"><span>Program</span><b>${esc(e.program)}</b></div>
+      <div class="ig"><span>Kelas</span><b>Kelas ${e.kelas}</b></div>
+    </div>
+    ${e.reschedFromId ? '<div class="note">Sesi ini merupakan hasil <b>reschedule</b> dari jadwal sebelumnya.</div>' : ''}
+    ${e.status === 'libur' && e.alasan ? `<div class="note bad"><b>Alasan libur:</b> ${esc(e.alasan)}</div>` : ''}
+    ${e.status === 'resched' && e.reschedTo ? `<div class="note warn">Sesi telah dipindahkan ke <b>${esc(fmtDateLong(e.reschedTo.date))}, ${fmtT(480 + e.reschedTo.startIdx * 30)}</b>. Lihat kartu sesi pada tanggal baru tersebut.</div>` : ''}
+    ${e.status !== 'resched' ? `
+    <div class="pres-actions">
+      <button class="btn ok" data-act="presDone">${icon('check',16)} Terlaksana</button>
+      <button class="btn d o" data-act="presNot">${icon('x',16)} Tidak Terlaksana</button>
+    </div>` : ''}
+    <div class="pres-actions2">
+      ${session.role === 'admin' ? `<button class="btn s o" data-act="presEdit">${icon('edit',14)} Ubah Jadwal</button>
+      <button class="btn s d o" data-act="presDelete">${icon('trash',14)} Hapus Jadwal</button>` : ''}
+      ${(e.status === 'terlaksana' || e.status === 'libur') ? `<button class="btn s g" data-act="presReset">Batalkan Presensi</button>` : ''}
+    </div>`;
+  } else if (presCtx.step === 'not'){
+    body = `
+    <div class="note"><b>${esc(s ? s.nama : '-')}</b> — ${esc(fmtDateLong(e.date))}, ${sessRange(e)}. Pilih tindak lanjut untuk sesi yang tidak terlaksana:</div>
+    <div class="opt-cards">
+      <button class="opt-card" data-act="presResched">${icon('refresh',22)}<b>Reschedule</b><small>Inputkan jadwal baru (sementara) — sesi akan berpindah ke tanggal &amp; jam yang dipilih.</small></button>
+      <button class="opt-card" data-act="presLibur">${icon('sun',22)}<b>Libur</b><small>Sesi dibatalkan. Catat alasan libur, kemudian selesai.</small></button>
+    </div>
+    <div class="pres-actions2" style="margin-top:14px"><button class="btn s g" data-act="presBack">Kembali</button></div>`;
+  } else if (presCtx.step === 'libur'){
+    body = `
+    <form data-form="presLibur" autocomplete="off">
+      <div class="note bad">Sesi <b>${esc(s ? s.nama : '-')}</b> pada ${esc(fmtDateLong(e.date))}, ${sessRange(e)} akan ditandai <b>LIBUR</b> dan tidak akan ditagihkan.</div>
+      <label class="f"><span class="lb">Alasan libur *</span><textarea class="inp" name="l_alasan" required placeholder="cth: Siswa sakit, kegiatan keluarga, dsb."></textarea></label>
+      <div class="m-foot" style="padding:0;border:0;background:transparent;justify-content:flex-end">
+        <button type="button" class="btn o" data-act="presBack">Kembali</button>
+        <button type="submit" class="btn d">${icon('check',15)} Simpan &amp; Selesai</button>
+      </div>
+    </form>`;
+  } else if (presCtx.step === 'resched'){
+    const od = parseD(e.date);
+    const sug = dstr(new Date(od.getFullYear(), od.getMonth(), od.getDate() + 1));
+    body = `
+    <form data-form="presResched" autocomplete="off">
+      <div class="note warn">Inputkan <b>jadwal baru (sementara)</b> — data sesi akan berpindah ke slot yang dipilih, dan slot lama ditandai "direschedule".</div>
+      <div class="f3">
+        <label class="f"><span class="lb">Tanggal baru *</span><input type="date" class="inp" name="r_date" value="${sug}" required></label>
+        <label class="f"><span class="lb">Jam mulai baru *</span>
+          <select class="inp" name="r_slot">${SLOT_LBL.map((l, i) => `<option value="${i}" ${i === e.startIdx ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+        <label class="f"><span class="lb">Durasi</span>
+          <select class="inp" name="r_dur">${DURATIONS.map(v => `<option value="${v}" ${v === e.dur ? 'selected' : ''}>${v} menit</option>`).join('')}</select></label>
+      </div>
+      <div class="m-foot" style="padding:0;border:0;background:transparent;justify-content:flex-end">
+        <button type="button" class="btn o" data-act="presBack">Kembali</button>
+        <button type="submit" class="btn">${icon('refresh',15)} Pindahkan Jadwal</button>
+      </div>
+    </form>`;
+  }
+  $('#modalCard').className = '';
+  $('#modalCard').innerHTML = head + body + '</div>';
+  $('#modalOverlay').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+}
+
+/* ==================== HALAMAN: REKAP GAJI & KEUANGAN ==================== */
+const REKAP_TABS = [['tarif','Tarif & Gaji'], ['siswa','Rekap Siswa'], ['tutor','Rekap Tutor'], ['masuk','Dana Masuk'], ['keluar','Dana Keluar']];
+function pageRekap(){
+  const per = periodeStr();
+  const masuk = db.payments.filter(p => p.periode === per).reduce((a, p) => a + p.amount, 0);
+  const keluar = db.salaries.filter(s => s.periode === per).reduce((a, s) => a + s.amount, 0);
+  const totIn = db.payments.reduce((a, p) => a + p.amount, 0);
+  const totOut = db.salaries.reduce((a, s) => a + s.amount, 0);
+  const saldo = totIn - totOut;
+  let body = '';
+  switch (ui.rekapTab){
+    case 'siswa': body = siswaTab(); break;
+    case 'tutor': body = tutorTab(); break;
+    case 'masuk': body = masukTab(); break;
+    case 'keluar': body = keluarTab(); break;
+    default: body = tarifTab();
+  }
+  return `
+  <div class="page-head">
+    <div><h2>Rekap Gaji &amp; Keuangan</h2><p class="sub">Tarif per program/kelas/mapel, pelunasan siswa, penggajian tutor, arus dana, dan saldo bimbel.</p></div>
+  </div>
+  <div class="cards3">
+    <div class="kcard in"><div class="kl">Dana Masuk — ${periodeLabel()}</div><div class="kv">${rp(masuk)}</div><div class="ks">dari pelunasan invoice siswa</div></div>
+    <div class="kcard out"><div class="kl">Dana Keluar — ${periodeLabel()}</div><div class="kv">${rp(keluar)}</div><div class="ks">dari penggajian tutor</div></div>
+    <div class="kcard"><div class="kl">Saldo Bimbel (Keseluruhan)</div><div class="kv">${rp(saldo)}</div><div class="ks">masuk ${rp(totIn)} − keluar ${rp(totOut)}</div></div>
+  </div>
+  <div class="rekap-filter">
+    <label>Filter Rekap</label>
+    <select class="inp sel" data-chg="setRekap">${REKAP_TABS.map(([v, l]) => `<option value="${v}" ${ui.rekapTab === v ? 'selected' : ''}>${l}</option>`).join('')}</select>
+  </div>
+  ${body}`;
+}
+function tarifTab(){
+  const rows = db.tariffs.map(t => `
+    <tr>
+      <td>${esc(t.program)}</td><td>Kelas ${t.kelas}</td><td>${esc(t.mapel)}</td>
+      <td class="num"><b>${rp(t.hargaSiswa)}</b></td>
+      <td class="num"><b>${rp(t.gajiTutor)}</b></td>
+      <td class="act">
+        <button class="iconbtn" data-act="editTariff" data-id="${t.id}" title="Ubah">${icon('edit',15)}</button>
+        <button class="iconbtn dl" data-act="delTariff" data-id="${t.id}" title="Hapus">${icon('trash',15)}</button>
+      </td>
+    </tr>`).join('');
+  return `
+  <div class="card">
+    <div class="card-t"><div><h3>Tarif Siswa &amp; Gaji Tutor per Pertemuan</h3><div class="sub">Dasar perhitungan tagihan invoice siswa dan gaji tutor — diinputkan admin berdasarkan program, kelas, dan mapel.</div></div></div>
+    <form class="tarif-form" data-form="saveTariff" id="tariffForm" autocomplete="off">
+      <input type="hidden" name="tf_id" value="">
+      <label class="f"><span class="lb">Program</span><select class="inp" name="tf_program">${PROGRAMS.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('')}</select></label>
+      <label class="f"><span class="lb">Kelas</span><select class="inp" name="tf_kelas">${KELAS_LIST.map(k => `<option value="${k}">Kelas ${k}</option>`).join('')}</select></label>
+      <label class="f"><span class="lb">Mapel</span><select class="inp" name="tf_mapel">${MAPELS.map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join('')}</select></label>
+      <label class="f"><span class="lb">Harga siswa / pertemuan</span><input type="number" class="inp" name="tf_siswa" min="0" step="5000" placeholder="cth 120000"></label>
+      <label class="f"><span class="lb">Gaji tutor / pertemuan</span><input type="number" class="inp" name="tf_tutor" min="0" step="5000" placeholder="cth 70000"></label>
+      <button class="btn" type="submit" id="tarifSubmit">${icon('plus',15)} Simpan Tarif</button>
+    </form>
+    <table class="tbl">
+      <thead><tr><th>Program</th><th>Kelas</th><th>Mapel</th><th class="num">Harga Siswa / Pertemuan</th><th class="num">Gaji Tutor / Pertemuan</th><th style="text-align:right">Aksi</th></tr></thead>
+      <tbody>${rows || `<tr><td colspan="6"><div class="empty">${icon('wallet',34)}<br>Belum ada tarif. Tambahkan melalui form di atas.</div></td></tr>`}</tbody>
+    </table>
+  </div>`;
+}
+function saveTariff(f){
+  const el = f.elements;
+  const id = el.tf_id.value, program = el.tf_program.value, kelas = +el.tf_kelas.value, mapel = el.tf_mapel.value;
+  const hs = +el.tf_siswa.value || 0, gt = +el.tf_tutor.value || 0;
+  const dup = db.tariffs.find(t => t.program === program && String(t.kelas) === String(kelas) && t.mapel === mapel && t.id !== id);
+  if (dup){ toast('Tarif untuk kombinasi tersebut sudah ada — gunakan tombol Ubah', 'err'); return; }
+  if (id){ Object.assign(db.tariffs.find(t => t.id === id), { program, kelas, mapel, hargaSiswa: hs, gajiTutor: gt }); toast('Tarif diperbarui'); }
+  else { db.tariffs.push({ id: uid(), program, kelas, mapel, hargaSiswa: hs, gajiTutor: gt }); toast('Tarif tersimpan'); }
+  saveDB(); renderPage();
+}
+function editTariff(id){
+  const t = db.tariffs.find(x => x.id === id); if (!t) return;
+  const f = $('#tariffForm'); if (!f) return;
+  f.elements.tf_id.value = t.id;
+  f.elements.tf_program.value = t.program;
+  f.elements.tf_kelas.value = t.kelas;
+  f.elements.tf_mapel.value = t.mapel;
+  f.elements.tf_siswa.value = t.hargaSiswa;
+  f.elements.tf_tutor.value = t.gajiTutor;
+  $('#tarifSubmit').innerHTML = icon('check', 15) + ' Simpan Perubahan';
+  f.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  toast('Ubah nilai pada form, lalu klik Simpan Perubahan', 'info');
+}
+function siswaTab(){
+  const per = periodeStr();
+  const rows = db.students.map(st => {
+    const b = billFor(st.id, per);
+    const pay = db.payments.find(p => p.studentId === st.id && p.periode === per);
+    return `
+    <tr>
+      <td><div class="flex">${avatar(st, 34)}<div><b>${esc(st.nama)}</b><div class="mut">Kelas ${st.kelas}</div></div></div></td>
+      <td>${st.program.map(p => `<span class="bdg lite">${esc(p)}</span>`).join('')}</td>
+      <td class="num">${b.count} sesi</td>
+      <td class="num"><b>${rp(b.total)}</b>${b.missing ? '<div class="mut warn-t">tarif belum diatur sebagian</div>' : ''}</td>
+      <td><select class="inp sel" data-chg="payMethod" data-id="${st.id}">${METHODS.map(m => `<option ${pay && pay.method === m ? 'selected' : ''}>${m}</option>`).join('')}</select></td>
+      <td><label class="paycell"><input type="checkbox" data-chg="togglePay" data-id="${st.id}" ${pay ? 'checked' : ''}> <span>${pay ? 'Lunas' : 'Belum'}</span></label></td>
+      <td class="act"><button class="btn s o" data-act="openInvoice" data-id="${st.id}">${icon('doc',14)} Invoice</button></td>
+    </tr>`;
+  }).join('');
+  return `
+  <div class="card">
+    <div class="card-t"><div><h3>Rekap Siswa — Tagihan ${periodeLabel()}</h3><div class="sub">Tagihan dihitung dari sesi berstatus <b>Terlaksana</b>. Centang kolom pelunasan untuk mencatat dana masuk sesuai nominal invoice.</div></div></div>
+    <table class="tbl" style="min-width:960px">
+      <thead><tr><th>Siswa</th><th>Program</th><th class="num">Terlaksana</th><th class="num">Tagihan</th><th>Metode Pembayaran</th><th>Pelunasan</th><th style="text-align:right">Dokumen</th></tr></thead>
+      <tbody>${rows || `<tr><td colspan="7"><div class="empty">${icon('book',34)}<br>Belum ada siswa.</div></td></tr>`}</tbody>
+    </table>
+  </div>`;
+}
+function tutorTab(){
+  const per = periodeStr();
+  const rows = db.tutors.map(t => {
+    const g = salaryFor(t.id, per);
+    const sal = db.salaries.find(s => s.tutorId === t.id && s.periode === per);
+    return `
+    <tr>
+      <td><div class="flex">${avatar(t, 34)}<b>${esc(t.nama)}</b></div></td>
+      <td>${t.program.map(p => `<span class="bdg lite">${esc(p)}</span>`).join('')}${t.mapel.map(m => `<span class="bdg">${esc(m)}</span>`).join('')}</td>
+      <td class="num">${g.count} sesi</td>
+      <td class="num"><b>${rp(g.total)}</b>${g.missing ? '<div class="mut warn-t">tarif gaji belum diatur sebagian</div>' : ''}</td>
+      <td><label class="paycell"><input type="checkbox" data-chg="toggleSal" data-id="${t.id}" ${sal ? 'checked' : ''}> <span>${sal ? 'Sudah Digaji' : 'Belum'}</span></label></td>
+      <td class="act"><button class="btn s o" data-act="openSlip" data-id="${t.id}">${icon('doc',14)} Slip Gaji</button></td>
+    </tr>`;
+  }).join('');
+  return `
+  <div class="card">
+    <div class="card-t"><div><h3>Rekap Tutor — Penggajian ${periodeLabel()}</h3><div class="sub">Gaji dihitung dari sesi berstatus <b>Terlaksana</b>. Centang "sudah digaji" untuk mencatat dana keluar sesuai nominal slip.</div></div></div>
+    <table class="tbl" style="min-width:900px">
+      <thead><tr><th>Tutor</th><th>Mapel &amp; Program Diampu</th><th class="num">Terlaksana</th><th class="num">Gaji Periode</th><th>Penggajian</th><th style="text-align:right">Dokumen</th></tr></thead>
+      <tbody>${rows || `<tr><td colspan="6"><div class="empty">${icon('users',34)}<br>Belum ada tutor.</div></td></tr>`}</tbody>
+    </table>
+  </div>`;
+}
+function masukTab(){
+  const per = periodeStr();
+  const rows = db.payments.filter(p => ui.masukAll || p.periode === per)
+    .slice().sort((a,b) => b.date.localeCompare(a.date)).map(p => `
+    <tr>
+      <td>${fmtDateShort(p.date)}</td>
+      <td><b>${esc(p.studentName)}</b></td>
+      <td>${periodeLabelOf(p.periode)}</td>
+      <td><span class="bdg lite">${esc(p.method)}</span></td>
+      <td class="num"><b>${rp(p.amount)}</b></td>
+      <td class="act"><button class="iconbtn dl" data-act="delPay" data-id="${p.id}" title="Hapus">${icon('trash',15)}</button></td>
+    </tr>`).join('');
+  const tot = db.payments.filter(p => ui.masukAll || p.periode === per).reduce((a, p) => a + p.amount, 0);
+  return `
+  <div class="card">
+    <div class="card-t">
+      <div><h3>Dana Masuk — Pembayaran Siswa</h3><div class="sub">Tercatat otomatis saat siswa ditandai <b>lunas</b> pada Rekap Siswa (sesuai nominal invoice).</div></div>
+      <label class="paycell"><input type="checkbox" data-chg="masukAll" ${ui.masukAll ? 'checked' : ''}> <span>Tampilkan semua periode</span></label>
+    </div>
+    <table class="tbl">
+      <thead><tr><th>Tanggal</th><th>Siswa</th><th>Periode</th><th>Metode</th><th class="num">Jumlah</th><th style="text-align:right">Aksi</th></tr></thead>
+      <tbody>${rows || `<tr><td colspan="6"><div class="empty">${icon('wallet',34)}<br>Belum ada catatan dana masuk pada periode ini.</div></td></tr>`}</tbody>
+      <tfoot><tr><td colspan="4">Total</td><td class="num">${rp(tot)}</td><td></td></tr></tfoot>
+    </table>
+  </div>`;
+}
+function keluarTab(){
+  const per = periodeStr();
+  const rows = db.salaries.filter(s => ui.keluarAll || s.periode === per)
+    .slice().sort((a,b) => b.date.localeCompare(a.date)).map(s => `
+    <tr>
+      <td>${fmtDateShort(s.date)}</td>
+      <td><b>${esc(s.tutorName)}</b></td>
+      <td>${periodeLabelOf(s.periode)}</td>
+      <td class="num"><b>${rp(s.amount)}</b></td>
+      <td class="act"><button class="iconbtn dl" data-act="delSal" data-id="${s.id}" title="Hapus">${icon('trash',15)}</button></td>
+    </tr>`).join('');
+  const tot = db.salaries.filter(s => ui.keluarAll || s.periode === per).reduce((a, s) => a + s.amount, 0);
+  return `
+  <div class="card">
+    <div class="card-t">
+      <div><h3>Dana Keluar — Penggajian Tutor</h3><div class="sub">Tercatat otomatis saat tutor ditandai <b>sudah digaji</b> pada Rekap Tutor (sesuai nominal slip gaji).</div></div>
+      <label class="paycell"><input type="checkbox" data-chg="keluarAll" ${ui.keluarAll ? 'checked' : ''}> <span>Tampilkan semua periode</span></label>
+    </div>
+    <table class="tbl">
+      <thead><tr><th>Tanggal</th><th>Tutor</th><th>Periode</th><th class="num">Jumlah</th><th style="text-align:right">Aksi</th></tr></thead>
+      <tbody>${rows || `<tr><td colspan="5"><div class="empty">${icon('wallet',34)}<br>Belum ada catatan dana keluar pada periode ini.</div></td></tr>`}</tbody>
+      <tfoot><tr><td colspan="3">Total</td><td class="num">${rp(tot)}</td><td></td></tr></tfoot>
+    </table>
+  </div>`;
+}
+
+/* ==================== INVOICE & SLIP GAJI ==================== */
+function invoiceDoc(st, b, pay, per){
+  const pl = periodeLabelOf(per);
+  const progs = [...new Set(b.rows.map(r => r.s.program))];
+  const maps = [...new Set(b.rows.map(r => r.s.mapel))];
+  const tuts = [...new Set(b.rows.map(r => tutorById(r.s.tutorId)).filter(Boolean).map(t => t.nama))];
+  const no = 'INV-' + per.replace('-', '') + '-' + String(st.id).slice(-6).toUpperCase();
+  return `
+  <div class="doc">
+    <div class="d-head">
+      <div class="d-brand">${logoHTML(56)}<div><h3>${esc(db.settings.name || 'Bimbel')}</h3><div class="mut">Lembaga Bimbingan Belajar</div></div></div>
+      <div class="d-meta"><h2>INVOICE</h2><div>No: <b>${no}</b></div><div>Periode: <b>${pl}</b></div><div style="margin-top:6px"><span class="pill ${pay ? 'terlaksana' : 'libur'}"><i></i>${pay ? 'LUNAS' : 'BELUM LUNAS'}</span></div></div>
+    </div>
+    <div class="d-info">
+      <div><span>Kepada</span><b>${esc(st.nama)}</b><div class="mut">Kelas ${st.kelas} · Orang tua: ${esc(st.ortu || '-')}</div></div>
+      <div><span>Program</span><div>${progs.map(p => `<span class="bdg lite">${esc(p)}</span>`).join('') || '-'}</div></div>
+      <div><span>Mata Pelajaran</span><div>${maps.map(m => `<span class="bdg">${esc(m)}</span>`).join('') || '-'}</div></div>
+      <div><span>Tutor</span><div>${tuts.map(t => esc(t)).join(', ') || '-'}</div></div>
+    </div>
+    <table>
+      <thead><tr><th>No</th><th>Tanggal</th><th>Waktu</th><th>Mapel</th><th>Tutor</th><th>Program</th><th class="r">Nominal</th></tr></thead>
+      <tbody>${b.rows.length ? b.rows.map((r, i) => `
+        <tr><td>${i + 1}</td><td>${fmtDateShort(r.s.date)}</td><td>${sessRange(r.s)}</td><td>${esc(r.s.mapel)}</td>
+        <td>${esc(tutorById(r.s.tutorId) ? tutorById(r.s.tutorId).nama : '-')}</td><td>${esc(r.s.program)}</td>
+        <td class="r">${rp(r.h)}</td></tr>`).join('') : `<tr><td colspan="7" class="mut" style="text-align:center;padding:16px">Tidak ada pertemuan terlaksana pada periode ini.</td></tr>`}</tbody>
+    </table>
+    <div class="d-tot">
+      <div><span>Jumlah Pertemuan Terlaksana</span><b>${b.count} sesi</b></div>
+      <div class="d-big"><span>Total Pembayaran</span><b>${rp(b.total)}</b></div>
+    </div>
+    <div class="d-pay"><span>Metode Pembayaran:</span> <b>${pay ? esc(pay.method) + ' — dicatat ' + fmtDateShort(pay.date) : 'Belum melakukan pembayaran'}</b></div>
+    <div class="d-note">Tagihan dihitung otomatis dari data presensi sesi berstatus <b>Terlaksana</b> pada periode ${pl}. Sesi berstatus libur / direschedule tidak ditagihkan.</div>
+    <div class="d-sign">
+      <div>Hormat Kami,<div class="sig">${esc(db.settings.name || 'Bimbel')}</div></div>
+      <div>Penerima Invoice,<div class="sig">${esc(st.ortu || st.nama)}</div></div>
+    </div>
+  </div>`;
+}
+function slipDoc(t, g, sal, per){
+  const pl = periodeLabelOf(per);
+  const progs = [...new Set(g.rows.map(r => r.s.program))];
+  const maps = [...new Set(g.rows.map(r => r.s.mapel))];
+  return `
+  <div class="doc">
+    <div class="d-head">
+      <div class="d-brand">${logoHTML(56)}<div><h3>${esc(db.settings.name || 'Bimbel')}</h3><div class="mut">Lembaga Bimbingan Belajar</div></div></div>
+      <div class="d-meta"><h2>SLIP GAJI</h2><div>Periode: <b>${pl}</b></div><div style="margin-top:6px"><span class="pill ${sal ? 'terlaksana' : 'libur'}"><i></i>${sal ? 'SUDAH DIGAJI' : 'BELUM DIGAJI'}</span></div></div>
+    </div>
+    <div class="d-info">
+      <div><span>Nama Tutor</span><b>${esc(t.nama)}</b><div class="mut">Rekening: ${esc(t.rek || '-')}</div></div>
+      <div><span>Mapel &amp; Program yang Diampu</span>
+        <div>${maps.map(m => `<span class="bdg">${esc(m)}</span>`).join('')} ${progs.map(p => `<span class="bdg lite">${esc(p)}</span>`).join('')}</div></div>
+    </div>
+    <table>
+      <thead><tr><th>No</th><th>Tanggal</th><th>Waktu</th><th>Siswa</th><th>Mapel</th><th>Program</th><th class="r">Nominal</th></tr></thead>
+      <tbody>${g.rows.length ? g.rows.map((r, i) => `
+        <tr><td>${i + 1}</td><td>${fmtDateShort(r.s.date)}</td><td>${sessRange(r.s)}</td>
+        <td>${esc(studentById(r.s.studentId) ? studentById(r.s.studentId).nama : '-')}</td><td>${esc(r.s.mapel)}</td><td>${esc(r.s.program)}</td>
+        <td class="r">${rp(r.h)}</td></tr>`).join('') : `<tr><td colspan="7" class="mut" style="text-align:center;padding:16px">Tidak ada sesi terlaksana pada periode ini.</td></tr>`}</tbody>
+    </table>
+    <div class="d-tot">
+      <div><span>Jumlah Sesi Terlaksana</span><b>${g.count} sesi</b></div>
+      <div class="d-big"><span>Total Gaji</span><b>${rp(g.total)}</b></div>
+    </div>
+    <div class="d-pay"><span>Status Penggajian:</span> <b>${sal ? 'Dibayar ' + fmtDateShort(sal.date) + ' sebesar ' + rp(sal.amount) : 'Belum digaji'}</b></div>
+    <div class="d-note">Nominal dihitung otomatis dari tarif gaji tutor per pertemuan (program, kelas, mapel) atas sesi berstatus <b>Terlaksana</b> pada periode ${pl}.</div>
+    <div class="d-sign">
+      <div>Pemberi Kerja,<div class="sig">${esc(db.settings.name || 'Bimbel')}</div></div>
+      <div>Penerima Gaji,<div class="sig">${esc(t.nama)}</div></div>
+    </div>
+  </div>`;
+}
+function openInvoice(id){
+  const st = studentById(id); if (!st) return;
+  const per = periodeStr();
+  const b = billFor(id, per);
+  const pay = db.payments.find(p => p.studentId === id && p.periode === per);
+  openModal(`
+  <div class="m-head"><h3>Invoice Siswa — ${esc(st.nama)}</h3><button class="x" data-act="closeModal" aria-label="Tutup">${icon('x',16)}</button></div>
+  <div class="m-body"><div class="doc-wrap">${invoiceDoc(st, b, pay, per)}</div></div>
+  <div class="m-foot">
+    <button class="btn o" data-act="closeModal">Tutup</button>
+    <button class="btn" data-act="printDoc" data-type="invoice" data-id="${id}">${icon('print',15)} Cetak / Simpan PDF</button>
+  </div>`, true);
+}
+function openSlip(id){
+  const t = tutorById(id); if (!t) return;
+  const per = periodeStr();
+  const g = salaryFor(id, per);
+  const sal = db.salaries.find(s => s.tutorId === id && s.periode === per);
+  openModal(`
+  <div class="m-head"><h3>Slip Gaji — ${esc(t.nama)}</h3><button class="x" data-act="closeModal" aria-label="Tutup">${icon('x',16)}</button></div>
+  <div class="m-body"><div class="doc-wrap">${slipDoc(t, g, sal, per)}</div></div>
+  <div class="m-foot">
+    <button class="btn o" data-act="closeModal">Tutup</button>
+    <button class="btn" data-act="printDoc" data-type="slip" data-id="${id}">${icon('print',15)} Cetak / Simpan PDF</button>
+  </div>`, true);
+}
+function printDoc(type, id){
+  const per = periodeStr();
+  if (type === 'invoice'){
+    const st = studentById(id); if (!st) return;
+    $('#printSheet').innerHTML = invoiceDoc(st, billFor(id, per), db.payments.find(p => p.studentId === id && p.periode === per), per);
+  } else {
+    const t = tutorById(id); if (!t) return;
+    $('#printSheet').innerHTML = slipDoc(t, salaryFor(id, per), db.salaries.find(s => s.tutorId === id && s.periode === per), per);
+  }
+  window.print();
+}
+</script>
+</body>
+</html>
